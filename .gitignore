@@ -16,30 +16,9 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Local vector database storage
-chroma_db/
-data/chroma/
-*.sqlite3
-
 # OS / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Environment secrets
-.env
-.env.*
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Local databases
-*.db
-
-# Generated vector databases
-data/chroma/
-data/synthetic/vector_store/
-processed/
 
