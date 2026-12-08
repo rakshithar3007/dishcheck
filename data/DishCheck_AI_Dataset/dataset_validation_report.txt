@@ -1,0 +1,10 @@
+DishCheck AI Synthetic Dataset Validation Report
+Dishes: 14
+Reviews: 112
+Reviews per dish: [8]
+Sentiment counts: {'Positive': 42, 'Negative': 28, 'Mixed': 28, 'Neutral': 14}
+Unique review IDs: True
+Unique review texts: True
+All reviews explicitly synthetic: True
+All prices null pending verification: True
+Validation: PASSED

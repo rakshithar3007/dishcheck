@@ -1,0 +1,502 @@
+[
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "chicken",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "rice",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "onion",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "ginger",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "garlic",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "herbs",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "ingredient": "whole spices",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "goat meat",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "rice",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "onion",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "ginger",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "garlic",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "herbs",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "ingredient": "whole spices",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "ingredient": "rice",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "ingredient": "mixed vegetables",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "ingredient": "onion",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "ingredient": "herbs",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "ingredient": "whole spices",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH004",
+    "dish_name": "Charcoal Tandoori Chicken",
+    "ingredient": "chicken",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH004",
+    "dish_name": "Charcoal Tandoori Chicken",
+    "ingredient": "marinade ingredients (unspecified)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH005",
+    "dish_name": "Hand-minced Lamb Seekh Kebab",
+    "ingredient": "lamb",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH005",
+    "dish_name": "Hand-minced Lamb Seekh Kebab",
+    "ingredient": "seasoning (unspecified)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH006",
+    "dish_name": "Ajwain-charred Paneer Tikka",
+    "ingredient": "paneer",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH006",
+    "dish_name": "Ajwain-charred Paneer Tikka",
+    "ingredient": "ajwain",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH006",
+    "dish_name": "Ajwain-charred Paneer Tikka",
+    "ingredient": "marinade ingredients (unspecified)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH007",
+    "dish_name": "Smoked Chilli and Garlic Prawns",
+    "ingredient": "prawns",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH007",
+    "dish_name": "Smoked Chilli and Garlic Prawns",
+    "ingredient": "chilli",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH007",
+    "dish_name": "Smoked Chilli and Garlic Prawns",
+    "ingredient": "garlic",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH008",
+    "dish_name": "Old Delhi Butter Chicken",
+    "ingredient": "chicken",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH008",
+    "dish_name": "Old Delhi Butter Chicken",
+    "ingredient": "tomato-based sauce (typical profile; verify)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH008",
+    "dish_name": "Old Delhi Butter Chicken",
+    "ingredient": "dairy may be present - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH009",
+    "dish_name": "24-Hours Dal Makhani",
+    "ingredient": "black lentils",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH009",
+    "dish_name": "24-Hours Dal Makhani",
+    "ingredient": "kidney beans may be included - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH009",
+    "dish_name": "24-Hours Dal Makhani",
+    "ingredient": "dairy may be present - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH010",
+    "dish_name": "Roasted Kadai Paneer",
+    "ingredient": "paneer",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH010",
+    "dish_name": "Roasted Kadai Paneer",
+    "ingredient": "bell pepper may be included - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH010",
+    "dish_name": "Roasted Kadai Paneer",
+    "ingredient": "tomato/onion base may be included - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH011",
+    "dish_name": "Blistered Garlic Butter Naan",
+    "ingredient": "wheat flour",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH011",
+    "dish_name": "Blistered Garlic Butter Naan",
+    "ingredient": "garlic",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH011",
+    "dish_name": "Blistered Garlic Butter Naan",
+    "ingredient": "butter",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH012",
+    "dish_name": "Flaky Lachha Paratha",
+    "ingredient": "wheat flour (typical; verify)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH012",
+    "dish_name": "Flaky Lachha Paratha",
+    "ingredient": "fat/oil (unspecified)",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH013",
+    "dish_name": "Alphonso Mango Lassi",
+    "ingredient": "mango",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH013",
+    "dish_name": "Alphonso Mango Lassi",
+    "ingredient": "yoghurt/milk may be used - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH013",
+    "dish_name": "Alphonso Mango Lassi",
+    "ingredient": "sweetener may be used - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH014",
+    "dish_name": "Chilled Saffron Phirni",
+    "ingredient": "milk may be used - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH014",
+    "dish_name": "Chilled Saffron Phirni",
+    "ingredient": "rice",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH014",
+    "dish_name": "Chilled Saffron Phirni",
+    "ingredient": "saffron",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH014",
+    "dish_name": "Chilled Saffron Phirni",
+    "ingredient": "sweetener may be used - verify",
+    "ingredient_status": "illustrative_or_unverified",
+    "allergen_status": "not_verified",
+    "data_origin": "synthetic_profile_estimate",
+    "is_synthetic": true
+  }
+]

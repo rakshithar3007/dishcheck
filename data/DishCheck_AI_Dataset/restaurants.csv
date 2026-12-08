@@ -1,0 +1,2 @@
+restaurant_id,restaurant_name,restaurant_name_status,restaurant_url,location,data_origin,is_synthetic
+REST001,Demo Restaurant,placeholder_not_verified,,,synthetic_demo,True

@@ -1,0 +1,10 @@
+{
+  "strategy": "record_level_semantic_entity_chunking",
+  "total_chunks": 126,
+  "review_chunks": 112,
+  "dish_profile_chunks": 14,
+  "min_chars": 442,
+  "avg_chars": 554.2,
+  "max_chars": 1086,
+  "all_synthetic": true
+}
