@@ -8,10 +8,18 @@ from backend.config import settings
 
 def build_engine(database_url: str | None = None):
     """Create a SQLAlchemy engine configured for PostgreSQL (or explicit test DSN)."""
-    dsn = database_url or settings.DATABASE_URL
+    dsn = (database_url or settings.DATABASE_URL).strip()
+    if dsn.startswith("postgres://"):
+        dsn = "postgresql+psycopg2://" + dsn[len("postgres://"):]
+    elif dsn.startswith("postgresql://"):
+        dsn = "postgresql+psycopg2://" + dsn[len("postgresql://"):]
+
     connect_args = {}
     if dsn.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+    elif "render.com" in dsn and "sslmode=" not in dsn:
+        connect_args["sslmode"] = "require"
+
     return create_engine(
         dsn,
         connect_args=connect_args,
