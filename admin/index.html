@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DishCheck Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="admin-layout" id="adminLayout">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+      <div class="sidebar-top">
+        <a href="/admin/dashboard" class="sidebar-brand" data-nav="dashboard">
+          <span class="auth-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M9 13 C11 10, 21 10, 23 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M7 15 H25" stroke="var(--saffron)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M8 16.5 C5 20, 6 26, 12 28.5 C14.5 29.5, 17.5 29.5, 20 28.5 C26 26, 27 20, 24 16.5 Z" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </span>
+          <div class="sidebar-brand__text">
+            <strong>DishCheck</strong>
+            <span class="mono" id="sidebarRestName">ADMIN CONSOLE</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-collapse-btn mono" id="sidebarCollapseBtn" aria-label="Toggle sidebar">⇄</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="nav-item is-active" data-section="dashboard"><span class="nav-item__label">1. Overview</span></button>
+        <button type="button" class="nav-item" data-section="menu" data-perm="menu.read"><span class="nav-item__label">2. Menu Management</span></button>
+        <button type="button" class="nav-item" data-section="categories" data-perm="menu.read"><span class="nav-item__label">3. Categories</span></button>
+        <button type="button" class="nav-item" data-section="orders" data-perm="orders.read">
+          <span class="nav-item__label">4. Orders</span>
+          <span class="nav-badge mono" id="badgeOrders" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="payments" data-perm="payments.read">
+          <span class="nav-item__label">5. Payments</span>
+          <span class="nav-badge nav-badge--warn mono" id="badgePayments" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="reviews" data-perm="reviews.read">
+          <span class="nav-item__label">6. Dish Reviews</span>
+          <span class="nav-badge nav-badge--ai mono" id="badgeReviews" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="google-reviews" data-perm="menu.read"><span class="nav-item__label">7. Google Reviews</span></button>
+        <button type="button" class="nav-item" data-section="customers" data-perm="customers.read"><span class="nav-item__label">8. Customers</span></button>
+        <button type="button" class="nav-item" data-section="inventory" data-perm="inventory.read">
+          <span class="nav-item__label">9. Inventory</span>
+          <span class="nav-badge nav-badge--warn mono" id="badgeInventory" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="analytics" data-perm="analytics.read"><span class="nav-item__label">10. Analytics</span></button>
+        <button type="button" class="nav-item" data-section="content" data-perm="content.write"><span class="nav-item__label">11. Website Content</span></button>
+        <button type="button" class="nav-item" data-section="staff" data-perm="staff.manage"><span class="nav-item__label">12. Staff &amp; Permissions</span></button>
+        <button type="button" class="nav-item" data-section="settings" data-perm="content.write"><span class="nav-item__label">13. Settings &amp; Audit</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <strong id="sidebarUserName">Loading…</strong>
+          <span class="mono" id="sidebarUserRole">—</span>
+        </div>
+        <button type="button" class="adm-btn adm-btn--outline adm-btn--full mono" id="logoutBtn">14. Logout →</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn mono" id="mobileMenuBtn" aria-label="Open navigation">MENU</button>
+          <div>
+            <span class="eyebrow mono" id="topbarKicker">RESTAURANT CONTROL PANEL</span>
+            <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn--outline mono">Open Customer Website ↗</a>
+        </div>
+      </header>
+
+      <div class="admin-toast" id="adminToast" hidden role="status" aria-live="polite"></div>
+
+      <main class="admin-content" id="adminContent"></main>
+    </div>
+  </div>
+
+  <!-- Shared Centered Modal Container -->
+  <div class="adm-modal" id="admModal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="adm-modal__backdrop" id="admModalBackdrop"></div>
+    <article class="adm-modal__panel" tabindex="-1">
+      <header class="adm-modal__header">
+        <div>
+          <span class="eyebrow mono" id="admModalEyebrow">ACTION</span>
+          <h2 class="adm-modal__title" id="admModalTitle">Modal</h2>
+        </div>
+        <button type="button" class="adm-btn adm-btn--outline mono" id="admModalClose">CLOSE ✕</button>
+      </header>
+      <div class="adm-modal__body" id="admModalBody"></div>
+    </article>
+  </div>
+
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

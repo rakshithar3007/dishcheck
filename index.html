@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Biriyaniwala — Digital Menu &amp; Kitchen</title>
+  <meta name="description" content="Explore the digital menu for Mr. Biriyaniwala: Hyderabadi dum biryani, charcoal tandoor starters, curries, ingredients, allergen notes, and guest reviews." />
+  <meta property="og:title" content="Mr. Biriyaniwala — Digital Menu" />
+  <meta property="og:description" content="Hyderabadi dum biryani and 480°C charcoal tandoor. Browse dishes, ingredients, allergen details, and reviews." />
+  <meta property="og:image" content="/public/images/hero/royal-feast-hero.webp" />
+  <link rel="preload" as="image" href="/public/images/dishes/biryani/chicken-dum-biryani.webp" />
+
+  <!-- Critical above-the-fold preloader styles to prevent FOUC/flash -->
+  <style id="preloaderCriticalCss">
+    html, body { background-color: #0a0706; }
+    .site-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 42%, #24160e 0%, #0a0706 72%);
+      color: #f4e9d8;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    .site-preloader.is-leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .site-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      display: none;
+    }
+  </style>
+  <script>
+    if (window.location && window.location.pathname && window.location.pathname.indexOf("/admin") === 0) {
+      document.documentElement.setAttribute("data-skip-preloader", "1");
+    }
+  </script>
+
+  <!-- Google Fonts: Fraunces, Instrument Sans, DM Mono (English typography only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- 00 · INITIAL WEBSITE LOADING EXPERIENCE -->
+  <div class="site-preloader" id="sitePreloader" role="status" aria-live="polite" aria-label="Loading Mr. Biriyaniwala experience">
+    <div class="site-preloader__bg" aria-hidden="true">
+      <div class="site-preloader__photo-wrap">
+        <img
+          id="preloaderFoodImg"
+          src="/public/images/dishes/biryani/chicken-dum-biryani.webp"
+          alt="Hyderabadi Chicken Dum Biryani slow-cooked in a copper handi"
+          width="1000"
+          height="750"
+          fetchpriority="high"
+          decoding="async"
+          onerror="this.style.opacity='0'"
+        />
+      </div>
+      <div class="site-preloader__scrim"></div>
+      <div class="site-preloader__glow"></div>
+      <div class="site-preloader__steam">
+        <span class="preloader-wisp preloader-wisp--1"></span>
+        <span class="preloader-wisp preloader-wisp--2"></span>
+        <span class="preloader-wisp preloader-wisp--3"></span>
+      </div>
+    </div>
+
+    <div class="site-preloader__content">
+      <div class="site-preloader__brand-pill mono">DISHCHECK · CURATED TABLE EXPERIENCE</div>
+
+      <div class="site-preloader__title" id="preloaderBrandTitle">MR. BIRIYANIVALA</div>
+      <p class="site-preloader__subtitle" id="preloaderSubtitle">“A Taste Worth Waiting For”</p>
+
+      <div class="site-preloader__loader" aria-hidden="true">
+        <div class="preloader-ring">
+          <svg class="preloader-ring__svg" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="preloader-ring__track" cx="44" cy="44" r="40" stroke-width="1.5" />
+            <circle class="preloader-ring__arc" cx="44" cy="44" r="40" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="preloader-ring__emblem">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 7 C11 5, 13 3, 12 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M16 6 C15 4, 17 2, 16 0.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M20 7 C19 5, 21 3, 20 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M9 13 C11 10, 21 10, 23 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M7 15 H25" stroke="#f0a032" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M8 16.5 C5 20, 6 26, 12 28.5 C14.5 29.5, 17.5 29.5, 20 28.5 C26 26, 27 20, 24 16.5 Z" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="preloader-line">
+          <span class="preloader-line__bar"></span>
+        </div>
+      </div>
+
+      <p class="site-preloader__status mono" id="preloaderStatusText">Preparing your experience...</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById("sitePreloader");
+      if (!el) return;
+      if (document.documentElement.getAttribute("data-skip-preloader") === "1") {
+        el.classList.add("is-hidden");
+        return;
+      }
+      // Emergency failsafe if main bundle fails or stalls on very slow networks
+      window.__dcPreloaderFailsafe = setTimeout(function () {
+        if (!el.classList.contains("is-hidden")) {
+          el.classList.add("is-leaving");
+          setTimeout(function () {
+            el.classList.add("is-hidden");
+            document.documentElement.style.overflow = "";
+            document.body.style.overflow = "";
+          }, 680);
+        }
+      }, 4500);
+    })();
+  </script>
+
+  <!-- Fixed film-grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom cursor (desktop pointer only) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring">
+      <span class="cursor__label" id="cursorLabel"></span>
+    </span>
+  </div>
+
+  <!-- 00 · STAGE 1: FULL-SCREEN CINEMATIC RESTAURANT INTRO -->
+  <div class="cinematic-intro" id="cinematicIntro" role="dialog" aria-modal="true" aria-label="Restaurant welcome experience">
+    <div class="cinematic-intro__backdrop" aria-hidden="true"></div>
+    <div class="cinematic-intro__glow" aria-hidden="true"></div>
+    <div class="cinematic-intro__embers" aria-hidden="true">
+      <span class="intro-ember" style="top:22%;left:18%"></span>
+      <span class="intro-ember" style="top:68%;left:14%"></span>
+      <span class="intro-ember" style="top:18%;right:20%"></span>
+      <span class="intro-ember" style="bottom:20%;right:16%"></span>
+      <span class="intro-ember" style="top:46%;left:8%"></span>
+      <span class="intro-ember" style="bottom:32%;right:9%"></span>
+    </div>
+
+    <div class="cinematic-intro__topbar">
+      <span class="cinematic-intro__badge mono" id="introTopBadge">DISHCHECK · DIGITAL TABLE EXPERIENCE</span>
+      <button type="button" class="cinematic-intro__skip mono" id="introSkipBtn" aria-label="Skip intro animation">
+        <span>Skip Intro</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- Scene 2 · Multi-dish layered food composition (populated dynamically from RESTAURANT) -->
+    <div class="cinematic-intro__collage" id="introCollage" aria-hidden="true"></div>
+
+    <!-- Scene 1 & Scene 3 · Central Typography & Transition -->
+    <div class="cinematic-intro__center">
+      <!-- Scene 1: Logo, Restaurant Name & Flavour Tagline -->
+      <div class="cinematic-intro__scene1" id="introScene1">
+        <div class="cinematic-intro__logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="steam steam--1" d="M44 38 C39 28, 49 20, 44 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path class="steam steam--2" d="M60 34 C55 23, 66 15, 60 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path class="steam steam--3" d="M76 38 C71 28, 81 20, 76 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="60" cy="43" r="4.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M35 55 C38 45, 82 45, 85 55" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M29 58 C42 54, 78 54, 91 58" stroke="var(--saffron)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M32 61 C21 71, 22 93, 40 102 C50 107, 70 107, 80 102 C98 93, 99 71, 88 61 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M38 72 C34 80, 36 89, 44 95" stroke="var(--copper)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </div>
+        <div class="cinematic-intro__brand" id="introBrandName">
+          <span>Mr.</span><em>Biriyaniwala</em>
+        </div>
+        <p class="cinematic-intro__tagline" id="introTagline">An Experience Crafted Around Every Flavour.</p>
+      </div>
+
+      <!-- Scene 3: Welcome Identity Reveal + Explore Experience -->
+      <div class="cinematic-intro__scene3" id="introScene3">
+        <span class="eyebrow mono" id="introScene3Eyebrow">SIGNATURE KITCHEN</span>
+        <h2 class="cinematic-intro__welcome" id="introWelcomeTitle">Welcome to <em>Mr. Biriyaniwala</em></h2>
+        <p class="cinematic-intro__sub" id="introWelcomeSub">Tradition, flavour and craftsmanship served on every plate.</p>
+        <button type="button" class="cta-pill cta-pill--primary cinematic-intro__cta" id="introExploreBtn">
+          <span>Explore Our Experience</span>
+          <span class="mono">↓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cinematic-intro__progress" aria-hidden="true">
+      <div class="cinematic-intro__progress-bar" id="introProgressBar"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 · RESTAURANT-BRANDED NAVIGATION -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__brand">
+        <span class="nav__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 7 C11 5, 13 3, 12 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M16 6 C15 4, 17 2, 16 0.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M20 7 C19 5, 21 3, 20 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M9 13 C11 10, 21 10, 23 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M7 15 H25" stroke="var(--saffron)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M8 16.5 C5 20, 6 26, 12 28.5 C14.5 29.5, 17.5 29.5, 20 28.5 C26 26, 27 20, 24 16.5 Z" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="nav__wordmark" id="navBrandName">
+          <span>Mr.</span><em>Biriyaniwala</em>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#menu" class="nav__link" data-roll>Menu</a>
+        <a href="#reviews" class="nav__link" data-roll>Reviews</a>
+        <a href="#about" class="nav__link" data-roll>About Us</a>
+        <a href="#contact" class="nav__link" data-roll>Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <div class="status-pill mono" id="navStatus" title="Current kitchen hours">
+          <span class="status-pill__dot"></span>
+          <span class="status-pill__text" id="navStatusText">Checking hours…</span>
+        </div>
+
+        <label class="lang-picker mono" title="Language selection (English active; more languages planned)">
+          <span class="sr-only">Language</span>
+          <select id="langSelect" aria-label="Menu language">
+            <option value="en" selected>EN</option>
+            <option value="future" disabled>More soon</option>
+          </select>
+        </label>
+
+        <a href="#menu" class="btn btn--primary nav__cta" data-magnetic id="navMenuBtn">
+          <span>Menu</span>
+        </a>
+
+        <button type="button" class="btn btn--outline nav__orders-btn" id="navOrdersBtn" hidden aria-label="View your placed orders">
+          <span>Orders</span>
+          <span class="cart-btn__count mono" id="navOrdersCount">0</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="navCartBtn" aria-label="Open your order cart" aria-controls="cartDrawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7h12l1.2 12.2A1.6 1.6 0 0 1 17.6 21H6.4a1.6 1.6 0 0 1-1.6-1.8L6 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M9 7V5.5a3 3 0 0 1 6 0V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="cart-btn__label">Order</span>
+          <span class="cart-btn__count mono" id="navCartCount">0</span>
+        </button>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuOverlay">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile / Fullscreen Overlay Menu -->
+  <div class="overlay-menu" id="menuOverlay" aria-hidden="true" data-lenis-prevent>
+    <div class="overlay-menu__inner">
+      <div class="overlay-menu__eyebrow mono" id="overlayBrand">MR. BIRIYANIWALA · DIGITAL MENU</div>
+      <ul class="overlay-menu__list">
+        <li><a href="#menu" class="overlay-menu__link" data-overlay-link><span>01</span> Explore Menu</a></li>
+        <li><a href="#reviews" class="overlay-menu__link" data-overlay-link><span>02</span> Guest Reviews</a></li>
+        <li><a href="#about" class="overlay-menu__link" data-overlay-link><span>03</span> About Us</a></li>
+        <li><a href="#contact" class="overlay-menu__link" data-overlay-link><span>04</span> Contact &amp; Hours</a></li>
+      </ul>
+      <div class="overlay-menu__footer mono">
+        <span id="overlayHours">Tue–Sun · 12:00–23:00</span>
+        <a href="tel:+914048125590" id="overlayPhone">+91 40 4812 5590</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- SECTION 2 · STAGE 2: MULTI-DISH RESTAURANT HERO -->
+    <section class="hero" id="hero" aria-label="Restaurant culinary showcase">
+      <div class="hero__stage" id="heroStage">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <!-- Subtle floating saffron, spice & herb accents -->
+        <div class="hero__particles" id="heroParticles" aria-hidden="true">
+          <span class="hero__particle hero__particle--saffron" style="top:18%;left:14%"></span>
+          <span class="hero__particle hero__particle--ember" style="top:24%;right:10%"></span>
+          <span class="hero__particle hero__particle--herb" style="bottom:26%;left:16%"></span>
+          <span class="hero__particle hero__particle--saffron" style="top:14%;right:28%"></span>
+          <span class="hero__particle hero__particle--spice" style="bottom:18%;right:14%"></span>
+          <span class="hero__particle hero__particle--ember" style="top:64%;left:9%"></span>
+        </div>
+
+        <div class="hero__word-wrap" aria-hidden="true">
+          <div class="hero__word" id="heroWord"></div>
+        </div>
+
+        <div class="hero__grid">
+          <!-- Left: Whole Restaurant Identity, Availability, Multi-Course Summary & CTAs -->
+          <div class="hero__info" id="heroInfo">
+            <div class="hero__eyebrow-row">
+              <span class="hero__eyebrow mono" id="heroBrandEyebrow">MR. BIRIYANIWALA · DIGITAL KITCHEN</span>
+              <span class="hero__availability mono" id="heroAvailability">
+                <span class="hero__avail-dot" aria-hidden="true"></span>
+                <span id="heroAvailText">Checking kitchen hours…</span>
+              </span>
+            </div>
+
+            <h1 class="hero__title" id="heroTitle">
+              <span class="line-mask"><span class="line-inner" id="heroTitleL1">Fire, Copper</span></span>
+              <span class="line-mask"><span class="line-inner line-inner--italic" id="heroTitleL2">&amp; Living Flavour.</span></span>
+            </h1>
+
+            <p class="hero__welcome" id="heroWelcome">
+              From saffron-sealed Hyderabadi dum biryani to 480°C charcoal kebabs, velvety makhani curries, blistered breads, and cool Alphonso lassi—explore every course of the kitchen.
+            </p>
+
+            <!-- Interactive Multi-Category Course Pills -->
+            <div class="hero__courses mono" id="heroCoursePills" aria-label="Featured culinary categories"></div>
+
+            <div class="hero__ctas">
+              <a href="#showcase" class="cta-pill cta-pill--primary" data-magnetic id="heroExploreBtn">
+                <span id="heroExploreLabel">Explore Menu</span>
+                <span class="mono">↓</span>
+              </a>
+              <a href="#menu" class="cta-pill" data-magnetic id="heroViewMenuBtn">
+                <span>View Menu</span>
+                <span class="mono">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Multi-Dish Layered Editorial Composition (populated from RESTAURANT dishes) -->
+          <div class="hero__mosaic" id="heroMosaic" aria-label="Featured multi-dish preview"></div>
+        </div>
+
+        <div class="hero__scroll-cue mono" id="heroScrollCue" aria-hidden="true">
+          <span>SCROLL TO DISCOVER ALL COURSES</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU DISCOVERY MARQUEE -->
+    <section class="marquee" id="marquee" aria-label="Menu discovery highlights">
+      <div class="marquee__track" data-marquee-row="1">
+        <div class="marquee__inner">
+          <span>Hyderabadi Dum Biryani</span><span class="star">✦</span>
+          <span>Velvety Makhani Curries</span><span class="star">✦</span>
+          <span>480°C Charcoal Tandoori</span><span class="star">✦</span>
+          <span>Seekh Kebabs &amp; Paneer Tikka</span><span class="star">✦</span>
+          <span>24-Hour Dal &amp; Garlic Naan</span><span class="star">✦</span>
+          <span>Chilled Alphonso Lassi</span><span class="star">✦</span>
+        </div>
+        <div class="marquee__inner" aria-hidden="true">
+          <span>Hyderabadi Dum Biryani</span><span class="star">✦</span>
+          <span>Velvety Makhani Curries</span><span class="star">✦</span>
+          <span>480°C Charcoal Tandoori</span><span class="star">✦</span>
+          <span>Seekh Kebabs &amp; Paneer Tikka</span><span class="star">✦</span>
+          <span>24-Hour Dal &amp; Garlic Naan</span><span class="star">✦</span>
+          <span>Chilled Alphonso Lassi</span><span class="star">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 · STAGE 3: SCROLL-DRIVEN MULTI-DISH CULINARY SHOWCASE -->
+    <section class="showcase section" id="showcase" aria-label="Multi-dish culinary journey">
+      <div class="container">
+        <!-- Phase 1: Overall Multi-Dish Collection Introduction -->
+        <div class="showcase__intro" id="showcaseIntro">
+          <div class="showcase__intro-copy">
+            <span class="eyebrow mono">MULTI-COURSE SHOWCASE</span>
+            <h2 class="headline reveal-headline">
+              <span class="line-mask"><span class="line-inner">Eight Expressions of</span></span>
+              <span class="line-mask"><span class="line-inner"><em>Flame, Steam &amp; Spice.</em></span></span>
+            </h2>
+            <p class="showcase__lead" id="showcaseLead">
+              Scroll to move through the entire kitchen—from saffron-sealed copper handis and live charcoal skewers to slow-simmered lentils, clay-wall breads, and chilled coolers.
+            </p>
+          </div>
+          <div class="showcase__overview" id="showcaseOverview" aria-hidden="true"></div>
+        </div>
+
+        <!-- Phase 2 & 3: Scroll-Driven Category & Individual Dish Chapters -->
+        <div class="showcase__chapters" id="showcaseChapters"></div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL RESTAURANT INTRODUCTION (Between Hero and Menu) -->
+    <section class="about section" id="about" aria-label="About the restaurant">
+      <div class="container about__grid">
+        <div class="about__copy">
+          <span class="eyebrow mono">CRAFT &amp; TRADITION</span>
+          <h2 class="headline reveal-headline">
+            <span class="line-mask"><span class="line-inner">Crafted with Fire.</span></span>
+            <span class="line-mask"><span class="line-inner"><em>Served with Passion.</em></span></span>
+          </h2>
+          <p class="about__story" id="aboutStory"></p>
+
+          <dl class="about__facts">
+            <div>
+              <dt class="mono">CUISINE</dt>
+              <dd id="aboutCuisine"></dd>
+            </div>
+            <div>
+              <dt class="mono">PREPARATION &amp; INGREDIENTS</dt>
+              <dd id="aboutAtmosphere"></dd>
+            </div>
+            <div>
+              <dt class="mono">SIGNATURE DISHES</dt>
+              <dd id="aboutSignatures"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about__visuals" id="aboutVisuals">
+          <figure class="about__card about__card--tall" data-cursor="Look" data-parallax="0.12">
+            <img id="aboutSpicesImg" src="/public/images/restaurant/whole-spices.webp" alt="Whole toasted spices and saffron strands" loading="lazy" />
+            <figcaption class="mono">WHOLE MORNING-TOASTED SPICES</figcaption>
+          </figure>
+          <div class="about__stack">
+            <figure class="about__card" data-cursor="Taste" data-parallax="-0.08">
+              <img id="aboutGravyImg" src="/public/images/dishes/makhani/butter-chicken.webp" alt="Slow-reduced makhani gravy in copper handi" loading="lazy" />
+              <figcaption class="mono">SLOW-REDUCED GRAVIES</figcaption>
+            </figure>
+            <figure class="about__card" data-cursor="Fire" data-parallax="0.06">
+              <img id="aboutFeastImg" src="/public/images/hero/royal-feast-hero.webp" alt="Signature spread from the kitchen" loading="lazy" />
+              <figcaption class="mono">TRADITIONAL COPPER HANDI SERVICE</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 · MAIN RESTAURANT MENU (Primary Experience) -->
+    <section class="menu section" id="menu" aria-label="Restaurant Menu">
+      <div class="container">
+        <div class="section-head menu__head">
+          <div>
+            <span class="eyebrow mono">THE MENU</span>
+            <h2 class="headline reveal-headline">
+              <span class="line-mask"><span class="line-inner">Explore tonight's</span></span>
+              <span class="line-mask"><span class="line-inner"><em>kitchen</em> menu.</span></span>
+            </h2>
+          </div>
+          <p class="menu__sub">Search by dish or ingredient, filter vegetarian or non-vegetarian options, and select any dish to view ingredients, allergens, spice level, and guest reviews.</p>
+        </div>
+
+        <!-- Sticky-friendly Menu Controls: Search + Diet Filters + Category Tabs -->
+        <div class="menu-controls">
+          <div class="menu-controls__top">
+            <div class="menu-search">
+              <svg class="menu-search__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+                <path d="M13.5 13.5 L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="menuSearch"
+                class="menu-search__input"
+                placeholder="Search dishes or ingredients (e.g. biryani, paneer, garlic)..."
+                aria-label="Search dishes by name or ingredient"
+              />
+              <button type="button" id="menuSearchClear" class="menu-search__clear mono" hidden aria-label="Clear search">CLEAR</button>
+            </div>
+
+            <div class="diet-filters" role="group" aria-label="Dietary filter">
+              <button type="button" class="filter-pill is-active" data-diet="all">All Dishes</button>
+              <button type="button" class="filter-pill filter-pill--veg" data-diet="veg">
+                <span class="diet-dot diet-dot--veg" aria-hidden="true"></span> Vegetarian
+              </button>
+              <button type="button" class="filter-pill filter-pill--nonveg" data-diet="nonveg">
+                <span class="diet-dot diet-dot--nonveg" aria-hidden="true"></span> Non-Veg
+              </button>
+              <button type="button" class="filter-pill" id="availToggle" aria-pressed="false">Available Now</button>
+            </div>
+          </div>
+
+          <div class="menu-cat-strip" id="menuCategoryVisuals" aria-label="Category photo shortcuts"></div>
+
+          <div class="menu-cats-wrap">
+            <div class="menu-cats" id="menuCategoryTabs" role="tablist" aria-label="Menu categories"></div>
+            <div class="menu-count mono" id="menuResultCount" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Dish Cards Grid -->
+        <div class="dish-grid" id="dishGrid"></div>
+
+        <!-- Empty State when filters/search match nothing -->
+        <div class="menu-empty" id="menuEmpty" hidden>
+          <span class="eyebrow mono">NO MATCHING DISHES</span>
+          <h3>Nothing on the menu matches your current filters.</h3>
+          <p id="menuEmptyMsg">Try clearing your search query or switching back to all categories.</p>
+          <button type="button" class="cta-pill cta-pill--primary" id="menuResetBtn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 · CUSTOMER REVIEWS & INSIGHTS -->
+    <section class="reviews section" id="reviews" aria-label="Customer Reviews">
+      <div class="container">
+        <div class="reviews__top">
+          <div>
+            <span class="eyebrow mono">GUEST FEEDBACK · SAMPLE REVIEWS</span>
+            <h2 class="headline reveal-headline">
+              <span class="line-mask"><span class="line-inner">What guests say</span></span>
+              <span class="line-mask"><span class="line-inner">about the <em>dishes.</em></span></span>
+            </h2>
+          </div>
+
+          <div class="reviews__summary" id="reviewsSummary">
+            <div class="reviews__score mono" id="reviewsScore">4.8 ★</div>
+            <div class="reviews__meta mono" id="reviewsTotal">Based on 885 sample reviews</div>
+          </div>
+        </div>
+
+        <p class="reviews__disclosure mono" id="reviewsDisclosure">
+          Sample demonstration reviews shown below. Original guest reviews remain clearly distinct from any future DishCheck AI summaries.
+        </p>
+
+        <div class="reviews__grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 · RESTAURANT INFORMATION -->
+    <section class="visit section" id="contact" aria-label="Restaurant information and location">
+      <div class="visit__bg" aria-hidden="true">
+        <img id="visitBgImg" src="/public/images/restaurant/charcoal-embers.webp" alt="Charcoal tandoor embers inside Mr. Biryanivala" loading="lazy" />
+        <div class="visit__scrim"></div>
+      </div>
+
+      <div class="container visit__content">
+        <div class="visit__top">
+          <div>
+            <span class="eyebrow mono">VISIT &amp; CONTACT</span>
+            <h2 class="headline reveal-headline">
+              <span class="line-mask"><span class="line-inner">Find the dining</span></span>
+              <span class="line-mask"><span class="line-inner"><em>room.</em></span></span>
+            </h2>
+          </div>
+
+          <div class="visit__live mono">
+            <div class="visit__clock" id="visitClock">Local time · --:--</div>
+            <div class="visit__status" id="visitStatus">Checking kitchen…</div>
+          </div>
+        </div>
+
+        <div class="visit__details">
+          <div class="visit__col">
+            <span class="mono visit__label">ADDRESS</span>
+            <p id="visitAddress"></p>
+          </div>
+          <div class="visit__col">
+            <span class="mono visit__label">OPENING HOURS</span>
+            <p id="visitHours"></p>
+          </div>
+          <div class="visit__col">
+            <span class="mono visit__label">CONTACT &amp; SOCIAL</span>
+            <p>
+              <a href="#" id="visitPhone"></a><br />
+              <a href="#" target="_blank" rel="noopener noreferrer" id="visitInsta"></a>
+            </p>
+          </div>
+          <div class="visit__col visit__map-card">
+            <span class="mono visit__label">LOCATION MAP</span>
+            <p class="visit__map-note" id="visitMapNote">Jubilee Hills · Table QR Digital Menu</p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline mono" id="ctaDirections">
+              <span>Open Directions ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="visit__ctas">
+          <a href="#" class="cta-pill cta-pill--primary" id="ctaCall" data-magnetic>
+            <span>Call the Restaurant</span>
+            <span class="mono">→</span>
+          </a>
+          <a href="#menu" class="cta-pill" data-magnetic>
+            <span>Back to Menu</span>
+            <span class="mono">↑</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 9 · FOOTER (Restaurant-dominant + subtle DishCheck attribution) -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="nav__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 7 C11 5, 13 3, 12 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M16 6 C15 4, 17 2, 16 0.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M20 7 C19 5, 21 3, 20 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M9 13 C11 10, 21 10, 23 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M7 15 H25" stroke="var(--saffron)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M8 16.5 C5 20, 6 26, 12 28.5 C14.5 29.5, 17.5 29.5, 20 28.5 C26 26, 27 20, 24 16.5 Z" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </span>
+          <div>
+            <div class="footer__brand-name" id="footerBrandName">Mr. Biriyaniwala</div>
+            <div class="footer__brand-sub mono" id="footerTagline">Hyderabadi Dum Biryani &amp; Charcoal Tandoor House</div>
+          </div>
+        </div>
+
+        <nav class="footer__nav mono" aria-label="Footer navigation">
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer__contact mono">
+          <a href="#" id="footerPhone"></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="footerInsta"></a>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" id="footerWordmark" aria-hidden="true"></div>
+
+      <div class="footer__bottom mono">
+        <span id="footerCopy">© Mr. Biriyaniwala</span>
+        <div class="footer__bottom-right">
+          <button type="button" class="footer__replay mono" id="replayIntroBtn">Replay Intro ↺</button>
+          <span class="footer__powered">Powered by DishCheck</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SECTION 4 & 5 · DISH DETAIL MODAL (Centered 2-Column Desktop / Responsive Mobile) -->
+  <div class="dish-drawer" id="dishDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" data-lenis-prevent>
+    <div class="dish-drawer__backdrop" id="drawerBackdrop"></div>
+    <article class="dish-drawer__panel" tabindex="-1">
+      <button type="button" class="dish-drawer__close mono" id="drawerClose" aria-label="Close dish details">CLOSE ✕</button>
+
+      <div class="dish-drawer__layout" id="drawerLayout">
+        <!-- Left Column (~45% desktop): Prominent dish photography + preparation & rating summary -->
+        <div class="dish-drawer__media-col">
+          <div class="dish-drawer__media">
+            <img id="drawerImg" src="/public/images/ui/dish-fallback.webp" alt="" />
+            <video id="drawerVideo" muted playsinline loop hidden></video>
+            <button type="button" class="drawer-explode-btn mono" id="drawerExplodeToggle" hidden>
+              Preview Ingredient Explosion
+            </button>
+          </div>
+
+          <div class="dish-drawer__media-meta">
+            <div class="drawer-badges">
+              <span class="diet-tag" id="drawerVegBadge"></span>
+              <span class="avail-tag mono" id="drawerAvailBadge"></span>
+              <span class="spice-tag mono" id="drawerSpiceBadge"></span>
+            </div>
+            <div class="drawer-rating mono" id="drawerRating"></div>
+            <p class="drawer-prep-summary" id="drawerPrep"></p>
+          </div>
+        </div>
+
+        <!-- Right Column (~55% desktop): Dish info, ordering actions, DishCheck AI & full breakdown -->
+        <div class="dish-drawer__info-col" id="drawerScroll">
+          <div class="dish-drawer__body">
+            <div class="drawer-head">
+              <div>
+                <span class="eyebrow mono" id="drawerCategory"></span>
+                <h2 class="drawer-title" id="drawerTitle"></h2>
+              </div>
+              <div class="drawer-price mono" id="drawerPrice"></div>
+            </div>
+
+            <p class="drawer-desc" id="drawerDesc"></p>
+
+            <!-- Frontend Ordering Bar (hidden automatically if orderingEnabled === false) -->
+            <section class="drawer-order" id="drawerOrderSection" aria-label="Order options">
+              <div class="drawer-order__row">
+                <div class="qty-stepper" role="group" aria-label="Select quantity">
+                  <button type="button" class="qty-stepper__btn" id="drawerQtyMinus" aria-label="Decrease quantity">−</button>
+                  <span class="qty-stepper__val mono" id="drawerQtyVal" aria-live="polite">1</span>
+                  <button type="button" class="qty-stepper__btn" id="drawerQtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+
+                <div class="drawer-order__total">
+                  <span class="mono drawer-order__total-label">TOTAL</span>
+                  <strong class="mono drawer-order__total-val" id="drawerOrderTotal">₹0</strong>
+                </div>
+
+                <button type="button" class="cta-pill cta-pill--primary drawer-order__add" id="drawerAddToOrder">
+                  <span>Add to Order</span>
+                  <span class="mono">+</span>
+                </button>
+              </div>
+
+              <div class="drawer-order__feedback" id="drawerOrderFeedback" hidden role="status" aria-live="polite">
+                <span id="drawerOrderFeedbackMsg">Added to your order.</span>
+                <button type="button" class="drawer-order__view-cart mono" id="drawerViewCartBtn">View Cart →</button>
+              </div>
+            </section>
+
+            <!-- DishCheck AI Direct Integration Card -->
+            <section class="drawer-ai-card" aria-label="Ask DishCheck AI about this dish">
+              <div class="drawer-ai-card__head">
+                <span class="dc-orb__sphere drawer-ai-card__orb" aria-hidden="true">
+                  <span class="dc-orb__plasma"></span>
+                  <span class="dc-orb__core"></span>
+                  <span class="dc-orb__specular"></span>
+                  <span class="dc-orb__rim"></span>
+                </span>
+                <div class="drawer-ai-card__copy">
+                  <span class="drawer-ai-card__eyebrow mono">DISHCHECK AI</span>
+                  <h3 class="drawer-ai-card__title">Have questions about this dish?</h3>
+                  <p class="drawer-ai-card__sub">Ask DishCheck AI about ingredients, allergens, spice levels and more.</p>
+                </div>
+              </div>
+              <div class="drawer-ai-card__actions">
+                <button type="button" class="drawer-ai-card__btn" id="drawerOpenAiBtn">
+                  <span>Ask a Question</span>
+                  <span class="mono">→</span>
+                </button>
+              </div>
+            </section>
+
+            <div class="drawer-grid">
+              <section class="drawer-block">
+                <div class="drawer-block__head">
+                  <h3 class="mono">INGREDIENTS</h3>
+                  <span class="sample-tag mono">Sample data</span>
+                </div>
+                <ul class="drawer-tags" id="drawerIngredients"></ul>
+              </section>
+
+              <section class="drawer-block">
+                <div class="drawer-block__head">
+                  <h3 class="mono">ALLERGEN INFORMATION</h3>
+                  <span class="sample-tag mono">Sample notice</span>
+                </div>
+                <ul class="drawer-list" id="drawerAllergens"></ul>
+                <p class="drawer-caution">Sample demonstration data only. Please confirm severe allergies or cross-contact precautions with our kitchen staff before ordering.</p>
+              </section>
+
+              <section class="drawer-block">
+                <div class="drawer-block__head">
+                  <h3 class="mono">DIETARY SUITABILITY</h3>
+                </div>
+                <ul class="drawer-tags" id="drawerDietary"></ul>
+              </section>
+            </div>
+
+            <!-- Dish-Specific Sample Customer Reviews -->
+            <section class="drawer-block">
+              <div class="drawer-block__head">
+                <h3 class="mono">GUEST REVIEWS FOR THIS DISH</h3>
+                <span class="sample-tag mono">Sample reviews</span>
+              </div>
+              <div class="drawer-reviews" id="drawerReviews"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- CART & CHECKOUT MODAL (Centered Layout, Single Scroll Container) -->
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" data-lenis-prevent>
+    <div class="cart-drawer__backdrop" id="cartBackdrop"></div>
+    <article class="cart-drawer__panel" tabindex="-1">
+      <header class="cart-drawer__header">
+        <div>
+          <span class="eyebrow mono" id="cartRestaurantLabel">MR. BIRIYANIWALA</span>
+          <h2 class="cart-drawer__title" id="cartTitle">Cart &amp; Checkout</h2>
+        </div>
+        <button type="button" class="dish-drawer__close cart-drawer__close mono" id="cartClose" aria-label="Close cart modal">CLOSE ✕</button>
+      </header>
+
+      <div class="cart-drawer__body" id="cartScrollBody">
+        <div class="cart-drawer__grid">
+          <div class="cart-items-col" id="cartItemsWrap"></div>
+
+          <aside class="cart-summary-col" aria-label="Order summary">
+            <h3 class="cart-summary__heading mono">ORDER SUMMARY</h3>
+
+            <div class="cart-summary">
+              <div class="cart-summary__row">
+                <span>Items</span>
+                <span class="mono" id="cartTotalCount">0</span>
+              </div>
+              <div class="cart-summary__row">
+                <span>Subtotal</span>
+                <span class="mono" id="cartSubtotalPrice">₹0</span>
+              </div>
+              <div class="cart-summary__row">
+                <span id="cartTaxLabel">Taxes &amp; Charges (5% GST)</span>
+                <span class="mono" id="cartTaxPrice">₹0</span>
+              </div>
+              <div class="cart-summary__row cart-summary__row--total">
+                <span>Final Payable</span>
+                <strong class="mono" id="cartTotalPrice">₹0</strong>
+              </div>
+              <p class="cart-summary__note">Final totals are validated by the DishCheck backend prior to payment confirmation.</p>
+            </div>
+
+            <div class="cart-drawer__actions">
+              <button type="button" class="cta-pill cta-pill--primary" id="cartProceedBtn">Proceed to Payment →</button>
+              <button type="button" class="btn btn--outline" id="cartContinueBtn">Continue Ordering</button>
+              <button type="button" class="cart-clear-link mono" id="cartClearBtn">Clear Cart</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- DEDICATED PAYMENT MODAL (Backend-verified; never fakes payment completion) -->
+  <div class="checkout-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" aria-hidden="true" data-lenis-prevent>
+    <div class="checkout-modal__backdrop" id="paymentBackdrop"></div>
+    <article class="checkout-modal__panel" tabindex="-1">
+      <header class="checkout-modal__header">
+        <div>
+          <span class="eyebrow mono" id="paymentRestaurantLabel">SECURE CHECKOUT</span>
+          <h2 class="checkout-modal__title" id="paymentTitle">Select Payment Method</h2>
+        </div>
+        <button type="button" class="dish-drawer__close mono" id="paymentClose" aria-label="Close payment modal">CLOSE ✕</button>
+      </header>
+
+      <div class="checkout-modal__body">
+        <div class="demo-mode-banner" id="paymentModeBanner">
+          <span class="demo-mode-banner__pill mono">DEMO MODE</span>
+          <span class="demo-mode-banner__text">Simulated checkout for project demonstration. No real money or external bank charge is processed.</span>
+        </div>
+
+        <div id="paymentSelectionStage">
+          <section class="payment-summary" aria-label="Order summary">
+            <div class="payment-summary__head mono">
+              <span>ORDER SUMMARY</span>
+              <span id="paymentItemCount">0 ITEMS</span>
+            </div>
+            <ul class="payment-summary__list" id="paymentItemsList"></ul>
+            <div class="payment-summary__totals">
+              <div class="cart-summary__row mono">
+                <span>SUBTOTAL</span>
+                <span id="paymentSubtotal">₹0</span>
+              </div>
+              <div class="cart-summary__row mono">
+                <span>TAXES &amp; CHARGES</span>
+                <span id="paymentTax">₹0</span>
+              </div>
+              <div class="cart-summary__row cart-summary__row--total">
+                <span>Total Payable</span>
+                <strong class="mono" id="paymentTotal">₹0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="payment-methods" aria-label="Payment methods">
+            <h3 class="mono payment-methods__label">SELECT PAYMENT METHOD</h3>
+            <div class="payment-methods__grid" id="paymentMethodsGrid">
+              <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="upi" checked />
+                <span class="pay-option__body">
+                  <strong>UPI</strong>
+                  <span>Instant simulated UPI app confirmation</span>
+                </span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="card" />
+                <span class="pay-option__body">
+                  <strong>Credit / Debit Card</strong>
+                  <span>Simulated card authorization (no card data stored)</span>
+                </span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="netbanking" />
+                <span class="pay-option__body">
+                  <strong>Net Banking</strong>
+                  <span>Simulated bank approval verification screen</span>
+                </span>
+              </label>
+              <label class="pay-option" id="codPaymentOption">
+                <input type="radio" name="paymentMethod" value="pay_at_table" />
+                <span class="pay-option__body">
+                  <strong>Cash on Delivery / Pay at Table</strong>
+                  <span>Pay when served or delivered (Pending status)</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Dynamic Method-Specific Interactive Screen -->
+          <section class="demo-method-panel" id="paymentMethodPanel" aria-label="Selected payment method interface"></section>
+
+          <!-- Predictable Demo Outcome Control (Demo Mode Only) -->
+          <section class="demo-outcome-panel" id="demoOutcomePanel" aria-label="Demo scenario simulator">
+            <div class="demo-outcome-panel__head">
+              <span class="mono">DEMO TESTING SCENARIO</span>
+              <span class="demo-outcome-panel__hint">Switch between success and failure for live demos</span>
+            </div>
+            <div class="demo-outcome-tabs" role="group" aria-label="Simulated payment result">
+              <button type="button" class="demo-outcome-btn is-active mono" data-demo-outcome="success">Simulate Success ✓</button>
+              <button type="button" class="demo-outcome-btn mono" data-demo-outcome="fail">Simulate Failure ✕</button>
+            </div>
+            <div class="demo-failure-reason-wrap" id="demoFailureReasonWrap" hidden>
+              <label class="field">
+                <span class="mono">SIMULATED FAILURE REASON</span>
+                <select id="demoFailureReasonSelect">
+                  <option value="Simulated UPI / Bank Authorization Declined (Demo Mode)">Bank Authorization Declined (Demo)</option>
+                  <option value="Simulated Insufficient Demo Balance">Insufficient Demo Funds (Demo)</option>
+                  <option value="Simulated Payment Timeout — Please Retry">Gateway Timeout Simulation (Demo)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <div class="payment-status" id="paymentStatusBox" hidden role="status" aria-live="polite"></div>
+
+          <div class="checkout-modal__actions">
+            <button type="button" class="btn btn--outline" id="paymentBackBtn">← Back to Cart</button>
+            <button type="button" class="cta-pill cta-pill--primary" id="paymentConfirmBtn">
+              <span id="paymentConfirmLabel">Verify &amp; Pay</span>
+              <span class="mono" id="paymentConfirmAmount">₹0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Processing Stage -->
+        <div class="demo-processing" id="paymentProcessingState" hidden aria-live="polite">
+          <div class="demo-processing__ring" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle class="demo-processing__track" cx="40" cy="40" r="34" stroke-width="2" />
+              <circle class="demo-processing__arc" cx="40" cy="40" r="34" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="eyebrow mono">DEMO PAYMENT IN PROGRESS</span>
+          <h3 class="demo-processing__title">Processing your payment...</h3>
+          <p class="demo-processing__sub" id="paymentProcessingSub">Simulating payment confirmation · No real charge</p>
+          <div class="demo-processing__bar" aria-hidden="true"><span></span></div>
+        </div>
+
+        <!-- Simulated Failure Result Screen -->
+        <div class="demo-failure" id="paymentFailureState" hidden aria-live="polite">
+          <div class="demo-failure__icon mono" aria-hidden="true">✕</div>
+          <span class="eyebrow mono" style="color:#fca5a5;">DEMO TRANSACTION DECLINED</span>
+          <h3 class="demo-failure__title">Payment Failed – DEMO</h3>
+          <p class="demo-failure__reason" id="paymentFailureReasonText">Simulated payment declined. No money was deducted.</p>
+          <div class="demo-failure__meta mono" id="paymentFailureMeta"></div>
+          <div class="checkout-modal__actions" style="justify-content:center;width:100%;">
+            <button type="button" class="btn btn--outline" id="paymentFailBackBtn">← Back to Cart</button>
+            <button type="button" class="cta-pill cta-pill--primary" id="paymentRetryBtn">Retry Payment ↻</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- FULL-SCREEN ORDER CONFIRMATION & TRACKING VIEW (Opens ONLY on verified backend order confirmation) -->
+  <section class="order-confirm" id="orderConfirmationView" role="dialog" aria-modal="true" aria-labelledby="confirmHeading" aria-hidden="true" hidden data-lenis-prevent>
+    <div class="order-confirm__inner">
+      <div class="order-confirm__check" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle class="check-ring" cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.2" />
+          <path class="check-mark" d="M20 33 L28 41 L45 23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <span class="eyebrow mono" id="confirmRestaurantName">MR. BIRIYANIWALA</span>
+      <h2 class="order-confirm__title" id="confirmHeading">Payment Successful – DEMO</h2>
+      <p class="order-confirm__sub" id="confirmSubtext">Your simulated demonstration order has been recorded cleanly in our kitchen backend.</p>
+      <blockquote class="order-confirm__quote" id="confirmQuote">“Good food is the foundation of genuine happiness.”</blockquote>
+
+      <div class="order-confirm__card">
+        <div class="order-confirm__meta mono">
+          <div>
+            <span>ORDER ID</span>
+            <strong id="confirmOrderId">—</strong>
+          </div>
+          <div>
+            <span>DEMO TRANSACTION ID</span>
+            <strong id="confirmTxnId">—</strong>
+          </div>
+          <div>
+            <span>PAYMENT METHOD</span>
+            <strong id="confirmPayMethod">—</strong>
+          </div>
+          <div>
+            <span>AMOUNT</span>
+            <strong id="confirmTotal">—</strong>
+          </div>
+          <div>
+            <span>DATE &amp; TIME</span>
+            <strong id="confirmDateTime">—</strong>
+          </div>
+          <div>
+            <span>KITCHEN STATUS</span>
+            <strong id="confirmOrderStatus">PENDING</strong>
+          </div>
+          <div>
+            <span>PAYMENT STATUS</span>
+            <strong id="confirmPaymentStatus">DEMO SUCCESS</strong>
+          </div>
+        </div>
+        <div id="confirmPrepWrap" class="order-confirm__prep mono" hidden>
+          <span>ESTIMATED PREPARATION TIME: </span><strong id="confirmPrepTime">—</strong>
+        </div>
+        <ul class="order-confirm__items" id="confirmItemsList"></ul>
+      </div>
+
+      <div class="order-confirm__actions">
+        <button type="button" class="btn btn--outline" id="confirmOrderMoreBtn">Order More</button>
+        <button type="button" class="cta-pill cta-pill--primary" id="confirmViewOrderBtn">Continue to Order Tracking</button>
+        <button type="button" class="btn btn--outline" id="confirmLeaveReviewBtn">Rate &amp; Review Experience →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED LIVE ORDER TRACKING VIEW (/order-tracking/:orderId) -->
+  <section class="order-confirm order-tracking" id="orderTrackingView" role="dialog" aria-modal="true" aria-labelledby="trackHeading" aria-hidden="true" hidden data-lenis-prevent>
+    <div class="order-confirm__inner">
+      <div class="order-tracking__badge mono">LIVE ORDER TRACKER · REAL-TIME BACKEND STATUS</div>
+      <span class="eyebrow mono" id="trackRestaurantName">MR. BIRIYANIWALA</span>
+      <h2 class="order-confirm__title" id="trackHeading">Tracking Order <span id="trackOrderId">—</span></h2>
+      <p class="order-confirm__sub" id="trackSubtext">Live kitchen preparation and payment status from our restaurant console.</p>
+
+      <div class="order-tracking__status-row">
+        <div class="order-status-pill">
+          <span class="mono">KITCHEN / ORDER STATUS</span>
+          <strong id="trackKitchenStatus" class="mono">PENDING</strong>
+        </div>
+        <div class="order-status-pill order-status-pill--pay">
+          <span class="mono">PAYMENT STATUS</span>
+          <strong id="trackPaymentStatus" class="mono">DEMO SUCCESS</strong>
+        </div>
+      </div>
+
+      <ol class="order-progress-steps mono" id="trackProgressSteps" aria-label="Kitchen progress">
+        <li data-step="pending"><span>01</span>Pending</li>
+        <li data-step="accepted"><span>02</span>Accepted</li>
+        <li data-step="preparing"><span>03</span>Preparing</li>
+        <li data-step="ready"><span>04</span>Ready</li>
+        <li data-step="completed"><span>05</span>Completed</li>
+      </ol>
+
+      <div class="order-confirm__card">
+        <div class="order-confirm__meta mono">
+          <div>
+            <span>ORDER ID</span>
+            <strong id="trackMetaOrderId">—</strong>
+          </div>
+          <div>
+            <span>PAYMENT METHOD</span>
+            <strong id="trackPayMethod">—</strong>
+          </div>
+          <div>
+            <span>AMOUNT</span>
+            <strong id="trackTotal">—</strong>
+          </div>
+          <div>
+            <span>EST. PREP TIME</span>
+            <strong id="trackPrepTime">20–25 mins</strong>
+          </div>
+        </div>
+        <ul class="order-confirm__items" id="trackItemsList"></ul>
+      </div>
+
+      <div class="order-confirm__tracker">
+        <div class="order-tracker__head">
+          <h3 class="mono">KITCHEN TIMELINE</h3>
+          <button type="button" class="btn btn--outline mono" id="trackRefreshBtn" style="font-size:0.68rem;padding:0.34rem 0.72rem;">↻ Refresh Status</button>
+        </div>
+        <ul class="order-tracker__timeline mono" id="trackTimeline"></ul>
+      </div>
+
+      <div class="order-confirm__actions">
+        <button type="button" class="btn btn--outline" id="trackBackConfirmBtn">← Order Confirmation</button>
+        <button type="button" class="cta-pill cta-pill--primary" id="trackOrderMoreBtn">Order More</button>
+        <button type="button" class="btn btn--outline" id="trackReviewBtn">Rate &amp; Review Experience →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER ORDER HISTORY MODAL -->
+  <div class="checkout-modal" id="orderHistoryModal" role="dialog" aria-modal="true" aria-labelledby="orderHistoryTitle" aria-hidden="true" hidden data-lenis-prevent>
+    <div class="checkout-modal__backdrop" id="orderHistoryBackdrop"></div>
+    <article class="checkout-modal__panel" tabindex="-1">
+      <header class="checkout-modal__header">
+        <div>
+          <span class="eyebrow mono" id="orderHistoryRestLabel">RECENT TABLE ORDERS</span>
+          <h2 class="checkout-modal__title" id="orderHistoryTitle">Your Orders</h2>
+        </div>
+        <button type="button" class="dish-drawer__close mono" id="orderHistoryClose" aria-label="Close order history">CLOSE ✕</button>
+      </header>
+      <div class="checkout-modal__body" id="orderHistoryBody"></div>
+    </article>
+  </div>
+
+  <!-- POST-ORDER RATING & REVIEW MODAL (/order-review/:orderId) -->
+  <section class="checkout-modal" id="postOrderReviewView" role="dialog" aria-modal="true" aria-labelledby="reviewFlowTitle" aria-hidden="true" hidden data-lenis-prevent>
+    <div class="checkout-modal__backdrop" id="reviewModalBackdrop"></div>
+    <article class="checkout-modal__panel checkout-modal__panel--wide" tabindex="-1">
+      <header class="checkout-modal__header">
+        <div>
+          <span class="eyebrow mono" id="reviewOrderContextEyebrow">POST-ORDER FEEDBACK</span>
+          <h2 class="checkout-modal__title" id="reviewFlowTitle">How was your DishCheck experience?</h2>
+        </div>
+        <button type="button" class="dish-drawer__close mono" id="reviewModalClose" aria-label="Return to order confirmation">CLOSE ✕</button>
+      </header>
+
+      <div class="checkout-modal__body">
+        <div class="review-order-summary mono" id="reviewOrderSummaryBar" hidden></div>
+
+        <div class="review-flow__grid">
+          <!-- Option A: Review the Dish on DishCheck (All Ratings & Comment Optional; At Least One Contribution Required) -->
+          <form class="review-flow__card" id="dishReviewForm" novalidate>
+            <span class="eyebrow mono">OPTION A · DISHCHECK DISH REVIEW</span>
+            <h3>Review a Dish from Your Order</h3>
+            <p class="review-flow__desc">Every rating field and comment below is <strong>optional</strong> — share only what you wish (at least one rating or comment required).</p>
+
+            <label class="field">
+              <span class="mono">SELECT ORDERED DISH</span>
+              <select id="reviewDishSelect" required></select>
+            </label>
+            <p class="review-dish-status mono" id="reviewDishAlreadyNote" hidden></p>
+
+            <div class="rating-widgets" id="ratingWidgetsGrid">
+              <div class="star-widget" data-rating-key="overall">
+                <div class="star-widget__top">
+                  <span class="star-widget__label mono">Overall Rating <em class="opt-tag">(Optional)</em></span>
+                  <span class="star-widget__state mono" data-rating-state="overall">Not rated</span>
+                </div>
+                <div class="star-widget__stars" role="radiogroup" aria-label="Overall Rating optional">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  <button type="button" class="star-clear mono" data-star-clear="overall" hidden>Clear</button>
+                </div>
+              </div>
+
+              <div class="star-widget" data-rating-key="taste">
+                <div class="star-widget__top">
+                  <span class="star-widget__label mono">Taste <em class="opt-tag">(Optional)</em></span>
+                  <span class="star-widget__state mono" data-rating-state="taste">Not rated</span>
+                </div>
+                <div class="star-widget__stars" role="radiogroup" aria-label="Taste optional">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  <button type="button" class="star-clear mono" data-star-clear="taste" hidden>Clear</button>
+                </div>
+              </div>
+
+              <div class="star-widget" data-rating-key="presentation">
+                <div class="star-widget__top">
+                  <span class="star-widget__label mono">Presentation <em class="opt-tag">(Optional)</em></span>
+                  <span class="star-widget__state mono" data-rating-state="presentation">Not rated</span>
+                </div>
+                <div class="star-widget__stars" role="radiogroup" aria-label="Presentation optional">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  <button type="button" class="star-clear mono" data-star-clear="presentation" hidden>Clear</button>
+                </div>
+              </div>
+
+              <div class="star-widget" data-rating-key="portion">
+                <div class="star-widget__top">
+                  <span class="star-widget__label mono">Portion Size <em class="opt-tag">(Optional)</em></span>
+                  <span class="star-widget__state mono" data-rating-state="portion">Not rated</span>
+                </div>
+                <div class="star-widget__stars" role="radiogroup" aria-label="Portion Size optional">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  <button type="button" class="star-clear mono" data-star-clear="portion" hidden>Clear</button>
+                </div>
+              </div>
+
+              <div class="star-widget" data-rating-key="value">
+                <div class="star-widget__top">
+                  <span class="star-widget__label mono">Value for Money <em class="opt-tag">(Optional)</em></span>
+                  <span class="star-widget__state mono" data-rating-state="value">Not rated</span>
+                </div>
+                <div class="star-widget__stars" role="radiogroup" aria-label="Value for Money optional">
+                  <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  <button type="button" class="star-clear mono" data-star-clear="value" hidden>Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="recommend-pills">
+              <span class="mono" style="font-size:0.68rem;color:var(--cream-70);">WOULD YOU RECOMMEND THIS DISH? <em class="opt-tag">(Optional)</em></span>
+              <div class="recommend-pills__group" role="group" aria-label="Recommendation optional">
+                <button type="button" class="demo-sub-pill mono" data-rec-choice="true">Yes, Recommend ✓</button>
+                <button type="button" class="demo-sub-pill mono" data-rec-choice="false">Not For Me</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="mono">WRITTEN FEEDBACK <em class="opt-tag">(Optional)</em></span>
+              <textarea id="revComment" rows="3" placeholder="Share flavour, spice balance, or portion notes..."></textarea>
+            </label>
+
+            <label class="field">
+              <span class="mono">PHOTO UPLOAD <em class="opt-tag">(Optional)</em></span>
+              <input type="file" id="revPhoto" accept="image/*" />
+            </label>
+
+            <div class="payment-status" id="reviewSubmitStatus" hidden role="status" aria-live="polite"></div>
+            <div class="review-form__actions">
+              <button type="submit" class="cta-pill cta-pill--primary" id="reviewSubmitBtn">Submit Dish Review</button>
+              <button type="button" class="btn btn--outline" id="reviewBackConfirmBtn">← Back to Order Confirmation</button>
+            </div>
+          </form>
+
+          <!-- Option B: Review the Restaurant on Google (Separate, verified config URL only) -->
+          <div class="review-flow__card review-flow__card--google">
+            <span class="eyebrow mono">OPTION B · GOOGLE RESTAURANT REVIEW</span>
+            <div class="google-brand">
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.8c2.2-2.1 3.6-5.1 3.6-8.7z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.8-3c-1.1.7-2.5 1.2-4.2 1.2-3.2 0-5.9-2.2-6.9-5.1H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.1 14.2c-.3-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l3.9-3.1z"/>
+                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l3.9 3.1c1-2.9 3.7-5 6.9-5z"/>
+              </svg>
+              <h3>Review the Restaurant on Google</h3>
+            </div>
+            <p class="review-flow__desc">
+              Loved the service, ambience, or overall hospitality? Share a restaurant review directly on Google Maps. Google reviews are independent from DishCheck dish reviews.
+            </p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="cta-pill cta-pill--primary" id="googleReviewBtn" hidden>
+              <span>Review on Google</span>
+              <span class="mono">↗</span>
+            </a>
+            <div class="google-missing-box" id="googleReviewMissingNote" hidden>
+              <strong class="mono">GOOGLE REVIEW LINK NOT CONFIGURED</strong>
+              <p>An administrator can add the restaurant's verified Google Review URL in the DishCheck Admin Dashboard to activate this button.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger (cdnjs) & Lenis 1.1.13 (unpkg) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" crossorigin="anonymous"></script>
+
+  <script src="/js/restaurants.js"></script>
+  <script src="/js/dishcheck-order-service.js"></script>
+  <script src="/js/dishcheck-ai-service.js"></script>
+  <script src="/js/dishcheck-ai.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

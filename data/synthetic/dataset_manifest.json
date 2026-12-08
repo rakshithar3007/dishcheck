@@ -1,0 +1,107 @@
+{
+  "dataset_name": "DishCheck AI Synthetic Mysuru Restaurant RAG Dataset",
+  "version": "1.0.0",
+  "data_origin": "synthetic",
+  "city": "Mysuru, Karnataka",
+  "disclaimer": "This dataset contains artificially generated restaurant profiles, menus and customer reviews. It is intended exclusively for development, testing and evaluation of the DishCheck AI RAG application. It does not represent actual customer experiences or real restaurant information.",
+  "counts": {
+    "restaurants": 5,
+    "menu_items": 85,
+    "reviews": 180,
+    "dish_evidence": 253,
+    "test_questions": 62,
+    "expected_answers": 62
+  },
+  "per_restaurant": {
+    "rest_chamundi_tiffin": {
+      "name": "Chamundi Heritage Tiffin Room",
+      "qr_code_identifier": "QR-MYS-CHAMUNDI-01",
+      "dishes": 17,
+      "reviews": 36,
+      "evidence_records": 58,
+      "evaluation_questions": 17
+    },
+    "rest_kaveri_courtyard": {
+      "name": "Kaveri Courtyard Kitchen",
+      "qr_code_identifier": "QR-MYS-KAVERI-02",
+      "dishes": 17,
+      "reviews": 36,
+      "evidence_records": 52,
+      "evaluation_questions": 13
+    },
+    "rest_wodeyar_dum": {
+      "name": "Wodeyar Handi & Charcoal House",
+      "qr_code_identifier": "QR-MYS-WODEYAR-03",
+      "dishes": 17,
+      "reviews": 36,
+      "evidence_records": 48,
+      "evaluation_questions": 12
+    },
+    "rest_banyan_bistro": {
+      "name": "Banyan Leaf Botanical Bistro",
+      "qr_code_identifier": "QR-MYS-BANYAN-04",
+      "dishes": 17,
+      "reviews": 36,
+      "evidence_records": 48,
+      "evaluation_questions": 10
+    },
+    "rest_nalpak_tandoor": {
+      "name": "Nandi Arch Flame & Cafe",
+      "qr_code_identifier": "QR-MYS-NANDI-05",
+      "dishes": 17,
+      "reviews": 36,
+      "evidence_records": 47,
+      "evaluation_questions": 10
+    }
+  },
+  "distributions": {
+    "categories": {
+      "Breakfast": 20,
+      "Starters": 15,
+      "Main course": 16,
+      "Rice and noodles": 14,
+      "Desserts": 10,
+      "Beverages": 10
+    },
+    "review_sentiments": {
+      "positive": 119,
+      "negative": 31,
+      "mixed": 15,
+      "neutral": 15
+    },
+    "evidence_types": {
+      "texture": 46,
+      "taste": 63,
+      "freshness": 29,
+      "quality": 20,
+      "spice_level": 17,
+      "portion_size": 14,
+      "price_value": 13,
+      "general_opinion": 30,
+      "presentation": 10,
+      "quantity": 11
+    },
+    "evidence_sentiments": {
+      "positive": 193,
+      "negative": 50,
+      "neutral": 10
+    },
+    "evaluation_categories": {
+      "answerable": 26,
+      "conflicting_evidence": 10,
+      "unanswerable": 14,
+      "cross_restaurant": 12
+    }
+  },
+  "files": [
+    "restaurants.json",
+    "menu_items.json",
+    "reviews.jsonl",
+    "dish_evidence.jsonl",
+    "test_questions.jsonl",
+    "expected_answers.jsonl",
+    "dataset_manifest.json",
+    "dataset_quality_report.md",
+    "README.md"
+  ]
+}

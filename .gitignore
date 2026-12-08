@@ -26,3 +26,20 @@ data/chroma/
 Thumbs.db
 .vscode/
 .idea/
+
+# Environment secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases
+*.db
+
+# Generated vector databases
+data/chroma/
+data/synthetic/vector_store/
+processed/
+
