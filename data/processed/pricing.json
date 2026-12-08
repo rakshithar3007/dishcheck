@@ -1,0 +1,156 @@
+[
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH001",
+    "dish_name": "Hyderabadi Chicken Dum Biryani",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH002",
+    "dish_name": "Nizami Goat Dum Biryani",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH003",
+    "dish_name": "Subz Handi Dum Biryani",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH004",
+    "dish_name": "Charcoal Tandoori Chicken",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH005",
+    "dish_name": "Hand-minced Lamb Seekh Kebab",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH006",
+    "dish_name": "Ajwain-charred Paneer Tikka",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH007",
+    "dish_name": "Smoked Chilli and Garlic Prawns",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH008",
+    "dish_name": "Old Delhi Butter Chicken",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH009",
+    "dish_name": "24-Hours Dal Makhani",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH010",
+    "dish_name": "Roasted Kadai Paneer",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH011",
+    "dish_name": "Blistered Garlic Butter Naan",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH012",
+    "dish_name": "Flaky Lachha Paratha",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH013",
+    "dish_name": "Alphonso Mango Lassi",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  },
+  {
+    "restaurant_id": "REST001",
+    "dish_id": "DISH014",
+    "dish_name": "Chilled Saffron Phirni",
+    "price_inr": null,
+    "serving_size": "Unknown",
+    "price_verification_status": "not_provided",
+    "data_origin": "not_available",
+    "last_verified": null,
+    "source_reference": null
+  }
+]

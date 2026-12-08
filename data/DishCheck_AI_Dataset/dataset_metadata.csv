@@ -1,0 +1,17 @@
+key,value
+dataset_name,DishCheck AI synthetic demo dataset
+version,1.0
+restaurant_count,1
+dish_count,14
+review_count,112
+reviews_per_dish,8
+sentiment_distribution_per_dish,"{""Positive"": 3, ""Negative"": 2, ""Mixed"": 2, ""Neutral"": 1}"
+overall_sentiment_distribution,"{""Positive"": 42, ""Negative"": 28, ""Mixed"": 28, ""Neutral"": 14}"
+data_disclosure,All customer names and review texts are fictional synthetic examples generated for software testing. They are not genuine customer feedback.
+menu_source,User-provided handwritten menu image
+restaurant_identity,Placeholder only; no real restaurant identity supplied
+price_policy,All prices are null because no verified prices were supplied.
+ingredient_policy,Ingredient lists are illustrative estimates or unverified hints from dish names; do not use for allergy or dietary safety decisions.
+spice_policy,"Spice levels are synthetic estimates, not restaurant-confirmed values."
+rag_guidance,"Use restaurant_id, dish_id and review_id as retrieval metadata. Cite synthetic review IDs and disclose synthetic provenance in every user-facing answer."
+created_date,2026-12-08

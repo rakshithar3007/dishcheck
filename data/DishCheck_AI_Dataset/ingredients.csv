@@ -1,0 +1,51 @@
+restaurant_id,dish_id,dish_name,ingredient,ingredient_status,allergen_status,data_origin,is_synthetic
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,ginger,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH001,Hyderabadi Chicken Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,goat meat,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,ginger,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH002,Nizami Goat Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH003,Subz Handi Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH003,Subz Handi Dum Biryani,mixed vegetables,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH003,Subz Handi Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH003,Subz Handi Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH003,Subz Handi Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH004,Charcoal Tandoori Chicken,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH004,Charcoal Tandoori Chicken,marinade ingredients (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH005,Hand-minced Lamb Seekh Kebab,lamb,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH005,Hand-minced Lamb Seekh Kebab,seasoning (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH006,Ajwain-charred Paneer Tikka,paneer,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH006,Ajwain-charred Paneer Tikka,ajwain,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH006,Ajwain-charred Paneer Tikka,marinade ingredients (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH007,Smoked Chilli and Garlic Prawns,prawns,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH007,Smoked Chilli and Garlic Prawns,chilli,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH007,Smoked Chilli and Garlic Prawns,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH008,Old Delhi Butter Chicken,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH008,Old Delhi Butter Chicken,tomato-based sauce (typical profile; verify),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH008,Old Delhi Butter Chicken,dairy may be present - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH009,24-Hours Dal Makhani,black lentils,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH009,24-Hours Dal Makhani,kidney beans may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH009,24-Hours Dal Makhani,dairy may be present - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH010,Roasted Kadai Paneer,paneer,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH010,Roasted Kadai Paneer,bell pepper may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH010,Roasted Kadai Paneer,tomato/onion base may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH011,Blistered Garlic Butter Naan,wheat flour,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH011,Blistered Garlic Butter Naan,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH011,Blistered Garlic Butter Naan,butter,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH012,Flaky Lachha Paratha,wheat flour (typical; verify),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH012,Flaky Lachha Paratha,fat/oil (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH013,Alphonso Mango Lassi,mango,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH013,Alphonso Mango Lassi,yoghurt/milk may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH013,Alphonso Mango Lassi,sweetener may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH014,Chilled Saffron Phirni,milk may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH014,Chilled Saffron Phirni,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH014,Chilled Saffron Phirni,saffron,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+REST001,DISH014,Chilled Saffron Phirni,sweetener may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True

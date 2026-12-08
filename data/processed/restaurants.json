@@ -1,0 +1,11 @@
+[
+  {
+    "restaurant_id": "REST001",
+    "restaurant_name": "Demo Restaurant",
+    "restaurant_name_status": "placeholder_not_verified",
+    "restaurant_url": null,
+    "location": null,
+    "data_origin": "synthetic_demo",
+    "is_synthetic": true
+  }
+]
