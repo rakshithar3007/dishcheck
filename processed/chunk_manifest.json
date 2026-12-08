@@ -1,0 +1,42 @@
+{
+  "strategy": "entity_atomic_metadata_indexed",
+  "source_dir": "data/synthetic",
+  "counts": {
+    "restaurant_profile": 5,
+    "menu_dish": 85,
+    "dish_evidence": 253,
+    "total_chunks": 343
+  },
+  "per_restaurant": {
+    "rest_chamundi_tiffin": {
+      "restaurant_profile": 1,
+      "menu_dish": 17,
+      "dish_evidence": 58,
+      "total": 76
+    },
+    "rest_kaveri_courtyard": {
+      "restaurant_profile": 1,
+      "menu_dish": 17,
+      "dish_evidence": 52,
+      "total": 70
+    },
+    "rest_wodeyar_dum": {
+      "restaurant_profile": 1,
+      "menu_dish": 17,
+      "dish_evidence": 48,
+      "total": 66
+    },
+    "rest_banyan_bistro": {
+      "restaurant_profile": 1,
+      "menu_dish": 17,
+      "dish_evidence": 48,
+      "total": 66
+    },
+    "rest_nalpak_tandoor": {
+      "restaurant_profile": 1,
+      "menu_dish": 17,
+      "dish_evidence": 47,
+      "total": 65
+    }
+  }
+}

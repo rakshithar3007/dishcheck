@@ -1,0 +1,2097 @@
+[
+  {
+    "dish_id": "dish_ch_01",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Mysore Masala Dosa",
+    "category": "Breakfast",
+    "description": "Crisp golden rice-lentil crepe brushed with fiery red garlic chutney and stuffed with turmeric potato palya.",
+    "ingredients": [
+      "rice batter",
+      "urad dal",
+      "potato",
+      "red chilli garlic paste",
+      "ghee",
+      "secret spice blend (unknown)"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Cast-iron tawa griddled",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains ghee (dairy). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_02",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Mallige Idli Trio",
+    "category": "Breakfast",
+    "description": "Three pillow-soft steamed jasmine-shaped idlis served with coconut chutney and vegetable sambar.",
+    "ingredients": [
+      "parboiled rice",
+      "urad dal",
+      "fenugreek seeds",
+      "coconut",
+      "unknown lentil spices"
+    ],
+    "price": 65,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Steam-cooked in cloth-lined plates",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "dairy-free (unverified)"
+    ],
+    "allergen_information": "Shared grinder equipment; trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_03",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Ghee Khara Pongal",
+    "category": "Breakfast",
+    "description": "Comforting cracked-pepper and cumin lentil-rice mash finished with roasted cashews and curry leaves.",
+    "ingredients": [
+      "sona masoori rice",
+      "moong dal",
+      "black pepper",
+      "cumin",
+      "cashews",
+      "ghee"
+    ],
+    "price": 85,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow-simmered brass pot",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains tree nuts (cashews) and dairy (ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_04",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Podi Mini Tatte Idli",
+    "category": "Breakfast",
+    "description": "Plate-sized flat steamed idlis dusted generously with roasted sesame-chilli gun powder and warm ghee.",
+    "ingredients": [
+      "rice batter",
+      "urad dal",
+      "roasted sesame",
+      "dried red chilli",
+      "ghee",
+      "podi spices (unknown)"
+    ],
+    "price": 90,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Steamed plate cake tempered with ghee",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains sesame and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_05",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Maddur Vada Plate",
+    "category": "Starters",
+    "description": "Crunchy spiced onion and semolina discs fried golden crisp for morning or evening tea pairing.",
+    "ingredients": [
+      "rice flour",
+      "semolina",
+      "onion",
+      "green chilli",
+      "curry leaves",
+      "unknown frying oil blend"
+    ],
+    "price": 60,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Deep-fried in small batches",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains gluten (semolina/wheat). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_06",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Uddina Vada Pair",
+    "category": "Starters",
+    "description": "Airy doughnut-shaped black gram fritters cracked open crisp on the outside with peppercorn crunch.",
+    "ingredients": [
+      "urad dal",
+      "black pepper",
+      "ginger",
+      "coconut bits",
+      "curry leaves"
+    ],
+    "price": 70,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Deep-fried fermented batter",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Trace cross-contact allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_07",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Gobi Pepper Dry",
+    "category": "Starters",
+    "description": "Crisp-fried cauliflower florets tossed in crushed Tellicherry black pepper, garlic, and shallots.",
+    "ingredients": [
+      "cauliflower",
+      "cornflour",
+      "black pepper",
+      "garlic",
+      "shallots",
+      "unknown seasoning"
+    ],
+    "price": 145,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Flash-fried & wok-tossed",
+    "spice_level": "Spicy",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "May contain soy or corn starch traces; exact allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_08",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "South Indian Mini Tiffin Meal",
+    "category": "Main course",
+    "description": "Assorted plate combining one mini masala dosa, idli, khara bath, kesari bath, and sambar bowl.",
+    "ingredients": [
+      "rice",
+      "lentils",
+      "semolina",
+      "vegetables",
+      "ghee",
+      "unknown masala blend"
+    ],
+    "price": 165,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Multi-station tiffin platter",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy; trace nuts possible. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_09",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Bisi Bele Bath Bowl",
+    "category": "Main course",
+    "description": "Hot spiced Karnataka lentil-rice stew cooked with drumstick, carrots, tamarind, and fried boondi.",
+    "ingredients": [
+      "rice",
+      "toor dal",
+      "tamarind",
+      "mixed vegetables",
+      "boondi",
+      "bisi bele powder (unknown)"
+    ],
+    "price": 115,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow-cooked brass kettle",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "May contain peanuts or cashews (unverified garnish). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_10",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Curd Vada Duo",
+    "category": "Main course",
+    "description": "Soft soaked lentil vadas bathed in chilled seasoned yogurt topped with grated carrot and pomegranate.",
+    "ingredients": [
+      "urad dal",
+      "yogurt",
+      "mustard seeds",
+      "pomegranate",
+      "coriander"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled yogurt soak",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (yogurt). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_11",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Mysuru Vangi Bath",
+    "category": "Rice and noodles",
+    "description": "Fragrant brinjal rice tempered with cloves, cinnamon, roasted chana dal, and dry coconut.",
+    "ingredients": [
+      "aged rice",
+      "baby brinjal",
+      "chana dal",
+      "coconut",
+      "spices (unknown)"
+    ],
+    "price": 110,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Pan-tempered herb rice",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains lentils; trace nuts/dairy: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_12",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Puliogare Temple Rice",
+    "category": "Rice and noodles",
+    "description": "Tangy tamarind-jaggery spiced rice studded with toasted peanuts and sesame.",
+    "ingredients": [
+      "sona masoori rice",
+      "tamarind",
+      "jaggery",
+      "peanuts",
+      "sesame",
+      "curry leaves"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Tempered rice toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains peanuts and sesame. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_13",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Temple Lemon Rice",
+    "category": "Rice and noodles",
+    "description": "Bright turmeric and fresh lemon juice steamed rice tempered with mustard, green chilli, and cashews.",
+    "ingredients": [
+      "rice",
+      "lemon juice",
+      "turmeric",
+      "mustard seeds",
+      "cashews",
+      "unknown oil"
+    ],
+    "price": 85,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Skillet-tempered rice",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains tree nuts (cashews). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_14",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Pure Ghee Mysore Pak",
+    "category": "Desserts",
+    "description": "Melt-in-mouth porous gram flour fudge caramelized gently with pure cow ghee and cane sugar.",
+    "ingredients": [
+      "besan gram flour",
+      "cane sugar",
+      "cow ghee",
+      "cardamom (unknown amount)"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Copper-kadai slow fudge",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_15",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Pineapple Rava Kesari",
+    "category": "Desserts",
+    "description": "Warm saffron-tinted semolina pudding studded with ripe pineapple cubes and raisins.",
+    "ingredients": [
+      "semolina",
+      "sugar",
+      "pineapple",
+      "ghee",
+      "raisins",
+      "saffron"
+    ],
+    "price": 75,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Simmered sweet halwa",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy; nuts: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_16",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Neer More Buttermilk",
+    "category": "Beverages",
+    "description": "Lightly whisked salted spiced buttermilk scented with crushed ginger, hing, and cilantro.",
+    "ingredients": [
+      "yogurt",
+      "chilled water",
+      "ginger",
+      "green chilli",
+      "coriander",
+      "asafoetida"
+    ],
+    "price": 40,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Hand-churned earthen pot chill",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (buttermilk). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_ch_17",
+    "restaurant_id": "rest_chamundi_tiffin",
+    "dish_name": "Filter Kaapi",
+    "category": "Beverages",
+    "description": "Traditional frothy decoction coffee brewed from roasted Chikmagalur beans with boiled milk in davara tumbler.",
+    "ingredients": [
+      "arabica coffee chicory blend (unknown ratio)",
+      "whole milk",
+      "sugar (optional)"
+    ],
+    "price": 45,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Brass filter decoction pour",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (whole milk). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_01",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Mysore Masala Dosa",
+    "category": "Breakfast",
+    "description": "Thick stone-tawa masala dosa spread with house coastal red garlic paste and butter-roasted potato mash.",
+    "ingredients": [
+      "rice batter",
+      "urad dal",
+      "potato",
+      "garlic chilli paste",
+      "white butter",
+      "unknown herb oil"
+    ],
+    "price": 145,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Stone-tawa roasted",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (butter). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_02",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Neer Dosa & Coconut Stew",
+    "category": "Breakfast",
+    "description": "Delicate lacy rice crepes paired with mild coconut milk vegetable ishtu laced with whole spices.",
+    "ingredients": [
+      "soaked raw rice",
+      "coconut milk",
+      "carrot",
+      "peas",
+      "whole spices (unknown)"
+    ],
+    "price": 175,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Thin cast-iron steam-set crepe",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "dairy-free (unverified)"
+    ],
+    "allergen_information": "Contains coconut; trace kitchen allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_03",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Akki Rotti & Garlic Chutney",
+    "category": "Breakfast",
+    "description": "Hand-pressed spiced rice flour flatbread grilled crisp with dill leaves and roasted red chilli chutney.",
+    "ingredients": [
+      "rice flour",
+      "dill leaves",
+      "onion",
+      "cumin",
+      "coconut",
+      "chilli chutney"
+    ],
+    "price": 135,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Griddle-pressed flatbread",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Shared prep surface allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_04",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Mangalorean Buns Platter",
+    "category": "Breakfast",
+    "description": "Naturally sweet fermented ripe banana puris puffed golden and served alongside coconut sambar.",
+    "ingredients": [
+      "ripe banana",
+      "refined wheat flour",
+      "curd",
+      "cumin seeds",
+      "sugar"
+    ],
+    "price": 150,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Deep-fried fermented dough",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains gluten (wheat) and dairy (curd). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_05",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Kundapura Chicken Ghee Roast",
+    "category": "Starters",
+    "description": "Succulent boneless chicken glazed in roasted Byadagi chilli masala, jaggery, and golden cow ghee.",
+    "ingredients": [
+      "chicken",
+      "Byadagi chilli",
+      "garlic",
+      "tamarind",
+      "ghee",
+      "spice blend (unknown)"
+    ],
+    "price": 340,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow cast-iron roast",
+    "spice_level": "Spicy",
+    "dietary_tags": [
+      "non-vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_06",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Kori Rotti Crispy Bites",
+    "category": "Starters",
+    "description": "Crunchy hand-broken rice wafers served for dipping alongside bold coastal pepper chicken reduction.",
+    "ingredients": [
+      "boiled rice wafers",
+      "chicken broth",
+      "black pepper",
+      "coconut",
+      "unknown gravy aromatics"
+    ],
+    "price": 295,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Crisped rice & spicy dip",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Exact trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_07",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Crispy Lotus Stem Pepper",
+    "category": "Starters",
+    "description": "Thin sliced lotus stem fried crisp with toasted cumin, curry leaves, and black peppercorn.",
+    "ingredients": [
+      "lotus stem",
+      "rice flour",
+      "black pepper",
+      "curry leaves",
+      "unknown glaze"
+    ],
+    "price": 240,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Double-fried wok glaze",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Shared oil cross-contact allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_08",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Kaveri Fish Curry Bowl",
+    "category": "Main course",
+    "description": "Freshwater catch simmered in tangy kokum and freshly ground coconut gravy garnished with shallots.",
+    "ingredients": [
+      "seasonal river fish",
+      "coconut",
+      "kokum",
+      "turmeric",
+      "shallots",
+      "unknown curry seeds"
+    ],
+    "price": 385,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Earthen pot coastal simmer",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian",
+      "dairy-free (unverified)"
+    ],
+    "allergen_information": "Contains fish; other trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_09",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Kundapura Mushroom Sukka",
+    "category": "Main course",
+    "description": "Button mushrooms braised dry with grated coconut, coriander seeds, garlic, and roasted fenugreek.",
+    "ingredients": [
+      "button mushrooms",
+      "grated coconut",
+      "garlic",
+      "coriander seeds",
+      "tamarind"
+    ],
+    "price": 265,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Dry coastal skillet roast",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains coconut; trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_10",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Mysuru Banana Leaf Curry Meal",
+    "category": "Main course",
+    "description": "Complete thali with rasam, two seasonal sabzis, kootu, curd, papad, and steamed sona masoori rice.",
+    "ingredients": [
+      "rice",
+      "lentils",
+      "seasonal greens",
+      "curd",
+      "spices (unknown)"
+    ],
+    "price": 290,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Traditional thali assembly",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (curd); nuts/gluten in papad/garnish: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_11",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Ghee Prawn Pulao",
+    "category": "Rice and noodles",
+    "description": "Fragrant coastal spiced basmati rice studded with spiced prawns, caramelized onions, and ghee.",
+    "ingredients": [
+      "basmati rice",
+      "prawns",
+      "ghee",
+      "caramelized onion",
+      "coastal garam masala (unknown)"
+    ],
+    "price": 410,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Covered pot steam-pulao",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains shellfish (prawns) and dairy (ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_12",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Curry Leaf & Garlic Fried Rice",
+    "category": "Rice and noodles",
+    "description": "Wok-tossed long-grain rice infused with blistered curry leaves, burnt garlic flakes, and crushed chillies.",
+    "ingredients": [
+      "steamed rice",
+      "garlic",
+      "curry leaves",
+      "soy sauce (unknown brand)",
+      "green onion"
+    ],
+    "price": 210,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "High-flame wok toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "May contain soy and wheat traces from sauces. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_13",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Coastal Vegetable Noolputtu Bowl",
+    "category": "Rice and noodles",
+    "description": "Steamed lacy rice-noodle nests served with spiced green peas kurma and tempered cashews.",
+    "ingredients": [
+      "rice flour string hoppers",
+      "green peas",
+      "coconut",
+      "cashews",
+      "unknown herbs"
+    ],
+    "price": 225,
+    "currency": "INR",
+    "availability": false,
+    "preparation_style": "Steamed string-hopper press",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains tree nuts (cashews). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_14",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Elaneer Tender Coconut Payasam",
+    "category": "Desserts",
+    "description": "Chilled creamy payasam whipped from tender coconut pulp, condensed milk, and roasted cardamom.",
+    "ingredients": [
+      "tender coconut pulp",
+      "milk",
+      "sugar",
+      "cardamom",
+      "pista slivers"
+    ],
+    "price": 145,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled slow reduction",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy and tree nuts (pistachio). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_15",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Warm Banana Jaggery Halwa",
+    "category": "Desserts",
+    "description": "Caramelized Nendran banana pudding simmered with organic jaggery, ghee, and broken cashews.",
+    "ingredients": [
+      "ripe banana",
+      "jaggery",
+      "ghee",
+      "cashews",
+      "unknown spice essence"
+    ],
+    "price": 135,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow brass skillet cook",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy and tree nuts (cashews). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_16",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Kokum Ginger Cooler",
+    "category": "Beverages",
+    "description": "Refreshing crimson kokum infusion balanced with palm jaggery, roasted cumin, and crushed ice.",
+    "ingredients": [
+      "dried kokum",
+      "jaggery syrup",
+      "ginger juice",
+      "cumin",
+      "club soda"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Cold steep & sparkle pour",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "No listed major allergens; cross-contact: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_kv_17",
+    "restaurant_id": "rest_kaveri_courtyard",
+    "dish_name": "Filter Kaapi",
+    "category": "Beverages",
+    "description": "Single-estate Chikmagalur filter coffee poured tall with palm sugar option in stoneware cup.",
+    "ingredients": [
+      "roasted arabica coffee",
+      "milk",
+      "jaggery powder (unknown source)"
+    ],
+    "price": 65,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Drip brass percolator",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (milk). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_01",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Nihari Bun & Bone Marrow Toast",
+    "category": "Breakfast",
+    "description": "Late-morning weekend specialty pairing slow-braised lamb gravy with toasted milk buns.",
+    "ingredients": [
+      "lamb shank broth",
+      "wheat milk bun",
+      "ginger juliennes",
+      "garam masala (unknown blend)"
+    ],
+    "price": 295,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Overnight clay pot simmer",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains gluten (wheat bun) and possible dairy wash. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_02",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Shahi Keema Paratha Plate",
+    "category": "Breakfast",
+    "description": "Crisp layered whole-wheat paratha stuffed with spiced minced lamb, served alongside mint yogurt.",
+    "ingredients": [
+      "whole wheat flour",
+      "minced lamb",
+      "coriander",
+      "ghee",
+      "yogurt"
+    ],
+    "price": 275,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Tawa pan-layered roast",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_03",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Saffron Khameeri & Chana",
+    "category": "Breakfast",
+    "description": "Fluffy fermented Mughlai flatbread topped with sesame alongside tangy black chickpea masala.",
+    "ingredients": [
+      "refined flour",
+      "yogurt",
+      "sesame seeds",
+      "kala chana",
+      "unknown herbs"
+    ],
+    "price": 210,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Clay tandoor bake",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains gluten, sesame, and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_04",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Badam Almond Breakfast Milk",
+    "category": "Breakfast",
+    "description": "Warm saffron-steeped pounded almond milk lightly sweetened with rock sugar and pistachios.",
+    "ingredients": [
+      "almonds",
+      "whole milk",
+      "saffron",
+      "pistachio",
+      "cardamom"
+    ],
+    "price": 155,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Copper kettle simmer",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains tree nuts (almonds, pistachios) and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_05",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Smoked Paneer Tikka",
+    "category": "Starters",
+    "description": "Char-blistered house cottage cheese cubes marinated in hung curd, saffron, and carom seeds.",
+    "ingredients": [
+      "paneer",
+      "hung curd",
+      "ajwain",
+      "kashmiri chilli",
+      "mustard oil",
+      "secret tikka rub (unknown)"
+    ],
+    "price": 310,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Charcoal tandoor skewer",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy and mustard. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_06",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Bhatti Murgh Charcoal Legs",
+    "category": "Starters",
+    "description": "Bone-in chicken drumsticks basted in smoked garlic, black cardamom, and charred mace butter.",
+    "ingredients": [
+      "chicken drumsticks",
+      "yogurt",
+      "garlic",
+      "mace butter",
+      "unknown marinade spices"
+    ],
+    "price": 360,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Open-ember clay tandoor",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains dairy (yogurt, butter). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_07",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Kakori Lamb Seekh Kebab",
+    "category": "Starters",
+    "description": "Silky hand-minced lamb skewers perfumed with clove smoke, roasted gram flour, and rose water.",
+    "ingredients": [
+      "lamb mince",
+      "roasted besan",
+      "clove",
+      "ghee",
+      "unknown tenderizer"
+    ],
+    "price": 420,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Live charcoal skewer grill",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains dairy (ghee); trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_08",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Royal Mutton Dum Biryani",
+    "category": "Main course",
+    "description": "Clay-sealed handi layered with saffron basmati, tender bone-in goat cuts, crisp birista, and mint.",
+    "ingredients": [
+      "basmati rice",
+      "bone-in goat",
+      "saffron",
+      "yogurt",
+      "fried onions",
+      "potli spice blend (unknown)"
+    ],
+    "price": 495,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Wheat-dough sealed dum handi",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian",
+      "gluten-free after crust removal (unverified)"
+    ],
+    "allergen_information": "Contains dairy and wheat seal; nuts in garnish: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_09",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Nizami Chicken Dum Handi",
+    "category": "Main course",
+    "description": "Aromatic long-grain chicken dum biryani finished with kewra water and served with mirchi ka salan.",
+    "ingredients": [
+      "basmati rice",
+      "chicken thighs",
+      "saffron",
+      "kewra",
+      "peanuts/sesame in salan (unknown ratio)"
+    ],
+    "price": 425,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Sealed dum handi",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Salans typically contain peanuts & sesame; dairy in marinade. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_10",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Subz Zafrani Dum Handi",
+    "category": "Main course",
+    "description": "Slow-steamed vegetable biryani layered with smoked jackfruit, cauliflower, paneer, and caramelized onions.",
+    "ingredients": [
+      "basmati rice",
+      "jackfruit",
+      "paneer",
+      "cauliflower",
+      "saffron",
+      "ghee"
+    ],
+    "price": 345,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Sealed clay handi dum",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (paneer, ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_11",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Murgh Makhanwala Curry",
+    "category": "Main course",
+    "description": "Charred tandoori chicken pieces simmered in velvety tomato-cashew-butter makhani reduction.",
+    "ingredients": [
+      "chicken",
+      "tomatoes",
+      "cashew paste",
+      "butter",
+      "cream",
+      "kasuri methi"
+    ],
+    "price": 395,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Tandoor + copper saucepan",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains tree nuts (cashew) and dairy (butter, cream). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_12",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Subz Pulao & Burhani Raita",
+    "category": "Rice and noodles",
+    "description": "Fragrant jeera-peas saffron rice paired cleanly with smoked roasted-garlic yogurt raita.",
+    "ingredients": [
+      "basmati rice",
+      "green peas",
+      "cumin",
+      "yogurt",
+      "garlic"
+    ],
+    "price": 240,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Light dum steam",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (yogurt, ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_13",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Hyderabadi Khichda Haleem Bowl",
+    "category": "Rice and noodles",
+    "description": "Slow-pounded wheat, lentil, and mutton porridge crowned with crisp shallots and lemon.",
+    "ingredients": [
+      "cracked wheat",
+      "lentils",
+      "mutton",
+      "ghee",
+      "unknown whole spices"
+    ],
+    "price": 390,
+    "currency": "INR",
+    "availability": false,
+    "preparation_style": "7-hour slow-pounded cauldron",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy; cashew topping possible. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_14",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Shahi Tukda Pistachio",
+    "category": "Desserts",
+    "description": "Saffron-milk soaked fried brioche glazed in thick rabri and crushed green pistachios.",
+    "ingredients": [
+      "milk bread",
+      "reduced milk",
+      "saffron",
+      "sugar",
+      "pistachios"
+    ],
+    "price": 195,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Ghee toast & rabri soak",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains gluten, dairy, and tree nuts (pistachio). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_15",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Chilled Saffron Phirni",
+    "category": "Desserts",
+    "description": "Matka clay-cup ground rice pudding chilled smooth with rose essence and toasted almonds.",
+    "ingredients": [
+      "ground basmati",
+      "whole milk",
+      "sugar",
+      "saffron",
+      "almonds"
+    ],
+    "price": 165,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled earthen matka set",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy and tree nuts (almonds). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_16",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Alphonso Mango Lassi",
+    "category": "Beverages",
+    "description": "Thick stone-churned yogurt lassi blended with Alphonso mango pulp and subtle green cardamom.",
+    "ingredients": [
+      "yogurt",
+      "mango puree",
+      "cardamom",
+      "sugar (unknown sweetness level)"
+    ],
+    "price": 150,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled churn blend",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (yogurt). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_wd_17",
+    "restaurant_id": "rest_wodeyar_dum",
+    "dish_name": "Smoked Mint Jeera Fizz",
+    "category": "Beverages",
+    "description": "Tangy roasted cumin soda topped with bruised garden mint, black salt, and lime.",
+    "ingredients": [
+      "sparkling water",
+      "cumin",
+      "mint",
+      "black salt",
+      "lemon juice"
+    ],
+    "price": 115,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled muddled spritz",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Exact trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_01",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Ragi Millet Crepe & Avocado Smash",
+    "category": "Breakfast",
+    "description": "Crisp finger-millet dosa folded around whipped lime avocado, toasted pumpkin seeds, and sprouts.",
+    "ingredients": [
+      "ragi flour",
+      "rice batter",
+      "avocado",
+      "pumpkin seeds",
+      "unknown microgreens"
+    ],
+    "price": 215,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Non-stick stone griddle",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains seeds; trace cross-contact allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_02",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Warm Oats & Fig Porridge Bowl",
+    "category": "Breakfast",
+    "description": "Creamy oat porridge simmered in oat milk topped with local Mysuru honey, figs, and walnuts.",
+    "ingredients": [
+      "rolled oats",
+      "oat milk",
+      "dried figs",
+      "walnuts",
+      "honey"
+    ],
+    "price": 195,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow saucepan simmer",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains tree nuts (walnuts) and oats. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_03",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Tofu Bhurji & Sourdough Toast",
+    "category": "Breakfast",
+    "description": "Spiced crumbled tofu tossed with turmeric, bell peppers, and shallots over grilled sourdough.",
+    "ingredients": [
+      "firm tofu (soy)",
+      "sourdough wheat bread",
+      "bell peppers",
+      "turmeric",
+      "unknown spice oil"
+    ],
+    "price": 220,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Cast-iron scramble & grill",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains soy and wheat/gluten. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_04",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Masala Chai Brioche French Toast",
+    "category": "Breakfast",
+    "description": "Thick cardamom-tea soaked brioche pan-seared golden with maple syrup and mascarpone.",
+    "ingredients": [
+      "brioche bread",
+      "milk",
+      "masala chai",
+      "mascarpone cheese",
+      "maple syrup"
+    ],
+    "price": 235,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Griddle pan caramelization",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten, dairy, and egg (unverified bakery bread). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_05",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Crispy Sesame Lotus Chips",
+    "category": "Starters",
+    "description": "Crisp lotus root tossed in sticky chilli-plum glaze, toasted sesame seeds, and scallions.",
+    "ingredients": [
+      "lotus root",
+      "cornflour",
+      "chilli-plum sauce (unknown base)",
+      "sesame",
+      "scallion"
+    ],
+    "price": 245,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Wok crisp toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains sesame; soy/gluten in glaze possible. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_06",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Chilli Edamame & Water Chestnut",
+    "category": "Starters",
+    "description": "Steamed edamame and crunchy water chestnuts wok-tossed with five-spice oil and pickled garlic.",
+    "ingredients": [
+      "edamame (soy)",
+      "water chestnut",
+      "five-spice oil",
+      "garlic",
+      "dried chilli"
+    ],
+    "price": 265,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "High-heat wok glaze",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains soy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_07",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Smoked Tofu Bao Trio",
+    "category": "Starters",
+    "description": "Three cloud-soft steamed bao buns filled with hoisin tofu, pickled cucumber, and crushed peanuts.",
+    "ingredients": [
+      "wheat flour bun",
+      "tofu (soy)",
+      "hoisin sauce",
+      "peanuts",
+      "cucumber"
+    ],
+    "price": 285,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Bamboo steamer & sear",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains wheat/gluten, soy, and peanuts. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_08",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Thai Green Herb Tofu Curry",
+    "category": "Main course",
+    "description": "Aromatic coconut green curry simmered with broccoli, bamboo shoots, tofu, and jasmine rice.",
+    "ingredients": [
+      "coconut milk",
+      "tofu (soy)",
+      "broccoli",
+      "Thai basil",
+      "green curry paste (unknown herbs)",
+      "jasmine rice"
+    ],
+    "price": 340,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Gentle pot simmer",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains soy and coconut. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_09",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Charred Eggplant & Miso Bowl",
+    "category": "Main course",
+    "description": "Honey-miso glazed roasted brinjal medallions plated on red rice with sesame-dressed greens.",
+    "ingredients": [
+      "eggplant",
+      "white miso (soy)",
+      "red rice",
+      "sesame oil",
+      "honey",
+      "unknown garnish"
+    ],
+    "price": 315,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Oven char & bowl assemble",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains soy and sesame. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_10",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Sichuan Mapo Tofu & Greens",
+    "category": "Main course",
+    "description": "Silken tofu braised with fermented chilli bean paste, mushroom mince, and bok choy.",
+    "ingredients": [
+      "silken tofu",
+      "broad bean paste (unknown wheat content)",
+      "shiitake mushroom",
+      "Sichuan peppercorn",
+      "bok choy"
+    ],
+    "price": 325,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Wok braise",
+    "spice_level": "Spicy",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains soy; wheat traces in bean paste likely. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_11",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Burnt Garlic Hakka Noodles",
+    "category": "Rice and noodles",
+    "description": "Hand-tossed wheat noodles smoky from the wok with crispy fried garlic, cabbage, and snow peas.",
+    "ingredients": [
+      "wheat noodles",
+      "fried garlic",
+      "cabbage",
+      "carrots",
+      "soy sauce",
+      "unknown wok seasoning"
+    ],
+    "price": 245,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "High-flame carbon-steel wok",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains wheat/gluten and soy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_12",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Wok-Charred Basil Fried Rice",
+    "category": "Rice and noodles",
+    "description": "Jasmine fried rice spiked with holy basil, baby corn, green beans, and cracked white pepper.",
+    "ingredients": [
+      "jasmine rice",
+      "holy basil",
+      "baby corn",
+      "soy glaze",
+      "white pepper"
+    ],
+    "price": 255,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Smoky wok toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains soy; trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_13",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Spicy Peanut Dan Dan Noodles",
+    "category": "Rice and noodles",
+    "description": "Warm wheat noodles coated in velvety roasted sesame-peanut sauce and bok choy.",
+    "ingredients": [
+      "wheat noodles",
+      "peanuts",
+      "sesame paste",
+      "chilli oil",
+      "bok choy"
+    ],
+    "price": 275,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Noodle toss in warm sauce",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains wheat/gluten, peanuts, soy, and sesame. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_14",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Matcha Coconut Panna Cotta",
+    "category": "Desserts",
+    "description": "Silky agar-set coconut cream dessert infused with ceremonial matcha and mango coulis.",
+    "ingredients": [
+      "coconut cream",
+      "matcha",
+      "agar",
+      "mango",
+      "cane sugar"
+    ],
+    "price": 190,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled plant set",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)",
+      "dairy-free (unverified)"
+    ],
+    "allergen_information": "Contains coconut; trace allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_15",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Dark Chocolate Almond Tart",
+    "category": "Desserts",
+    "description": "Rich 70% dark chocolate ganache tart in crisp almond-oat crust topped with sea salt.",
+    "ingredients": [
+      "dark chocolate",
+      "almonds",
+      "oats",
+      "coconut oil",
+      "sea salt"
+    ],
+    "price": 220,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Baked tart shell chill",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Contains tree nuts (almonds); dairy trace: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_16",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Lemongrass Peach Iced Tea",
+    "category": "Beverages",
+    "description": "Cold-steeped black tea infused with bruised fresh lemongrass sprigs and sweet peach nectar.",
+    "ingredients": [
+      "Assam tea",
+      "lemongrass",
+      "peach puree",
+      "ice",
+      "unknown natural flavors"
+    ],
+    "price": 135,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Cold brew infusion",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "No major allergens declared; cross-contact: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_bn_17",
+    "restaurant_id": "rest_banyan_bistro",
+    "dish_name": "Vietnamese Cold Brew Kaapi",
+    "category": "Beverages",
+    "description": "Strong dark roast drip coffee poured over chilled condensed oat milk and ice cubes.",
+    "ingredients": [
+      "dark roast coffee",
+      "condensed oat milk",
+      "sugar",
+      "ice"
+    ],
+    "price": 145,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow glass drip",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "Oat-based drink; trace facility allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_01",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Tandoori Aloo Paratha Combo",
+    "category": "Breakfast",
+    "description": "Clay-oven crisp stuffed potato flatbread served with white butter dollop and mango pickle.",
+    "ingredients": [
+      "whole wheat",
+      "potato",
+      "coriander",
+      "butter",
+      "unknown pickle spices"
+    ],
+    "price": 135,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Clay tandoor crisp bake",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_02",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Chole Bhature Platter",
+    "category": "Breakfast",
+    "description": "Spiced Pindi black-tea simmered chickpeas alongside two puffed golden leavened bhaturas.",
+    "ingredients": [
+      "refined wheat flour",
+      "chickpeas",
+      "amchur",
+      "black tea decoction",
+      "yogurt"
+    ],
+    "price": 165,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Kadai simmer & deep fry",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_03",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Masala Omelette & Bun Grill",
+    "category": "Breakfast",
+    "description": "Fluffy three-egg coriander-chilli omelette tucked into butter-toasted Mumbai pao.",
+    "ingredients": [
+      "eggs",
+      "wheat bun",
+      "onion",
+      "butter",
+      "green chilli"
+    ],
+    "price": 140,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Flat iron grill",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "eggetarian"
+    ],
+    "allergen_information": "Contains eggs, wheat/gluten, and dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_04",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Kesar Poha & Sev Bowl",
+    "category": "Breakfast",
+    "description": "Fluffy tempered flattened rice studded with green peas, peanuts, saffron, and crisp sev.",
+    "ingredients": [
+      "flattened rice",
+      "peanuts",
+      "peas",
+      "turmeric",
+      "besan sev",
+      "unknown spices"
+    ],
+    "price": 95,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Light wok steam",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains peanuts. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_05",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Smoked Paneer Tikka",
+    "category": "Starters",
+    "description": "Skewered malai-marinated paneer cubes charred over glowing charcoal with onion petals and mint dip.",
+    "ingredients": [
+      "paneer",
+      "cream",
+      "bell peppers",
+      "chilli",
+      "garam masala (unknown mix)"
+    ],
+    "price": 275,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Charcoal tandoor grill",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_06",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Achari Chicken Tikka",
+    "category": "Starters",
+    "description": "Tangy pickling-spice rubbed chicken morsels roasted smoky in the clay tandoor.",
+    "ingredients": [
+      "chicken breast",
+      "pickle masala (fennel, nigella)",
+      "yogurt",
+      "mustard oil"
+    ],
+    "price": 315,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Clay oven skewer roast",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains dairy and mustard. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_07",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Crispy Corn Salt & Pepper",
+    "category": "Starters",
+    "description": "Golden fried sweet corn kernels tossed briskly with crushed black pepper, shallots, and spring onion.",
+    "ingredients": [
+      "sweet corn",
+      "cornstarch",
+      "black pepper",
+      "spring onion",
+      "unknown seasoning"
+    ],
+    "price": 210,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Crisp fry & wok toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Shared oil cross-contact allergens: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_08",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Dal Nandi Makhani",
+    "category": "Main course",
+    "description": "Slow-simmered black urad lentils finished overnight over dying charcoal embers with butter and tomato.",
+    "ingredients": [
+      "whole black urad dal",
+      "tomato puree",
+      "butter",
+      "cream",
+      "ginger",
+      "unknown spice finish"
+    ],
+    "price": 265,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Overnight charcoal ember simmer",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy (butter, cream). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_09",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Kadai Chicken Copper Handi",
+    "category": "Main course",
+    "description": "Bone-in chicken sautéed with roasted bell peppers, whole coriander seeds, and thick tomato masala.",
+    "ingredients": [
+      "chicken",
+      "bell peppers",
+      "coriander seeds",
+      "tomatoes",
+      "garlic",
+      "butter"
+    ],
+    "price": 345,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Heavy iron kadai sear",
+    "spice_level": "Medium-Hot",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains dairy (butter). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_10",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Palak Paneer Classic",
+    "category": "Main course",
+    "description": "Blanched baby spinach puree gently spiced with cumin and garlic folding tender paneer cubes.",
+    "ingredients": [
+      "spinach",
+      "paneer",
+      "garlic",
+      "cumin",
+      "cream"
+    ],
+    "price": 285,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Pureed iron skillet simmer",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (paneer, cream). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_11",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Smoked Jeera Rice & Tadka Bowl",
+    "category": "Rice and noodles",
+    "description": "Fluffy tempered cumin basmati rice paired directly with hot garlic-chilli yellow dal tadka.",
+    "ingredients": [
+      "basmati rice",
+      "toor dal",
+      "cumin",
+      "garlic",
+      "ghee"
+    ],
+    "price": 220,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Skillet tempered duo",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (ghee). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_12",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Street-Style Chicken Schezwan Noodles",
+    "category": "Rice and noodles",
+    "description": "Fiery wok-charred noodles with shredded chicken, cabbage, and house garlic-chilli sauce.",
+    "ingredients": [
+      "wheat noodles",
+      "chicken",
+      "cabbage",
+      "dried red chillies",
+      "soy sauce (unknown brand)"
+    ],
+    "price": 265,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "High-flame street wok",
+    "spice_level": "Spicy",
+    "dietary_tags": [
+      "non-vegetarian"
+    ],
+    "allergen_information": "Contains wheat/gluten and soy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_13",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Subz Tawa Pulao",
+    "category": "Rice and noodles",
+    "description": "Buttery spiced vegetable basmati cooked flat on a wide griddle with pav bhaji spice notes.",
+    "ingredients": [
+      "basmati rice",
+      "peas",
+      "carrots",
+      "butter",
+      "tawa spice mix (unknown)"
+    ],
+    "price": 230,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Flat iron griddle toss",
+    "spice_level": "Medium",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy (butter). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_14",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Warm Gulab Jamun Pair",
+    "category": "Desserts",
+    "description": "Two khoya milk dumplings fried golden brown and steeped warm in rose-cardamom syrup.",
+    "ingredients": [
+      "khoya milk solids",
+      "refined flour",
+      "sugar syrup",
+      "rose water",
+      "cardamom"
+    ],
+    "price": 115,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Slow fry & syrup soak",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "allergen_information": "Contains dairy and wheat/gluten. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_15",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Kesar Kulfi Stick",
+    "category": "Desserts",
+    "description": "Dense slow-reduced milk popsicle studded with saffron threads and roasted almond nibs.",
+    "ingredients": [
+      "whole milk",
+      "sugar",
+      "saffron",
+      "almonds",
+      "pistachio"
+    ],
+    "price": 105,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Chilled mold freeze",
+    "spice_level": "Mild (Sweet)",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy and tree nuts (almonds, pistachio). Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_16",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Punjabi Sweet Lassi Glass",
+    "category": "Beverages",
+    "description": "Tall frothy yogurt lassi hand-whipped with malai cream top and pinch of cardamom.",
+    "ingredients": [
+      "yogurt",
+      "malai cream",
+      "sugar",
+      "cardamom",
+      "rose drop (unknown)"
+    ],
+    "price": 110,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Whipped chilled glass",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "gluten-free (unverified)"
+    ],
+    "allergen_information": "Contains dairy. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  },
+  {
+    "dish_id": "dish_nd_17",
+    "restaurant_id": "rest_nalpak_tandoor",
+    "dish_name": "Fresh Lime Mint Shikanji",
+    "category": "Beverages",
+    "description": "Zesty Mysuru limeade shaken with roasted cumin, black salt, jaggery note, and mint.",
+    "ingredients": [
+      "lime juice",
+      "cumin",
+      "black salt",
+      "mint",
+      "soda water"
+    ],
+    "price": 85,
+    "currency": "INR",
+    "availability": true,
+    "preparation_style": "Shaken over cracked ice",
+    "spice_level": "Mild",
+    "dietary_tags": [
+      "vegetarian",
+      "vegan-style (unverified)"
+    ],
+    "allergen_information": "No listed major allergens; cross-contact: unknown. Unverified recipe disclosure; shared kitchen prep may introduce trace allergens (exact allergens: unknown).",
+    "data_origin": "synthetic"
+  }
+]
