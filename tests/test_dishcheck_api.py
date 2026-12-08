@@ -697,3 +697,76 @@ def test_dishcheck_ai_rag_endpoint(client: TestClient):
     # Clean up test review so the workspace DB stays tidy
     client.delete(f"/api/admin/reviews/{review_id}", headers=auth_headers(tok_mgr))
 
+
+def test_dishcheck_ai_rag_scenarios(client: TestClient):
+    # Test 1: Vegetarian classification — ZERO non-vegetarian dishes in answer, structured list, or sources
+    r1 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "Which dishes on this menu are vegetarian?"},
+    )
+    assert r1.status_code == 200
+    d1 = r1.json()
+    dish_names_1 = [d["name"] for d in d1["structured"]["dishes"]]
+    assert dish_names_1
+    assert all(d["diet_label"] == "Vegetarian" for d in d1["structured"]["dishes"])
+    for forbidden in ("Lamb Seekh", "Tandoori Chicken", "Garlic Prawns", "Chicken Dum", "Goat Dum"):
+        assert forbidden not in d1["answer"]
+        assert all(forbidden not in s for s in d1["sources"])
+
+    # Test 2: Dish-specific reviews ("What do customers say about Paneer Tikka?")
+    r2 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "What do customers say about Paneer Tikka?"},
+    )
+    assert r2.status_code == 200
+    d2 = r2.json()
+    assert d2["structured"]["layout"] == "single_dish"
+    assert d2["structured"]["dishes"][0]["name"] == "Ajwain-Charred Paneer Tikka"
+    fb2 = d2["structured"]["dishes"][0]["feedback"]
+    assert fb2["review_count"] >= 1
+    assert fb2["average_rating"] is not None
+    assert len(fb2["excerpts"]) >= 1
+
+    # Test 3: Missing review information (Flaky Laccha Paratha has 0 approved reviews)
+    r3 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "What do customers say about Flaky Laccha Paratha?"},
+    )
+    assert r3.status_code == 200
+    d3 = r3.json()
+    fb3 = d3["structured"]["dishes"][0]["feedback"]
+    assert fb3["review_count"] == 0
+    assert fb3["status_message"] == "No verified customer reviews are available for this dish yet."
+
+    # Test 4: Spice-sensitive suitability (only Mild / Mild-Medium dishes, never Hot)
+    r4 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "Which dishes are suitable for spice-sensitive customers?"},
+    )
+    assert r4.status_code == 200
+    d4 = r4.json()
+    assert d4["structured"]["dishes"]
+    assert all(d["spice_level"] in ("Mild", "Mild-Medium") for d in d4["structured"]["dishes"])
+
+    # Test 5: Exact price lookup
+    r5 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "What is the price of Old Delhi Butter Chicken?"},
+    )
+    assert r5.status_code == 200
+    d5 = r5.json()
+    assert d5["structured"]["dishes"][0]["name"] == "Old Delhi Butter Chicken"
+    assert "₹" in d5["structured"]["dishes"][0]["price_text"]
+
+    # Test 6: Foreign restaurant isolation (Chamundi Tiffin dish must NOT return Mr. Biriyaniwala dishes)
+    r6 = client.post(
+        "/api/v1/assistant/query",
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "Tell me about Masala Dosa"},
+    )
+    assert r6.status_code == 200
+    d6 = r6.json()
+    assert d6["structured"]["layout"] == "insufficient"
+    assert d6["sources"] == []
+    assert "Not enough information available" in d6["answer"]
+
+

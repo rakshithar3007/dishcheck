@@ -1,0 +1,264 @@
+/* ==========================================================================
+   DishCheck 3D AI Waiter — Dedicated Right-Side Rail (Zero Content Overlap)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  body.dc-waiter-active #main {
+    padding-right: 284px;
+    box-sizing: border-box;
+    transition: padding-right 0.3s ease;
+  }
+}
+
+.dc-waiter-root {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9410;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--dc-walk-x, 0px), 16px, 0);
+  transition:
+    opacity 0.45s ease,
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.35s ease,
+    bottom 0.35s ease;
+}
+
+.dc-waiter-root.is-ready {
+  opacity: 1;
+  transform: translate3d(var(--dc-walk-x, 0px), var(--dc-walk-y, 0px), 0);
+}
+
+/* Yield unobtrusively during centered modals, checkout, payment, or review forms */
+.dc-waiter-root.is-yielded:not(.is-panel-open) {
+  opacity: 0.22;
+  transform: translate3d(20px, 12px, 0) scale(0.75);
+}
+
+/* Dish detail modal open on wide desktop: stay cleanly in right rail beside modal */
+@media (min-width: 1280px) {
+  .dc-waiter-root.is-drawer-open:not(.is-panel-open) {
+    opacity: 1;
+    right: 10px;
+    transform: translate3d(0, 0, 0) scale(0.86);
+  }
+}
+
+@media (max-width: 1279px) {
+  .dc-waiter-root.is-drawer-open:not(.is-panel-open) {
+    opacity: 0.2;
+    transform: translate3d(20px, 12px, 0) scale(0.72);
+  }
+}
+
+/* When chatbot opens: fixed large waiter on the LEFT side of the right-anchored chat panel */
+.dc-waiter-root.is-panel-open {
+  right: 422px;
+  bottom: 14px;
+  z-index: 9420;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.dc-waiter-stage {
+  position: relative;
+  width: 260px;
+  height: 390px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.25s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.dc-waiter-stage:hover {
+  transform: translateY(-3px);
+}
+
+.dc-waiter-root.is-panel-open .dc-waiter-stage {
+  width: 310px;
+  height: 450px;
+}
+
+.dc-waiter-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.dc-waiter-label {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(24, 16, 10, 0.94), rgba(14, 10, 7, 0.96));
+  border: 1px solid rgba(240, 160, 50, 0.58);
+  color: #f4e9d8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+.dc-waiter-stage:hover .dc-waiter-label {
+  border-color: #f0a032;
+  color: #ffffff;
+}
+
+/* Greeting Speech Bubble (warm dark brown & gold) */
+.dc-waiter-greeting {
+  position: absolute;
+  top: -10px;
+  right: 190px;
+  pointer-events: auto;
+  width: 230px;
+  padding: 0.65rem 0.82rem;
+  border-radius: 14px 14px 4px 14px;
+  background: rgba(18, 12, 8, 0.95);
+  border: 1px solid rgba(240, 160, 50, 0.42);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.dc-waiter-greeting.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dc-waiter-greeting[hidden] {
+  display: none;
+}
+
+.dc-waiter-greeting__eyebrow {
+  margin: 0 0 0.18rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #f0a032;
+}
+
+.dc-waiter-greeting__text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: #f4e9d8;
+}
+
+.dc-waiter-greeting__close {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 233, 216, 0.7);
+  font-size: 0.7rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dc-waiter-greeting__close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Voice controls inside existing panel */
+.dc-waiter-voice-btn[aria-pressed="true"] {
+  border-color: rgba(240, 160, 50, 0.65);
+  background: rgba(240, 160, 50, 0.18);
+  color: #ffffff;
+}
+
+.dc-waiter-mic-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 160, 50, 0.35);
+  background: rgba(18, 12, 8, 0.85);
+  color: #f4e9d8;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dc-waiter-mic-btn:hover {
+  border-color: #f0a032;
+}
+
+.dc-waiter-mic-btn.is-listening {
+  border-color: #f0a032;
+  background: rgba(240, 160, 50, 0.26);
+  color: #ffffff;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 1023px) and (min-width: 720px) {
+  .dc-waiter-stage {
+    width: 176px;
+    height: 260px;
+  }
+
+  .dc-waiter-root.is-panel-open .dc-waiter-stage {
+    width: 220px;
+    height: 320px;
+  }
+
+  .dc-waiter-greeting {
+    right: 165px;
+    width: 205px;
+  }
+}
+
+/* Mobile responsiveness: compact corner capsule, never obstructs menu cards */
+@media (max-width: 719px) {
+  .dc-waiter-root {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .dc-waiter-stage {
+    width: 112px;
+    height: 164px;
+  }
+
+  .dc-waiter-root.is-panel-open {
+    right: 10px;
+    bottom: 634px;
+  }
+
+  .dc-waiter-root.is-panel-open .dc-waiter-stage {
+    width: 100px;
+    height: 144px;
+  }
+
+  .dc-waiter-label {
+    padding: 3px 10px;
+    font-size: 0.66rem;
+  }
+
+  .dc-waiter-greeting {
+    right: 110px;
+    width: 190px;
+  }
+}

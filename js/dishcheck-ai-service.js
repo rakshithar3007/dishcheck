@@ -11,7 +11,7 @@
     enabled: true, // Connected to FastAPI + local FastEmbed/ChromaDB RAG backend
     baseUrl: "", // Empty string uses same-origin FastAPI endpoint
     queryEndpoint: "/api/v1/assistant/query",
-    timeoutMs: 25000,
+    timeoutMs: 45000,
   };
 
   /**
@@ -81,12 +81,24 @@
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        const errType =
+          res.status === 400 || res.status === 422
+            ? "invalid_request"
+            : res.status >= 500
+              ? "retrieval_error"
+              : "http_error";
+        const msg =
+          res.status === 400 || res.status === 422
+            ? data.detail || "Please enter a valid menu or dish question."
+            : data.detail || "Menu and review retrieval is temporarily unavailable. Please try again shortly.";
         return {
           status: "error",
+          errorType: errType,
           payload,
           answer: null,
+          structured: null,
           sources: [],
-          notice: data.detail || data.message || `Assistant request failed (${res.status}).`,
+          notice: msg,
         };
       }
 
@@ -94,17 +106,23 @@
         status: data.answer ? "success" : "empty",
         payload,
         answer: data.answer || null,
+        structured: data.structured || null,
         sources: Array.isArray(data.sources) ? data.sources : [],
         notice: null,
       };
-    } catch (_) {
+    } catch (err) {
       clearTimeout(timer);
+      const isTimeout = err && err.name === "AbortError";
       return {
         status: "error",
+        errorType: isTimeout ? "timeout" : "network",
         payload,
         answer: null,
+        structured: null,
         sources: [],
-        notice: "Unable to reach the DishCheck AI backend right now.",
+        notice: isTimeout
+          ? "The request timed out while checking menu evidence. Please try again."
+          : "DishCheck AI is temporarily unavailable. Please check the server connection.",
       };
     }
   }

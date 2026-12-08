@@ -5202,6 +5202,7 @@ svg {
   padding: 0.95rem 1.05rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(15, 23, 42, 0.55);
+  flex-shrink: 0;
 }
 
 .dc-panel__identity {
@@ -5266,6 +5267,7 @@ svg {
   flex-direction: column;
   gap: 0.35rem;
   font-size: 0.76rem;
+  flex-shrink: 0;
 }
 
 .dc-context__row {
@@ -5321,11 +5323,13 @@ svg {
 .dc-panel__body {
   padding: 1rem 1.05rem;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.9rem;
   flex: 1;
+  min-height: 0;
 }
 
 .dc-welcome {
@@ -5397,45 +5401,185 @@ svg {
 .dc-messages {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .dc-msg {
-  padding: 0.7rem 0.9rem;
+  padding: 0.78rem 0.95rem;
   border-radius: 12px;
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .dc-msg--user {
   align-self: flex-end;
+  max-width: 86%;
   background: rgba(45, 226, 230, 0.16);
   border: 1px solid rgba(45, 226, 230, 0.3);
+  color: #f8fafc;
 }
 
 .dc-msg--assistant {
   align-self: flex-start;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  width: 100%;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.dc-ai-structured {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.dc-ai-heading {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.dc-ai-summary,
+.dc-ai-muted {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(226, 232, 240, 0.88);
+  line-height: 1.48;
+}
+
+.dc-ai-muted {
+  color: rgba(203, 213, 225, 0.72);
+  font-style: italic;
+}
+
+.dc-ai-section {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dc-ai-subhead {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.dc-ai-dish {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dc-ai-dish:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dc-ai-dish__name {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.dc-ai-list,
+.dc-fb__quotes {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.dc-ai-list strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.dc-fb__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.79rem;
+  color: #f8fafc;
+}
+
+.dc-fb__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.dc-fb__subhead {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.dc-fb__quotes li {
+  color: rgba(203, 213, 225, 0.9);
+  font-style: italic;
+}
+
+.dc-fb__r {
+  font-style: normal;
+  color: #7dd3fc;
+  font-size: 0.74rem;
 }
 
 .dc-msg__sources {
-  margin-top: 0.45rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  font-size: 0.62rem;
-  color: #67e8f9;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.dc-msg__sources-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.dc-msg__sources-list {
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.73rem;
+  color: rgba(203, 213, 225, 0.8);
 }
 
 /* Composer */
 .dc-composer {
   padding: 0.8rem 1.05rem 0.85rem;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(8, 11, 20, 0.92);
+  background: rgba(8, 11, 20, 0.95);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .dc-composer__row {

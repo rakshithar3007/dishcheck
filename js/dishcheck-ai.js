@@ -192,8 +192,8 @@
       wrap.addEventListener("click", (e) => {
         const chip = e.target.closest("[data-question]");
         if (!chip || !refs.input) return;
+        e.preventDefault();
         refs.input.value = chip.dataset.question || "";
-        refs.input.focus();
         if (refs.form) {
           refs.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
         }
@@ -260,7 +260,8 @@
         if (input) input.value = "";
         state.uiStatus = "loading";
         setOrbState("thinking");
-        renderMessages();
+        window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "thinking", question } }));
+        renderMessages({ forceScroll: true });
 
         const res = await global.DishCheckAIService.queryAssistant({
           restaurant: state.restaurant,
@@ -272,17 +273,24 @@
         setOrbState(state.isOpen ? "active" : "idle");
         if (res.status === "success" && res.answer) {
           state.uiStatus = "success";
+          state.errorMessage = "";
           state.messages.push({
             role: "assistant",
             content: res.answer,
+            structured: res.structured || null,
             sources: res.sources || [],
           });
+          window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "speaking", answer: res.answer } }));
         } else if (res.status === "empty") {
           state.uiStatus = "empty";
+          state.errorMessage = res.notice || "";
+          window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "idle" } }));
         } else {
           state.uiStatus = "error";
+          state.errorMessage = res.notice || "DishCheck AI is temporarily unavailable. Please check the server connection.";
+          window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "idle" } }));
         }
-        renderMessages();
+        renderMessages({ followIfNearBottom: true });
       });
 
       return form;
@@ -332,8 +340,8 @@
       const suggestions = DishCheckSuggestedQuestions();
 
       body.appendChild(welcome);
-      body.appendChild(statusSlot);
       body.appendChild(messagesList);
+      body.appendChild(statusSlot);
       body.appendChild(suggestions);
 
       const composer = DishCheckMessageComposer();
@@ -388,19 +396,113 @@
       }
     }
 
-    /**
-     * Structured UI state renderer for future FastAPI + RAG responses:
-     * supports 'idle' | 'loading' | 'success' | 'empty' | 'error' and citations.
-     */
-    function renderMessages() {
+    function isNearBottom(el, threshold = 72) {
+      if (!el) return true;
+      return el.scrollHeight - el.scrollTop - el.clientHeight <= threshold;
+    }
+
+    function renderDishFeedbackBlock(fb, dishName) {
+      if (!fb) return "";
+      const ratingPart = fb.average_rating !== null && fb.average_rating !== undefined
+        ? `<div class="dc-fb__stats"><span><strong>Rating:</strong> ${escapeHtml(String(fb.average_rating))}/5</span><span><strong>Based on:</strong> ${escapeHtml(String(fb.review_count))} verified review${fb.review_count === 1 ? "" : "s"}</span></div>`
+        : fb.review_count > 0
+          ? `<div class="dc-fb__stats"><span><strong>Based on:</strong> ${escapeHtml(String(fb.review_count))} verified review${fb.review_count === 1 ? "" : "s"}</span></div>`
+          : "";
+
+      if (fb.review_count === 0 || fb.status_message) {
+        const msg = fb.status_message || "No verified customer reviews are available for this dish yet.";
+        const excerptsEmpty = Array.isArray(fb.excerpts) && fb.excerpts.length
+          ? `<div class="dc-fb__group"><p class="dc-fb__subhead">Customer review excerpts</p><ul class="dc-fb__quotes">${fb.excerpts.map((ex) => `<li>"${escapeHtml(ex.text)}"</li>`).join("")}</ul></div>`
+          : "";
+        return `
+          <div class="dc-ai-section dc-fb">
+            <h5 class="dc-ai-subhead">Customer feedback${dishName ? ` – ${escapeHtml(dishName)}` : ""}</h5>
+            ${ratingPart}
+            <p class="dc-ai-muted">${escapeHtml(msg)}</p>
+            ${excerptsEmpty}
+          </div>
+        `;
+      }
+
+      const likedHtml = Array.isArray(fb.liked) && fb.liked.length
+        ? `<div class="dc-fb__group"><p class="dc-fb__subhead">What customers liked</p><ul class="dc-ai-list">${fb.liked.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`
+        : "";
+      const dislikedHtml = Array.isArray(fb.disliked) && fb.disliked.length
+        ? `<div class="dc-fb__group"><p class="dc-fb__subhead">What customers disliked</p><ul class="dc-ai-list">${fb.disliked.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`
+        : "";
+      const excerptsHtml = Array.isArray(fb.excerpts) && fb.excerpts.length
+        ? `<div class="dc-fb__group"><p class="dc-fb__subhead">Customer review excerpts</p><ul class="dc-fb__quotes">${fb.excerpts.map((ex) => `<li>"${escapeHtml(ex.text)}"${ex.rating ? ` <span class="dc-fb__r">(${escapeHtml(String(ex.rating))}/5)</span>` : ""}</li>`).join("")}</ul></div>`
+        : "";
+
+      return `
+        <div class="dc-ai-section dc-fb">
+          <h5 class="dc-ai-subhead">Customer feedback${dishName ? ` – ${escapeHtml(dishName)}` : ""}</h5>
+          ${ratingPart}
+          ${likedHtml}
+          ${dislikedHtml}
+          ${excerptsHtml}
+        </div>
+      `;
+    }
+
+    function renderStructuredAnswer(structured, fallbackText) {
+      if (!structured || !structured.layout) {
+        return `<p class="dc-ai-summary">${escapeHtml(fallbackText)}</p>`;
+      }
+
+      if (structured.layout === "insufficient") {
+        return `<p class="dc-ai-summary">${escapeHtml(structured.summary || fallbackText)}</p>`;
+      }
+
+      const dishes = Array.isArray(structured.dishes) ? structured.dishes : [];
+      const isSingle = structured.layout === "single_dish" && dishes.length === 1;
+
+      const dishesHtml = dishes
+        .map((d) => {
+          const ingRow = isSingle && Array.isArray(d.ingredients) && d.ingredients.length
+            ? `<li><strong>Ingredients:</strong> ${escapeHtml(d.ingredients.join(", "))}</li>`
+            : "";
+          const availNote = d.available === false ? `<li><strong>Availability:</strong> Currently sold out</li>` : "";
+          const fbHtml = d.feedback ? renderDishFeedbackBlock(d.feedback, isSingle ? "" : d.name) : "";
+          return `
+            <div class="dc-ai-dish">
+              ${isSingle ? `<h5 class="dc-ai-subhead">Dish information</h5>` : `<h5 class="dc-ai-dish__name">${escapeHtml(d.name)}</h5>`}
+              <ul class="dc-ai-list">
+                <li><strong>Price:</strong> ${escapeHtml(d.price_text)}</li>
+                <li><strong>Category:</strong> ${escapeHtml(d.diet_label)}${d.category ? ` · ${escapeHtml(d.category)}` : ""}</li>
+                <li><strong>Spice level:</strong> ${escapeHtml(d.spice_level)}</li>
+                ${ingRow}
+                ${availNote}
+                ${d.description ? `<li><strong>Description:</strong> ${escapeHtml(d.description)}</li>` : ""}
+              </ul>
+              ${fbHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="dc-ai-structured">
+          ${structured.heading ? `<h4 class="dc-ai-heading">${escapeHtml(structured.heading)}</h4>` : ""}
+          ${structured.summary ? `<p class="dc-ai-summary">${escapeHtml(structured.summary)}</p>` : ""}
+          ${dishes.length ? `<div class="dc-ai-section">${!isSingle ? `<h5 class="dc-ai-subhead">Available dishes</h5>` : ""}${dishesHtml}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderMessages(scrollOpts = {}) {
       if (!refs.statusSlot || !refs.messagesList) return;
+
+      const bodyEl = refs.body;
+      const prevScrollTop = bodyEl ? bodyEl.scrollTop : 0;
+      const wasNearBottom = isNearBottom(bodyEl);
 
       if (state.uiStatus === "loading") {
         refs.statusSlot.hidden = false;
-        refs.statusSlot.innerHTML = `<div class="dc-state dc-state--loading">Checking menu details…</div>`;
+        refs.statusSlot.innerHTML = `<div class="dc-state dc-state--loading">Checking verified menu &amp; reviews…</div>`;
       } else if (state.uiStatus === "error") {
         refs.statusSlot.hidden = false;
-        refs.statusSlot.innerHTML = `<div class="dc-state dc-state--error">Unable to reach DishCheck AI right now. Please try again shortly.</div>`;
+        refs.statusSlot.innerHTML = `<div class="dc-state dc-state--error">${escapeHtml(state.errorMessage || "DishCheck AI is temporarily unavailable. Please check the server connection.")}</div>`;
       } else if (state.uiStatus === "empty") {
         refs.statusSlot.hidden = false;
         refs.statusSlot.innerHTML = `<div class="dc-state">No response available for this dish yet.</div>`;
@@ -420,19 +522,27 @@
         .map((m) => {
           const sourcesHtml =
             Array.isArray(m.sources) && m.sources.length
-              ? `<div class="dc-msg__sources mono">${m.sources.map((s) => `<span>${escapeHtml(s)}</span>`).join("")}</div>`
+              ? `<div class="dc-msg__sources"><span class="dc-msg__sources-label mono">Sources</span><ul class="dc-msg__sources-list">${m.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>`
               : "";
+          const bodyHtml =
+            m.role === "assistant"
+              ? renderStructuredAnswer(m.structured, m.content)
+              : `<p>${escapeHtml(m.content)}</p>`;
           return `
             <div class="dc-msg dc-msg--${escapeHtml(m.role)}">
-              <p>${escapeHtml(m.content)}</p>
+              ${bodyHtml}
               ${sourcesHtml}
             </div>
           `;
         })
         .join("");
 
-      if (refs.body) {
-        refs.body.scrollTop = refs.body.scrollHeight;
+      if (bodyEl) {
+        if (scrollOpts.forceScroll || (scrollOpts.followIfNearBottom && wasNearBottom)) {
+          bodyEl.scrollTop = bodyEl.scrollHeight;
+        } else {
+          bodyEl.scrollTop = prevScrollTop;
+        }
       }
     }
 
@@ -465,16 +575,19 @@
     }
 
     function openPanel() {
-      if (!refs.panel || !refs.orb) return;
+      if (!refs.panel) return;
       dismissInvitation();
       state.isOpen = true;
       state.isMinimized = false;
       setOrbState("active");
+      window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "open" } }));
 
-      refs.orb.setAttribute("aria-expanded", "true");
-      refs.orb.setAttribute("aria-label", "Close DishCheck AI assistant");
-      const badge = refs.orb.querySelector(".dc-orb__badge");
-      if (badge) badge.hidden = true;
+      if (refs.orb) {
+        refs.orb.setAttribute("aria-expanded", "true");
+        refs.orb.setAttribute("aria-label", "Close DishCheck AI assistant");
+        const badge = refs.orb.querySelector(".dc-orb__badge");
+        if (badge) badge.hidden = true;
+      }
 
       refs.panel.hidden = false;
       refs.panel.setAttribute("aria-hidden", "false");
@@ -490,15 +603,18 @@
     }
 
     function minimizePanel() {
-      if (!refs.panel || !refs.orb) return;
+      if (!refs.panel) return;
       state.isOpen = false;
       state.isMinimized = true;
       setOrbState("idle");
+      window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "closed" } }));
 
-      refs.orb.setAttribute("aria-expanded", "false");
-      refs.orb.setAttribute("aria-label", "Reopen DishCheck AI assistant");
-      const badge = refs.orb.querySelector(".dc-orb__badge");
-      if (badge) badge.hidden = false;
+      if (refs.orb) {
+        refs.orb.setAttribute("aria-expanded", "false");
+        refs.orb.setAttribute("aria-label", "Reopen DishCheck AI assistant");
+        const badge = refs.orb.querySelector(".dc-orb__badge");
+        if (badge) badge.hidden = false;
+      }
 
       refs.panel.classList.remove("is-open");
       refs.panel.setAttribute("aria-hidden", "true");
@@ -508,15 +624,18 @@
     }
 
     function closePanel() {
-      if (!refs.panel || !refs.orb) return;
+      if (!refs.panel) return;
       state.isOpen = false;
       state.isMinimized = false;
       setOrbState("closed");
+      window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "closed" } }));
 
-      refs.orb.setAttribute("aria-expanded", "false");
-      refs.orb.setAttribute("aria-label", "Open DishCheck AI assistant");
-      const badge = refs.orb.querySelector(".dc-orb__badge");
-      if (badge) badge.hidden = true;
+      if (refs.orb) {
+        refs.orb.setAttribute("aria-expanded", "false");
+        refs.orb.setAttribute("aria-label", "Open DishCheck AI assistant");
+        const badge = refs.orb.querySelector(".dc-orb__badge");
+        if (badge) badge.hidden = true;
+      }
 
       refs.panel.classList.remove("is-open");
       refs.panel.setAttribute("aria-hidden", "true");
@@ -541,18 +660,14 @@
       root.setAttribute("data-lenis-prevent", "");
 
       const panel = DishCheckChatPanel();
-      const invite = DishCheckInvitation();
-      const orb = DishCheckOrb();
 
       root.appendChild(panel);
-      root.appendChild(invite);
-      root.appendChild(orb);
       document.body.appendChild(root);
 
       refs.root = root;
       refs.panel = panel;
-      refs.invite = invite;
-      refs.orb = orb;
+      refs.invite = null;
+      refs.orb = null;
 
       renderContext();
       renderMessages();
@@ -576,7 +691,7 @@
         if (e.key === "Escape" && state.isOpen) {
           e.stopPropagation();
           closePanel();
-          refs.orb.focus();
+          if (refs.orb) refs.orb.focus();
         }
       });
     }

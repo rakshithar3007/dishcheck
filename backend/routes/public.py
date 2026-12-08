@@ -679,14 +679,24 @@ async def create_public_review(request: Request, db: Session = Depends(get_db)):
 @router.post("/assistant/query")
 def query_dishcheck_assistant(payload: AssistantQueryRequest, db: Session = Depends(get_db)):
     """Local CPU FastEmbed + ChromaDB RAG endpoint scoped strictly to the active restaurant."""
+    import logging
     q_text = payload.question.strip()
     if not q_text:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
-    return answer_question(
-        db=db,
-        restaurant_id=payload.restaurant_id,
-        restaurant_slug=payload.restaurant_slug,
-        restaurant_name=payload.restaurant_name,
-        selected_dish=payload.selected_dish,
-        question=q_text,
-    )
+    try:
+        return answer_question(
+            db=db,
+            restaurant_id=payload.restaurant_id,
+            restaurant_slug=payload.restaurant_slug,
+            restaurant_name=payload.restaurant_name,
+            selected_dish=payload.selected_dish,
+            question=q_text,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logging.getLogger("dishcheck.rag").exception("RAG query failed for %s: %s", payload.restaurant_slug or payload.restaurant_id, exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Menu and review retrieval is temporarily unavailable. Please try again shortly.",
+        )
