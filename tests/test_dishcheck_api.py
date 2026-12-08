@@ -604,3 +604,96 @@ def test_post_order_optional_reviews_tracking_and_google_config(client: TestClie
         assert client.get("/api/v1/public/restaurants/mr-biriyaniwala/bootstrap").json()["googleReviewUrl"] is None
     finally:
         settings.PAYMENT_MODE = prev_mode
+
+
+def test_dishcheck_ai_rag_endpoint(client: TestClient):
+    boot = client.get("/api/v1/public/restaurants/mr-biriyaniwala/bootstrap")
+    assert boot.status_code == 200
+    boot_data = boot.json()
+    dishes = boot_data["dishes"]
+    assert dishes
+
+    # 1. Vegetarian / spice / general menu query for Mr. Biryanivala
+    res_veg = client.post(
+        "/api/v1/assistant/query",
+        json={
+            "restaurant_slug": "mr-biriyaniwala",
+            "question": "Which vegetarian dishes are medium spicy or mild?",
+        },
+    )
+    assert res_veg.status_code == 200
+    veg_data = res_veg.json()
+    assert veg_data["mode"] == "local_rag"
+    assert veg_data["answer"]
+    assert len(veg_data["sources"]) > 0
+    assert veg_data["restaurant_id"]
+    assert len(veg_data["matches"]) > 0
+    assert all(m["metadata"]["restaurant_id"] == veg_data["restaurant_id"] for m in veg_data["matches"])
+
+    # 2. Submit a pending review and verify it is NOT exposed in RAG until approved
+    target_dish = dishes[0]
+    secret_pending_phrase = "SecretPendingMangoSecretToken"
+    ord_res = client.post(
+        "/api/v1/orders",
+        json={
+            "restaurant_slug": "mr-biriyaniwala",
+            "payment_method": "pay_at_table",
+            "items": [{"dish_id": target_dish["id"], "quantity": 1}],
+        },
+    )
+    assert ord_res.status_code in (200, 201)
+    order_id = ord_res.json()["order_id"]
+
+    rev_res = client.post(
+        "/api/reviews",
+        json={
+            "order_id": order_id,
+            "dish_id": target_dish["id"],
+            "overall_rating": 5,
+            "comment": f"Amazing dish with {secret_pending_phrase} aroma.",
+        },
+    )
+    assert rev_res.status_code in (200, 201)
+    review_id = rev_res.json()["id"]
+
+    res_before_approve = client.post(
+        "/api/v1/assistant/query",
+        json={
+            "restaurant_slug": "mr-biriyaniwala",
+            "selected_dish_id": target_dish["id"],
+            "question": f"Do reviews mention {secret_pending_phrase}?",
+        },
+    )
+    assert res_before_approve.status_code == 200
+    before_json = res_before_approve.json()
+    assert secret_pending_phrase not in before_json["answer"]
+    assert all(secret_pending_phrase not in m.get("document", "") for m in before_json["matches"])
+
+    # Approve the review as manager, then confirm RAG indexes and surfaces it
+    tok_mgr = login_as(client, "manager1", "ManagerPass#123")
+    patch_res = client.patch(
+        f"/api/admin/reviews/{review_id}/status",
+        headers=auth_headers(tok_mgr),
+        json={"moderation_status": "approved"},
+    )
+    assert patch_res.status_code == 200
+
+    res_after_approve = client.post(
+        "/api/v1/assistant/query",
+        json={
+            "restaurant_slug": "mr-biriyaniwala",
+            "selected_dish_id": target_dish["id"],
+            "question": f"What do customer reviews say about {target_dish['name']} and {secret_pending_phrase}?",
+        },
+    )
+    assert res_after_approve.status_code == 200
+    after_json = res_after_approve.json()
+    assert after_json["mode"] == "local_rag"
+    assert (
+        secret_pending_phrase in after_json["answer"]
+        or any(secret_pending_phrase in m.get("document", "") for m in after_json["matches"])
+    )
+
+    # Clean up test review so the workspace DB stays tidy
+    client.delete(f"/api/admin/reviews/{review_id}", headers=auth_headers(tok_mgr))
+

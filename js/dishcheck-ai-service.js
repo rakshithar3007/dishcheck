@@ -8,10 +8,10 @@
   "use strict";
 
   const DISHCHECK_AI_CONFIG = {
-    enabled: false, // Flip to true when FastAPI + RAG backend is connected
-    baseUrl: "", // e.g. "https://api.dishcheck.example"
+    enabled: true, // Connected to FastAPI + local FastEmbed/ChromaDB RAG backend
+    baseUrl: "", // Empty string uses same-origin FastAPI endpoint
     queryEndpoint: "/api/v1/assistant/query",
-    timeoutMs: 12000,
+    timeoutMs: 25000,
   };
 
   /**
@@ -54,14 +54,15 @@
       global.DISHCHECK_API_CONFIG?.baseUrl ||
       ""
     ).trim();
+    const isHttpOrigin = Boolean(global.location?.protocol?.startsWith("http"));
 
-    if (!DISHCHECK_AI_CONFIG.enabled || !baseUrl) {
+    if (!DISHCHECK_AI_CONFIG.enabled || (!baseUrl && !isHttpOrigin)) {
       return {
         status: "unconnected",
         payload,
         answer: null,
         sources: [],
-        notice: "AI responses will be available once the DishCheck RAG backend is connected.",
+        notice: "AI responses require the DishCheck FastAPI + RAG backend.",
       };
     }
 
@@ -69,7 +70,8 @@
     const timer = setTimeout(() => controller.abort(), DISHCHECK_AI_CONFIG.timeoutMs);
 
     try {
-      const res = await fetch(`${baseUrl.replace(/\/$/, "")}${DISHCHECK_AI_CONFIG.queryEndpoint}`, {
+      const endpointUrl = `${baseUrl ? baseUrl.replace(/\/$/, "") : ""}${DISHCHECK_AI_CONFIG.queryEndpoint}`;
+      const res = await fetch(endpointUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

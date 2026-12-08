@@ -236,3 +236,12 @@ class StaffUpdate(BaseModel):
     permissions: list[str] | None = None
     is_active: bool | None = None
     password: str | None = Field(default=None, min_length=8, max_length=200)
+
+
+class AssistantQueryRequest(BaseModel):
+    restaurant_id: str | None = None
+    restaurant_slug: str | None = None
+    restaurant_name: str | None = None
+    selected_dish: dict[str, Any] | None = None
+    question: str = Field(..., min_length=1, max_length=600)
+    conversation_history: list[dict[str, Any]] = Field(default_factory=list)

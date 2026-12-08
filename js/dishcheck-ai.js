@@ -194,7 +194,9 @@
         if (!chip || !refs.input) return;
         refs.input.value = chip.dataset.question || "";
         refs.input.focus();
-        pulseFutureNotice();
+        if (refs.form) {
+          refs.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        }
       });
 
       return wrap;
@@ -220,7 +222,7 @@
             </svg>
           </button>
         </div>
-        <p class="dc-composer__note" id="dcComposerNote">AI responses will be available in a future update.</p>
+        <p class="dc-composer__note" id="dcComposerNote">Powered by local DishCheck RAG · Menu &amp; approved reviews</p>
       `;
 
       form.addEventListener("submit", async (e) => {
@@ -233,13 +235,15 @@
         }
 
         if (!global.DishCheckAIService) {
-          pulseFutureNotice("AI responses will be available in a future update.");
+          pulseFutureNotice("AI responses are unavailable right now.");
           return;
         }
 
-        const canQueryLive =
-          Boolean(global.DISHCHECK_AI_CONFIG?.enabled) &&
+        const hasHttpOrBase =
+          Boolean(global.location?.protocol?.startsWith("http")) ||
           Boolean((global.DISHCHECK_AI_CONFIG?.baseUrl || global.DISHCHECK_API_CONFIG?.baseUrl || "").trim());
+
+        const canQueryLive = Boolean(global.DISHCHECK_AI_CONFIG?.enabled) && hasHttpOrBase;
 
         if (!canQueryLive) {
           await global.DishCheckAIService.queryAssistant({
@@ -346,6 +350,7 @@
       refs.messagesList = messagesList;
       refs.input = composer.querySelector("#dcComposerInput");
       refs.note = composer.querySelector("#dcComposerNote");
+      refs.form = composer;
       refs.body = body;
 
       return panel;
@@ -425,6 +430,10 @@
           `;
         })
         .join("");
+
+      if (refs.body) {
+        refs.body.scrollTop = refs.body.scrollHeight;
+      }
     }
 
     function pulseFutureNotice(msg) {

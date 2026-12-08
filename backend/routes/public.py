@@ -13,8 +13,9 @@ from sqlalchemy.orm import Session
 from backend.config import settings
 from backend.database import get_db
 from backend.models import Category, Customer, Dish, DishReview, Order, OrderItem, Payment, Restaurant
-from backend.schemas import DemoPaymentProcessRequest, PublicOrderCreate, VerifyPaymentRequest
+from backend.schemas import AssistantQueryRequest, DemoPaymentProcessRequest, PublicOrderCreate, VerifyPaymentRequest
 from backend.services.payment_service import DemoPaymentService, RazorpayPaymentService, get_payment_service
+from backend.services.rag_service import answer_question
 
 router = APIRouter(prefix="/api/v1", tags=["Public Customer API"])
 
@@ -673,3 +674,19 @@ async def create_public_review(request: Request, db: Session = Depends(get_db)):
         "moderation_status": review.moderation_status,
         "message": "Review submitted and awaiting restaurant moderation before appearing publicly.",
     }
+
+
+@router.post("/assistant/query")
+def query_dishcheck_assistant(payload: AssistantQueryRequest, db: Session = Depends(get_db)):
+    """Local CPU FastEmbed + ChromaDB RAG endpoint scoped strictly to the active restaurant."""
+    q_text = payload.question.strip()
+    if not q_text:
+        raise HTTPException(status_code=400, detail="Question cannot be empty.")
+    return answer_question(
+        db=db,
+        restaurant_id=payload.restaurant_id,
+        restaurant_slug=payload.restaurant_slug,
+        restaurant_name=payload.restaurant_name,
+        selected_dish=payload.selected_dish,
+        question=q_text,
+    )
