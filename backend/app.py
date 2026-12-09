@@ -13,23 +13,27 @@ from backend.routes import admin_auth, admin_dashboard, admin_menu, admin_operat
 from backend.seed import seed_database
 
 
+def _warm_rag_in_background() -> None:
+    db = SessionLocal()
+    try:
+        from backend.services.rag_service import warm_and_log_startup
+        warm_and_log_startup(db)
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    import threading
     Base.metadata.create_all(bind=engine)
     ensure_schema_extensions(engine)
     db = SessionLocal()
     try:
         seed_database(db)
-        try:
-            from backend.services.rag_service import get_collection, get_embedder, sync_live_restaurant_chunks
-            get_collection()
-            get_embedder()
-            sync_live_restaurant_chunks(db, "mr-biriyaniwala")
-        except Exception as exc:
-            import logging
-            logging.getLogger("dishcheck.rag").warning("Startup RAG warm-up skipped: %s", exc)
     finally:
         db.close()
+    # Non-blocking background warm-up so Uvicorn binds $PORT immediately on Render
+    threading.Thread(target=_warm_rag_in_background, daemon=True).start()
     yield
 
 

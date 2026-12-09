@@ -1115,7 +1115,17 @@ def answer_question(
     answer_text = _format_plain_answer(structured)
     timings["generation_ms"] = round((time.perf_counter() - t_gen) * 1000.0, 2)
     timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
-    logger.info("RAG query=%r intent=%s timings_ms=%s", question, intent, timings)
+    logger.info(
+        "RAG request | env=%s | restaurant=%s | collection=%s | intent=%s | query=%r | evidence_count=%d | mode=%s | timings_ms=%s",
+        _detect_environment(),
+        resolved_id,
+        COLLECTION_NAME,
+        intent,
+        question,
+        len(filtered_matches),
+        "local_rag" if vector_ready else "verified_db_fallback",
+        timings,
+    )
 
     return {
         "answer": answer_text,
@@ -1128,23 +1138,116 @@ def answer_question(
     }
 
 
+def _detect_environment() -> str:
+    import os
+    if os.getenv("RENDER") or os.getenv("RENDER_EXTERNAL_URL") or os.getenv("RENDER_SERVICE_ID"):
+        return "production"
+    return "local"
+
+
+def ensure_synthetic_chunks_if_empty(collection: chromadb.Collection, embedder: TextEmbedding) -> int:
+    """Safely ingest processed/chunks.jsonl once if the ephemeral ChromaDB store is empty."""
+    if collection.count() > 0:
+        return 0
+    chunks_path = settings.BASE_DIR / "processed" / "chunks.jsonl"
+    if not chunks_path.exists():
+        logger.warning("Dataset file %s not found; skipping base chunk ingestion.", chunks_path)
+        return 0
+
+    rows = []
+    with chunks_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            obj = json.loads(line)
+            cid = obj.get("chunk_id") or obj.get("id")
+            txt = obj.get("text") or obj.get("document") or ""
+            meta = _clean_meta(obj.get("metadata") or {})
+            if cid and txt:
+                rows.append((cid, txt, meta))
+
+    if not rows:
+        return 0
+
+    batch_size = 64
+    for i in range(0, len(rows), batch_size):
+        batch = rows[i : i + batch_size]
+        vecs = [v.tolist() for v in embedder.embed([r[1] for r in batch])]
+        collection.upsert(
+            ids=[r[0] for r in batch],
+            documents=[r[1] for r in batch],
+            embeddings=vecs,
+            metadatas=[r[2] for r in batch],
+        )
+    logger.info("Ingested %d base dataset chunks into %s from %s", len(rows), COLLECTION_NAME, chunks_path)
+    return len(rows)
+
+
+def warm_and_log_startup(db: Session) -> dict[str, Any]:
+    """Initialize ChromaDB + FastEmbed with production diagnostics and repeatable dataset check."""
+    env_name = _detect_environment()
+    col_names: list[str] = []
+    col_counts: dict[str, int] = {}
+    embedder_ok = False
+    chroma_ok = False
+
+    try:
+        col, init_ms, load_ms = get_collection()
+        chroma_ok = True
+        for c in _chroma_client.list_collections():
+            col_names.append(c.name)
+            col_counts[c.name] = _chroma_client.get_collection(c.name).count()
+        embedder, emb_ms = get_embedder()
+        embedder_ok = True
+        if col.count() == 0:
+            ensure_synthetic_chunks_if_empty(col, embedder)
+        sync_live_restaurant_chunks(db, "mr-biriyaniwala")
+        col_counts[COLLECTION_NAME] = col.count()
+        logger.info(
+            "Startup RAG ready | env=%s | chroma_dir=%s | exists=%s | collections=%s | embedder=%s (ok=%s, %.1fms)",
+            env_name, CHROMA_DIR, CHROMA_DIR.exists(), col_counts, MODEL_NAME, embedder_ok, emb_ms,
+        )
+    except Exception as exc:
+        global _last_rag_error
+        _last_rag_error = f"startup:{type(exc).__name__}: {exc}"
+        logger.exception("Startup RAG warm-up failed (env=%s, chroma_dir=%s): %s", env_name, CHROMA_DIR, exc)
+
+    return {
+        "environment": env_name,
+        "chroma_dir": str(CHROMA_DIR),
+        "chroma_dir_exists": CHROMA_DIR.exists(),
+        "chroma_ok": chroma_ok,
+        "collections": col_counts,
+        "embedder_loaded": embedder_ok,
+    }
+
+
 def get_rag_health() -> dict[str, Any]:
     count = None
     col_ok = False
+    col_counts: dict[str, int] = {}
     try:
         col, _, _ = get_collection()
         count = col.count()
         col_ok = True
+        if _chroma_client:
+            for c in _chroma_client.list_collections():
+                col_counts[c.name] = _chroma_client.get_collection(c.name).count()
     except Exception as exc:
         col_ok = False
         err = f"{type(exc).__name__}: {exc}"
     else:
         err = _last_rag_error
     return {
+        "environment": _detect_environment(),
         "chroma_dir": str(CHROMA_DIR),
+        "chroma_dir_exists": CHROMA_DIR.exists(),
         "collection_name": COLLECTION_NAME,
         "collection_ok": col_ok,
         "document_count": count,
+        "collections": col_counts,
+        "embedding_model": MODEL_NAME,
         "embedder_loaded": _embedder is not None,
         "last_error": err,
     }
