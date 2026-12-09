@@ -39,6 +39,7 @@ _chroma_client: chromadb.PersistentClient | None = None
 _collection_cache: chromadb.Collection | None = None
 _synced_hashes: dict[str, str] = {}
 _snapshot_cache: dict[str, dict[str, Any]] = {}
+_last_rag_error: str | None = None
 
 _STOP_WORDS = {
     "a", "an", "and", "are", "about", "any", "available", "can", "could",
@@ -315,8 +316,14 @@ def sync_live_restaurant_chunks(
         if stale_ids:
             collection.delete(ids=stale_ids)
     except Exception as exc:
-        logger.warning("Chroma cleanup failed, resetting client/collection: %s", exc)
+        logger.warning("Chroma cleanup failed, recreating collection %s: %s", COLLECTION_NAME, exc)
         reset_chroma_client()
+        collection, _, _ = get_collection()
+        try:
+            _chroma_client.delete_collection(COLLECTION_NAME)
+        except Exception:
+            pass
+        _collection_cache = None
         collection, _, _ = get_collection()
 
     if records:
@@ -529,11 +536,13 @@ def _dish_to_structured_card(
 def _query_collection_hits(
     db: Session,
     resolved_id: str,
-    collection: chromadb.Collection,
-    q_vec: list[float],
+    collection: chromadb.Collection | None,
+    q_vec: list[float] | None,
     where_clause: dict[str, Any],
     n_results: int,
 ) -> list[dict[str, Any]]:
+    if collection is None or q_vec is None:
+        return []
     def _run(col: chromadb.Collection) -> list[dict[str, Any]]:
         res = col.query(
             query_embeddings=[q_vec],
@@ -557,10 +566,16 @@ def _query_collection_hits(
         return _run(collection)
     except Exception as exc:
         logger.warning("Chroma query error (%s); resetting client and re-syncing %s", exc, resolved_id)
-        reset_chroma_client()
-        sync_live_restaurant_chunks(db, resolved_id, force=True)
-        col, _, _ = get_collection()
-        return _run(col)
+        try:
+            reset_chroma_client()
+            sync_live_restaurant_chunks(db, resolved_id, force=True)
+            col, _, _ = get_collection()
+            return _run(col)
+        except Exception as retry_exc:
+            global _last_rag_error
+            _last_rag_error = f"{type(retry_exc).__name__}: {retry_exc}"
+            logger.exception("ChromaDB retry failed; falling back to verified DB snapshot: %s", retry_exc)
+            return []
 
 
 def _format_plain_answer(structured: dict[str, Any]) -> str:
@@ -642,7 +657,14 @@ def answer_question(
     resolved_name = rest.name or restaurant_name or "DishCheck Restaurant"
 
     t_sync = time.perf_counter()
-    sync_live_restaurant_chunks(db, resolved_id, snapshot=snap)
+    vector_ready = True
+    try:
+        sync_live_restaurant_chunks(db, resolved_id, snapshot=snap)
+    except Exception as exc:
+        global _last_rag_error
+        _last_rag_error = f"sync:{type(exc).__name__}: {exc}"
+        logger.exception("ChromaDB sync failed; continuing with verified DB snapshot: %s", exc)
+        vector_ready = False
     timings["db_sync_ms"] = round((time.perf_counter() - t_sync) * 1000.0, 2)
 
     if _is_off_topic(question, dishes):
@@ -658,17 +680,31 @@ def answer_question(
             "timings_ms": timings,
         }
 
-    collection, c_init_ms, c_load_ms = get_collection()
-    timings["chroma_init_ms"] = round(c_init_ms, 2)
-    timings["collection_load_ms"] = round(c_load_ms, 2)
+    collection = None
+    q_vec: list[float] | None = None
+    if vector_ready:
+        try:
+            collection, c_init_ms, c_load_ms = get_collection()
+            timings["chroma_init_ms"] = round(c_init_ms, 2)
+            timings["collection_load_ms"] = round(c_load_ms, 2)
 
-    embedder, _ = get_embedder()
-    t_emb = time.perf_counter()
-    q_vec = next(embedder.embed([question])).tolist()
-    timings["embedding_gen_ms"] = round((time.perf_counter() - t_emb) * 1000.0, 2)
+            embedder, _ = get_embedder()
+            t_emb = time.perf_counter()
+            q_vec = next(embedder.embed([question])).tolist()
+            timings["embedding_gen_ms"] = round((time.perf_counter() - t_emb) * 1000.0, 2)
+        except Exception as exc:
+            _last_rag_error = f"embed:{type(exc).__name__}: {exc}"
+            logger.exception("Chroma/FastEmbed init failed; continuing with verified DB snapshot: %s", exc)
+            vector_ready = False
+            collection = None
+            q_vec = None
 
     t_rf = time.perf_counter()
-    is_foreign = _is_foreign_dish_query(db, collection, q_vec, resolved_id, question, dishes)
+    is_foreign = (
+        _is_foreign_dish_query(db, collection, q_vec, resolved_id, question, dishes)
+        if (vector_ready and collection is not None and q_vec is not None)
+        else False
+    )
     timings["restaurant_filter_ms"] = round((time.perf_counter() - t_rf) * 1000.0, 2)
     if is_foreign:
         timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
@@ -1087,6 +1123,28 @@ def answer_question(
         "matches": filtered_matches,
         "structured": structured,
         "restaurant_id": resolved_id,
-        "mode": "local_rag",
+        "mode": "local_rag" if vector_ready else "verified_db_fallback",
         "timings_ms": timings,
+    }
+
+
+def get_rag_health() -> dict[str, Any]:
+    count = None
+    col_ok = False
+    try:
+        col, _, _ = get_collection()
+        count = col.count()
+        col_ok = True
+    except Exception as exc:
+        col_ok = False
+        err = f"{type(exc).__name__}: {exc}"
+    else:
+        err = _last_rag_error
+    return {
+        "chroma_dir": str(CHROMA_DIR),
+        "collection_name": COLLECTION_NAME,
+        "collection_ok": col_ok,
+        "document_count": count,
+        "embedder_loaded": _embedder is not None,
+        "last_error": err,
     }

@@ -676,6 +676,12 @@ async def create_public_review(request: Request, db: Session = Depends(get_db)):
     }
 
 
+@router.get("/assistant/health")
+def get_assistant_health():
+    from backend.services.rag_service import get_rag_health
+    return get_rag_health()
+
+
 @router.post("/assistant/query")
 def query_dishcheck_assistant(payload: AssistantQueryRequest, db: Session = Depends(get_db)):
     """Local CPU FastEmbed + ChromaDB RAG endpoint scoped strictly to the active restaurant."""
