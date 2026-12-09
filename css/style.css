@@ -2709,16 +2709,35 @@ svg {
   white-space: nowrap;
 }
 
-/* DishCheck AI Card inside Dish Details */
+/* DishCheck AI Card inside Dish Details (Warm Copper & Roasted Brown Palette) */
+.drawer-ai-card,
+.dc-ai-root {
+  --dc-ai-bg: #17100C;
+  --dc-ai-bg-secondary: #21150F;
+  --dc-ai-card: #281A11;
+  --dc-ai-copper: #B96F3D;
+  --dc-ai-burnt: #C9823E;
+  --dc-ai-saffron: #E9A33B;
+  --dc-ai-cream: #F5EBDD;
+  --dc-ai-muted: #B8A897;
+  --dc-ai-border: #59402B;
+}
+
 .drawer-ai-card {
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   border-radius: 14px;
-  border: 1px solid rgba(103, 232, 249, 0.28);
-  background: linear-gradient(145deg, rgba(19, 56, 190, 0.16), rgba(13, 16, 26, 0.95));
+  border: 1px solid var(--dc-ai-border);
+  background: linear-gradient(145deg, var(--dc-ai-card), var(--dc-ai-bg));
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.78rem;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.drawer-ai-card:hover {
+  border-color: var(--dc-ai-copper);
+  box-shadow: 0 10px 28px rgba(185, 111, 61, 0.14);
 }
 
 .drawer-ai-card__head {
@@ -2749,7 +2768,8 @@ svg {
 .drawer-ai-card__eyebrow {
   display: block;
   font-size: 0.62rem;
-  color: #67e8f9;
+  letter-spacing: 0.05em;
+  color: var(--dc-ai-saffron);
 }
 
 .drawer-ai-card__title {
@@ -2757,14 +2777,14 @@ svg {
   font-size: 1.08rem;
   font-weight: 500;
   line-height: 1.25;
-  color: #f8fafc;
+  color: var(--dc-ai-cream);
   white-space: normal;
   word-break: normal;
 }
 
 .drawer-ai-card__sub {
   font-size: 0.82rem;
-  color: rgba(226, 232, 240, 0.8);
+  color: var(--dc-ai-muted);
   line-height: 1.45;
 }
 
@@ -2784,19 +2804,26 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.58rem 1.15rem;
+  padding: 0.6rem 1.25rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(45, 226, 230, 0.2), rgba(139, 92, 246, 0.25));
-  border: 1px solid rgba(103, 232, 249, 0.48);
-  color: #e0f2fe;
+  background: linear-gradient(135deg, var(--dc-ai-saffron), var(--dc-ai-burnt));
+  border: 1px solid var(--dc-ai-saffron);
+  color: var(--dc-ai-bg);
   font-size: 0.84rem;
-  font-weight: 500;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  font-weight: 600;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s ease, filter 0.2s ease;
 }
 
 .drawer-ai-card__btn:hover {
-  border-color: #67e8f9;
+  border-color: var(--dc-ai-cream);
+  box-shadow: 0 6px 20px rgba(233, 163, 59, 0.32);
+  filter: brightness(1.06);
   transform: translateY(-1px);
+}
+
+.drawer-ai-card__btn:focus-visible {
+  outline: 2px solid var(--dc-ai-saffron);
+  outline-offset: 2px;
 }
 
 .drawer-grid {
@@ -4929,9 +4956,9 @@ svg {
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(45, 226, 230, 0.38) 0%,
-    rgba(139, 92, 246, 0.28) 45%,
-    rgba(19, 56, 190, 0) 74%
+    rgba(233, 163, 59, 0.36) 0%,
+    rgba(185, 111, 61, 0.26) 45%,
+    rgba(23, 16, 12, 0) 74%
   );
   filter: blur(10px);
   opacity: 0.65;
@@ -4947,16 +4974,16 @@ svg {
   overflow: hidden;
   background: radial-gradient(
     circle at var(--orb-px) var(--orb-py),
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(45, 226, 230, 0.55) 22%,
-    #1b46c9 54%,
-    #171147 88%,
-    #070919 100%
+    rgba(245, 235, 221, 0.48) 0%,
+    rgba(233, 163, 59, 0.68) 24%,
+    #B96F3D 56%,
+    #3D2212 86%,
+    #17100C 100%
   );
   box-shadow:
-    inset -8px -10px 18px rgba(4, 6, 22, 0.82),
-    inset 4px 5px 12px rgba(255, 255, 255, 0.28),
-    0 12px 30px rgba(10, 18, 52, 0.65);
+    inset -8px -10px 18px rgba(16, 10, 6, 0.82),
+    inset 4px 5px 12px rgba(245, 235, 221, 0.28),
+    0 12px 28px rgba(18, 10, 6, 0.62);
 }
 
 .dc-orb__plasma {
@@ -4965,15 +4992,15 @@ svg {
   border-radius: 44%;
   background: conic-gradient(
     from 0deg,
-    rgba(45, 226, 230, 0.68),
-    rgba(139, 92, 246, 0.72),
-    rgba(22, 56, 184, 0.62),
-    rgba(110, 231, 255, 0.52),
-    rgba(45, 226, 230, 0.68)
+    rgba(233, 163, 59, 0.65),
+    rgba(201, 130, 62, 0.68),
+    rgba(185, 111, 61, 0.58),
+    rgba(245, 235, 221, 0.42),
+    rgba(233, 163, 59, 0.65)
   );
   filter: blur(10px);
   mix-blend-mode: screen;
-  opacity: 0.8;
+  opacity: 0.78;
   animation: dcOrbPlasma 11s linear infinite;
 }
 
@@ -4983,13 +5010,13 @@ svg {
   border-radius: 50%;
   background: radial-gradient(
     circle at 42% 38%,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(165, 243, 252, 0.55) 36%,
-    rgba(139, 92, 246, 0.25) 72%,
+    rgba(245, 235, 221, 0.88) 0%,
+    rgba(233, 163, 59, 0.58) 38%,
+    rgba(185, 111, 61, 0.28) 72%,
     transparent 100%
   );
   filter: blur(3px);
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .dc-orb__specular {
@@ -4999,7 +5026,7 @@ svg {
   width: 44%;
   height: 26%;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+  background: linear-gradient(145deg, rgba(245, 235, 221, 0.65), rgba(245, 235, 221, 0));
   transform: rotate(-22deg);
   animation: dcOrbSpecular 6.5s ease-in-out infinite;
 }
@@ -5008,7 +5035,7 @@ svg {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(186, 230, 253, 0.36);
+  border: 1px solid rgba(233, 163, 59, 0.42);
 }
 
 .dc-orb__badge {
@@ -5018,14 +5045,14 @@ svg {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #22d3ee;
-  color: #06101f;
+  background: #E9A33B;
+  color: #17100C;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 8px rgba(34, 211, 238, 0.65);
+  box-shadow: 0 2px 8px rgba(233, 163, 59, 0.55);
 }
 
 .dc-orb__badge[hidden] {
@@ -5053,9 +5080,9 @@ svg {
   transform: scale(1.22);
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(45, 226, 230, 0.52) 0%,
-    rgba(139, 92, 246, 0.42) 48%,
-    rgba(19, 56, 190, 0) 76%
+    rgba(233, 163, 59, 0.52) 0%,
+    rgba(185, 111, 61, 0.38) 48%,
+    rgba(23, 16, 12, 0) 76%
   );
 }
 
@@ -5103,11 +5130,9 @@ svg {
   gap: 0.65rem;
   padding: 0.78rem 0.9rem 0.78rem 1rem;
   border-radius: 14px;
-  background: rgba(13, 16, 26, 0.94);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  box-shadow:
-    0 16px 38px rgba(0, 0, 0, 0.62),
-    0 0 24px rgba(45, 226, 230, 0.14);
+  background: rgba(33, 21, 15, 0.96);
+  border: 1px solid #59402B;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   max-width: min(268px, calc(100vw - 36px));
@@ -5136,7 +5161,7 @@ svg {
 .dc-invite__title {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #f8fafc;
+  color: #F5EBDD;
   line-height: 1.3;
 }
 
@@ -5144,7 +5169,7 @@ svg {
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.06em;
-  color: #67e8f9;
+  color: #E9A33B;
 }
 
 .dc-invite__close {
