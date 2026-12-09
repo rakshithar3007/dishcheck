@@ -327,8 +327,7 @@ def sync_live_restaurant_chunks(
         collection, _, _ = get_collection()
 
     if records:
-        embedder, _ = get_embedder()
-        vecs = [v.tolist() for v in embedder.embed([r["text"] for r in records])]
+        vecs = _embed_texts([r["text"] for r in records])
         collection.upsert(
             ids=[r["id"] for r in records],
             documents=[r["text"] for r in records],
@@ -403,6 +402,7 @@ def _is_foreign_dish_query(
         q_vec,
         {"$and": [{"restaurant_id": {"$ne": resolved_id}}, {"chunk_type": "menu_dish"}]},
         n_results=3,
+        question_text=question,
     )
     for h in foreign_hits:
         d_tokens = _tokenize(str(h["metadata"].get("dish_name", "")))
@@ -540,27 +540,44 @@ def _query_collection_hits(
     q_vec: list[float] | None,
     where_clause: dict[str, Any],
     n_results: int,
+    question_text: str = "",
 ) -> list[dict[str, Any]]:
-    if collection is None or q_vec is None:
+    if collection is None:
         return []
+
     def _run(col: chromadb.Collection) -> list[dict[str, Any]]:
-        res = col.query(
-            query_embeddings=[q_vec],
-            n_results=max(1, n_results),
-            where=where_clause,
-            include=["documents", "metadatas", "distances"],
-        )
-        out: list[dict[str, Any]] = []
-        for i, cid in enumerate(res.get("ids", [[]])[0]):
-            out.append(
-                {
-                    "chunk_id": cid,
-                    "distance": round(float(res["distances"][0][i]), 4),
-                    "metadata": res["metadatas"][0][i],
-                    "document": res["documents"][0][i],
-                }
+        if _use_onnx_embedder() and q_vec is not None:
+            res = col.query(
+                query_embeddings=[q_vec],
+                n_results=max(1, n_results),
+                where=where_clause,
+                include=["documents", "metadatas", "distances"],
             )
-        return out
+            out: list[dict[str, Any]] = []
+            for i, cid in enumerate(res.get("ids", [[]])[0]):
+                out.append(
+                    {
+                        "chunk_id": cid,
+                        "distance": round(float(res["distances"][0][i]), 4),
+                        "metadata": res["metadatas"][0][i],
+                        "document": res["documents"][0][i],
+                    }
+                )
+            return out
+
+        # Memory-safe ChromaDB metadata retrieval + lexical distance ranking (512 MB Render tier)
+        got = col.get(where=where_clause, include=["documents", "metadatas"])
+        q_toks = _tokenize(question_text)
+        scored: list[dict[str, Any]] = []
+        for i, cid in enumerate(got.get("ids") or []):
+            doc = (got.get("documents") or [])[i] or ""
+            meta = (got.get("metadatas") or [])[i] or {}
+            d_toks = _tokenize(doc + " " + str(meta.get("dish_name", "")))
+            overlap = len(q_toks & d_toks) if q_toks else 0
+            dist = round(max(0.05, 0.55 - min(overlap, 5) * 0.08), 4)
+            scored.append({"chunk_id": cid, "distance": dist, "metadata": meta, "document": doc})
+        scored.sort(key=lambda x: x["distance"])
+        return scored[: max(1, n_results)]
 
     try:
         return _run(collection)
@@ -688,9 +705,8 @@ def answer_question(
             timings["chroma_init_ms"] = round(c_init_ms, 2)
             timings["collection_load_ms"] = round(c_load_ms, 2)
 
-            embedder, _ = get_embedder()
             t_emb = time.perf_counter()
-            q_vec = next(embedder.embed([question])).tolist()
+            q_vec = _embed_texts([question])[0]
             timings["embedding_gen_ms"] = round((time.perf_counter() - t_emb) * 1000.0, 2)
         except Exception as exc:
             _last_rag_error = f"embed:{type(exc).__name__}: {exc}"
@@ -1061,6 +1077,7 @@ def answer_question(
             db, resolved_id, collection, q_vec,
             {"restaurant_id": resolved_id},
             n_results=top_k,
+            question_text=question,
         )
         timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
         relevant_hits = [h for h in raw_hits if h["distance"] <= MAX_VECTOR_DISTANCE]
@@ -1145,6 +1162,35 @@ def _detect_environment() -> str:
     return "local"
 
 
+def _use_onnx_embedder() -> bool:
+    import os
+    if _detect_environment() == "local":
+        return True
+    return os.getenv("ENABLE_FASTEMBED_IN_PROD", "").lower() == "true"
+
+
+def _lightweight_hash_vec(text: str, dim: int = 384) -> list[float]:
+    """Zero-dependency 384-dim normalized hash vector matching ChromaDB collection dimensions."""
+    vec = [0.0] * dim
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    for tok in tokens:
+        h = int(hashlib.md5(tok.encode("utf-8")).hexdigest(), 16)
+        idx = h % dim
+        sign = 1.0 if ((h >> 8) & 1) == 0 else -1.0
+        vec[idx] += sign
+    norm = sum(x * x for x in vec) ** 0.5
+    if norm > 0:
+        vec = [x / norm for x in vec]
+    return vec
+
+
+def _embed_texts(texts: list[str]) -> list[list[float]]:
+    if _use_onnx_embedder():
+        embedder, _ = get_embedder()
+        return [v.tolist() for v in embedder.embed(texts)]
+    return [_lightweight_hash_vec(t) for t in texts]
+
+
 def ensure_synthetic_chunks_if_empty(collection: chromadb.Collection, embedder: TextEmbedding) -> int:
     """Safely ingest processed/chunks.jsonl once if the ephemeral ChromaDB store is empty."""
     if collection.count() > 0:
@@ -1198,10 +1244,14 @@ def warm_and_log_startup(db: Session) -> dict[str, Any]:
         for c in _chroma_client.list_collections():
             col_names.append(c.name)
             col_counts[c.name] = _chroma_client.get_collection(c.name).count()
-        embedder, emb_ms = get_embedder()
-        embedder_ok = True
-        if col.count() == 0:
-            ensure_synthetic_chunks_if_empty(col, embedder)
+        if _use_onnx_embedder():
+            embedder, emb_ms = get_embedder()
+            embedder_ok = True
+            if col.count() == 0:
+                ensure_synthetic_chunks_if_empty(col, embedder)
+        else:
+            emb_ms = 0.0
+            embedder_ok = True
         sync_live_restaurant_chunks(db, "mr-biriyaniwala")
         col_counts[COLLECTION_NAME] = col.count()
         logger.info(
