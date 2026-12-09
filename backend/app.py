@@ -20,6 +20,14 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed_database(db)
+        try:
+            from backend.services.rag_service import get_collection, get_embedder, sync_live_restaurant_chunks
+            get_collection()
+            get_embedder()
+            sync_live_restaurant_chunks(db, "mr-biriyaniwala")
+        except Exception as exc:
+            import logging
+            logging.getLogger("dishcheck.rag").warning("Startup RAG warm-up skipped: %s", exc)
     finally:
         db.close()
     yield

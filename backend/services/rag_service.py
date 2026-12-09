@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import re
+import time
 from pathlib import Path
 from typing import Any
 
@@ -16,10 +17,14 @@ from backend.models import Category, Dish, DishReview, Restaurant
 
 logger = logging.getLogger("dishcheck.rag")
 
-CHROMA_DIR: Path = settings.BASE_DIR / "data" / "chroma"
+CHROMA_DIR: Path = Path(settings.CHROMA_PERSIST_DIR) if getattr(settings, "CHROMA_PERSIST_DIR", "") else (settings.BASE_DIR / "data" / "chroma")
+if not CHROMA_DIR.is_absolute():
+    CHROMA_DIR = (settings.BASE_DIR / CHROMA_DIR).resolve()
+
 COLLECTION_NAME = "dishcheck_chunks"
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
+MODEL_NAME = getattr(settings, "EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5") or "BAAI/bge-small-en-v1.5"
 MAX_VECTOR_DISTANCE = 0.62
+SNAPSHOT_TTL_SECONDS = 60.0
 INSUFFICIENT_MSG = (
     "Not enough information available in this restaurant's menu or approved review data "
     "to answer that confidently."
@@ -31,7 +36,9 @@ OFF_TOPIC_MSG = (
 
 _embedder: TextEmbedding | None = None
 _chroma_client: chromadb.PersistentClient | None = None
+_collection_cache: chromadb.Collection | None = None
 _synced_hashes: dict[str, str] = {}
+_snapshot_cache: dict[str, dict[str, Any]] = {}
 
 _STOP_WORDS = {
     "a", "an", "and", "are", "about", "any", "available", "can", "could",
@@ -51,32 +58,39 @@ _FOOD_DOMAIN_HINTS = {
     "preparation", "prep", "cooked", "nutrition", "nutritional", "calorie",
     "calories", "biryani", "paneer", "chicken", "lamb", "goat", "prawn",
     "naan", "paratha", "lassi", "phirni", "dal", "starter", "dessert", "drink",
-    "dosa", "idli", "restaurant", "chef", "portion", "taste", "flavour",
+    "dosa", "idli", "restaurant", "chef", "portion", "taste", "flavour", "mixed",
 }
 
 
-def get_embedder() -> TextEmbedding:
+def get_embedder() -> tuple[TextEmbedding, float]:
     global _embedder
+    t0 = time.perf_counter()
     if _embedder is None:
         _embedder = TextEmbedding(model_name=MODEL_NAME)
-    return _embedder
+    return _embedder, (time.perf_counter() - t0) * 1000.0
 
 
 def reset_chroma_client() -> None:
-    global _chroma_client
+    global _chroma_client, _collection_cache
     _chroma_client = None
+    _collection_cache = None
     _synced_hashes.clear()
 
 
-def get_collection() -> chromadb.Collection:
-    global _chroma_client
+def get_collection() -> tuple[chromadb.Collection, float, float]:
+    global _chroma_client, _collection_cache
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
     if _chroma_client is None:
         _chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    return _chroma_client.get_or_create_collection(
-        name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
-    )
+    t1 = time.perf_counter()
+    if _collection_cache is None:
+        _collection_cache = _chroma_client.get_or_create_collection(
+            name=COLLECTION_NAME,
+            metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
+        )
+    t2 = time.perf_counter()
+    return _collection_cache, (t1 - t0) * 1000.0, (t2 - t1) * 1000.0
 
 
 def _clean_meta(raw: dict[str, Any]) -> dict[str, str | int | float | bool]:
@@ -93,15 +107,24 @@ def _clean_meta(raw: dict[str, Any]) -> dict[str, str | int | float | bool]:
     return out
 
 
-def sync_live_restaurant_chunks(db: Session, restaurant_id: str, force: bool = False) -> int:
-    """Sync live DB restaurant, active menu dishes, and approved reviews into ChromaDB."""
+def _load_restaurant_snapshot(
+    db: Session,
+    target_id: str,
+    force: bool = False,
+) -> dict[str, Any] | None:
+    """Load restaurant, categories, dishes, and approved reviews once with TTL caching."""
+    now = time.monotonic()
+    cached = _snapshot_cache.get(target_id)
+    if not force and cached and (now - cached["fetched_at"]) < SNAPSHOT_TTL_SECONDS:
+        return cached
+
     rest = (
         db.query(Restaurant)
-        .filter((Restaurant.id == restaurant_id) | (Restaurant.slug == restaurant_id))
+        .filter((Restaurant.id == target_id) | (Restaurant.slug == target_id))
         .first()
     )
     if not rest:
-        return 0
+        return None
 
     cats = (
         db.query(Category)
@@ -120,6 +143,7 @@ def sync_live_restaurant_chunks(db: Session, restaurant_id: str, force: bool = F
             Dish.is_archived.is_(False),
             Dish.category_id.in_(list(cat_map.keys()) or ["__none__"]),
         )
+        .order_by(Dish.sort_order.asc())
         .all()
     )
     dish_map = {d.id: d for d in dishes}
@@ -132,6 +156,44 @@ def sync_live_restaurant_chunks(db: Session, restaurant_id: str, force: bool = F
         .order_by(DishReview.created_at.desc())
         .all()
     )
+    reviews_by_dish: dict[str, list[DishReview]] = {}
+    for rev in reviews:
+        reviews_by_dish.setdefault(rev.dish_id, []).append(rev)
+
+    # Detach/snapshot ORM attributes cleanly so session close doesn't invalidate cached reads
+    db.expunge_all()
+
+    snapshot = {
+        "rest": rest,
+        "cat_map": cat_map,
+        "dishes": dishes,
+        "dish_map": dish_map,
+        "reviews": reviews,
+        "reviews_by_dish": reviews_by_dish,
+        "fetched_at": now,
+    }
+    _snapshot_cache[rest.id] = snapshot
+    if rest.slug:
+        _snapshot_cache[rest.slug] = snapshot
+    return snapshot
+
+
+def sync_live_restaurant_chunks(
+    db: Session,
+    restaurant_id: str,
+    force: bool = False,
+    snapshot: dict[str, Any] | None = None,
+) -> int:
+    """Sync live DB restaurant, active menu dishes, and approved reviews into ChromaDB."""
+    snap = snapshot or _load_restaurant_snapshot(db, restaurant_id, force=force)
+    if not snap:
+        return 0
+
+    rest: Restaurant = snap["rest"]
+    cat_map: dict[str, str] = snap["cat_map"]
+    dishes: list[Dish] = snap["dishes"]
+    dish_map: dict[str, Dish] = snap["dish_map"]
+    reviews: list[DishReview] = snap["reviews"]
 
     records: list[dict[str, Any]] = []
     records.append(
@@ -241,26 +303,24 @@ def sync_live_restaurant_chunks(db: Session, restaurant_id: str, force: bool = F
         json.dumps([(r["id"], r["text"]) for r in records], sort_keys=True).encode("utf-8")
     ).hexdigest()
 
-    collection = get_collection()
     if not force and _synced_hashes.get(rest.id) == digest:
         return 0
 
+    collection, _, _ = get_collection()
     try:
         existing = collection.get(where={"$and": [{"restaurant_id": rest.id}, {"data_origin": "live_db"}]})
-        if existing and existing.get("ids"):
-            collection.delete(ids=existing["ids"])
+        existing_ids = set(existing.get("ids") or [])
+        new_ids = {r["id"] for r in records}
+        stale_ids = list(existing_ids - new_ids)
+        if stale_ids:
+            collection.delete(ids=stale_ids)
     except Exception as exc:
         logger.warning("Chroma cleanup failed, resetting client/collection: %s", exc)
         reset_chroma_client()
-        collection = get_collection()
-        try:
-            _chroma_client.delete_collection(COLLECTION_NAME)
-        except Exception:
-            pass
-        collection = get_collection()
+        collection, _, _ = get_collection()
 
     if records:
-        embedder = get_embedder()
+        embedder, _ = get_embedder()
         vecs = [v.tolist() for v in embedder.embed([r["text"] for r in records])]
         collection.upsert(
             ids=[r["id"] for r in records],
@@ -276,8 +336,10 @@ def sync_live_restaurant_chunks(db: Session, restaurant_id: str, force: bool = F
 def invalidate_rag_cache(restaurant_id: str | None = None) -> None:
     if restaurant_id:
         _synced_hashes.pop(restaurant_id, None)
+        _snapshot_cache.pop(restaurant_id, None)
     else:
         _synced_hashes.clear()
+        _snapshot_cache.clear()
 
 
 def _tokenize(text: str) -> set[str]:
@@ -321,11 +383,9 @@ def _is_foreign_dish_query(
     question: str,
     local_dishes: list[Dish],
 ) -> bool:
+    """Detect foreign-restaurant dish queries via fast ChromaDB lookup (no extra remote SQL)."""
     if _match_dish_in_question(question, local_dishes) is not None:
         return False
-    other_dishes = db.query(Dish).filter(Dish.restaurant_id != resolved_id, Dish.is_archived.is_(False)).all()
-    if _match_dish_in_question(question, other_dishes) is not None:
-        return True
     q_tokens = _tokenize(question)
     if not q_tokens:
         return False
@@ -363,6 +423,8 @@ def _detect_intent(question: str) -> str:
         return "vegetarian"
     if any(k in q for k in ("allergen", "allergy", "dairy", "tree nut", "tree nuts", "nut", "nuts", "cashew", "almond", "pistachio", "gluten", "milk", "ghee", "shellfish", "mustard")):
         return "allergen"
+    if any(k in q for k in ("mixed review", "mixed reviews", "negative review", "complaints", "disliked")):
+        return "mixed_reviews"
     if any(k in q for k in ("highest", "top rated", "best rated", "most popular", "highest customer rating", "highest ratings")):
         return "top_rated"
     if any(k in q for k in ("signature", "famous", "specialty", "speciality", "must try")):
@@ -497,7 +559,8 @@ def _query_collection_hits(
         logger.warning("Chroma query error (%s); resetting client and re-syncing %s", exc, resolved_id)
         reset_chroma_client()
         sync_live_restaurant_chunks(db, resolved_id, force=True)
-        return _run(get_collection())
+        col, _, _ = get_collection()
+        return _run(col)
 
 
 def _format_plain_answer(structured: dict[str, Any]) -> str:
@@ -509,6 +572,8 @@ def _format_plain_answer(structured: dict[str, Any]) -> str:
         lines.append(
             f"- {d['name']} ({d['price_text']}, {d['diet_label']}, Spice: {d['spice_level']}): {d['description']}"
         )
+        if d.get("ingredients"):
+            lines.append(f"  Ingredients: {', '.join(d['ingredients'])}")
         if d.get("prep_method"):
             lines.append(f"  Preparation: {d['prep_method']} ({d.get('prep_time', '')})".strip())
         if d.get("allergens"):
@@ -536,14 +601,28 @@ def answer_question(
     question: str,
     top_k: int = 6,
 ) -> dict[str, Any]:
-    """Run metadata-filtered local ChromaDB + structured DB retrieval scoped strictly to the active restaurant."""
+    """Run metadata-filtered ChromaDB retrieval with TTL snapshot caching and stage timing logs."""
+    t_start = time.perf_counter()
+    timings: dict[str, float] = {
+        "snapshot_load_ms": 0.0,
+        "chroma_init_ms": 0.0,
+        "collection_load_ms": 0.0,
+        "db_sync_ms": 0.0,
+        "embedding_gen_ms": 0.0,
+        "restaurant_filter_ms": 0.0,
+        "menu_query_ms": 0.0,
+        "review_query_ms": 0.0,
+        "context_build_ms": 0.0,
+        "generation_ms": 0.0,
+        "total_ms": 0.0,
+    }
+
     target_id = restaurant_id or restaurant_slug or "mr-biriyaniwala"
-    rest = (
-        db.query(Restaurant)
-        .filter((Restaurant.id == target_id) | (Restaurant.slug == target_id))
-        .first()
-    )
-    if not rest:
+    t0 = time.perf_counter()
+    snap = _load_restaurant_snapshot(db, target_id)
+    timings["snapshot_load_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+
+    if not snap:
         return {
             "answer": INSUFFICIENT_MSG,
             "sources": [],
@@ -551,40 +630,24 @@ def answer_question(
             "structured": {"layout": "insufficient", "heading": "Unavailable", "summary": INSUFFICIENT_MSG, "dishes": []},
             "restaurant_id": target_id,
             "mode": "local_rag",
+            "timings_ms": timings,
         }
 
+    rest: Restaurant = snap["rest"]
+    cat_map: dict[str, str] = snap["cat_map"]
+    dishes: list[Dish] = snap["dishes"]
+    dish_map: dict[str, Dish] = snap["dish_map"]
+    reviews_by_dish: dict[str, list[DishReview]] = snap["reviews_by_dish"]
     resolved_id = rest.id
     resolved_name = rest.name or restaurant_name or "DishCheck Restaurant"
-    sync_live_restaurant_chunks(db, resolved_id)
 
-    cats = (
-        db.query(Category)
-        .filter(Category.restaurant_id == resolved_id, Category.is_active.is_(True), Category.is_archived.is_(False))
-        .all()
-    )
-    cat_map = {c.id: c.name for c in cats}
-    dishes = (
-        db.query(Dish)
-        .filter(
-            Dish.restaurant_id == resolved_id,
-            Dish.is_archived.is_(False),
-            Dish.category_id.in_(list(cat_map.keys()) or ["__none__"]),
-        )
-        .order_by(Dish.sort_order.asc())
-        .all()
-    )
-    dish_map = {d.id: d for d in dishes}
-    approved_reviews = (
-        db.query(DishReview)
-        .filter(DishReview.restaurant_id == resolved_id, DishReview.moderation_status == "approved")
-        .order_by(DishReview.created_at.desc())
-        .all()
-    )
-    reviews_by_dish: dict[str, list[DishReview]] = {}
-    for rev in approved_reviews:
-        reviews_by_dish.setdefault(rev.dish_id, []).append(rev)
+    t_sync = time.perf_counter()
+    sync_live_restaurant_chunks(db, resolved_id, snapshot=snap)
+    timings["db_sync_ms"] = round((time.perf_counter() - t_sync) * 1000.0, 2)
 
     if _is_off_topic(question, dishes):
+        timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+        logger.info("RAG off-topic query=%r timings=%s", question, timings)
         return {
             "answer": OFF_TOPIC_MSG,
             "sources": [],
@@ -592,13 +655,24 @@ def answer_question(
             "structured": {"layout": "off_topic", "heading": "Menu & Dining Assistant", "summary": OFF_TOPIC_MSG, "dishes": []},
             "restaurant_id": resolved_id,
             "mode": "local_rag",
+            "timings_ms": timings,
         }
 
-    collection = get_collection()
-    embedder = get_embedder()
-    q_vec = next(embedder.embed([question])).tolist()
+    collection, c_init_ms, c_load_ms = get_collection()
+    timings["chroma_init_ms"] = round(c_init_ms, 2)
+    timings["collection_load_ms"] = round(c_load_ms, 2)
 
-    if _is_foreign_dish_query(db, collection, q_vec, resolved_id, question, dishes):
+    embedder, _ = get_embedder()
+    t_emb = time.perf_counter()
+    q_vec = next(embedder.embed([question])).tolist()
+    timings["embedding_gen_ms"] = round((time.perf_counter() - t_emb) * 1000.0, 2)
+
+    t_rf = time.perf_counter()
+    is_foreign = _is_foreign_dish_query(db, collection, q_vec, resolved_id, question, dishes)
+    timings["restaurant_filter_ms"] = round((time.perf_counter() - t_rf) * 1000.0, 2)
+    if is_foreign:
+        timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+        logger.info("RAG foreign-dish blocked query=%r timings=%s", question, timings)
         return {
             "answer": INSUFFICIENT_MSG,
             "sources": [],
@@ -606,8 +680,10 @@ def answer_question(
             "structured": {"layout": "insufficient", "heading": "Not on this menu", "summary": INSUFFICIENT_MSG, "dishes": []},
             "restaurant_id": resolved_id,
             "mode": "local_rag",
+            "timings_ms": timings,
         }
 
+    t_ctx = time.perf_counter()
     intent = _detect_intent(question)
     explicit_dish = _match_dish_in_question(question, dishes)
     if explicit_dish is None and selected_dish and selected_dish.get("id") in dish_map:
@@ -622,8 +698,8 @@ def answer_question(
             seen_ids.add(h["chunk_id"])
             supporting_hits.append(h)
 
-    # Guardrail: Nutritional / calorie data is not present in the verified dataset
     if intent == "nutrition":
+        timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
         return {
             "answer": INSUFFICIENT_MSG,
             "sources": [],
@@ -636,28 +712,25 @@ def answer_question(
             },
             "restaurant_id": resolved_id,
             "mode": "local_rag",
+            "timings_ms": timings,
         }
 
-    # Case A: Single-dish intent (explicitly named in question or selected in UI)
+    # Case A: Single-dish intent
     if explicit_dish is not None:
         verified_dishes = [explicit_dish]
+        tq = time.perf_counter()
         for h in _query_collection_hits(
-            db,
-            resolved_id,
-            collection,
-            q_vec,
+            db, resolved_id, collection, q_vec,
             {"$and": [{"restaurant_id": resolved_id}, {"dish_id": explicit_dish.id}]},
             n_results=6,
         ):
             _add_hit(h)
+        timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
 
         d_reviews = reviews_by_dish.get(explicit_dish.id, [])
         card = _dish_to_structured_card(
-            explicit_dish,
-            cat_map.get(explicit_dish.category_id, "Menu"),
-            rest.currency_symbol,
-            d_reviews,
-            include_feedback=True,
+            explicit_dish, cat_map.get(explicit_dish.category_id, "Menu"),
+            rest.currency_symbol, d_reviews, include_feedback=True,
         )
         if intent == "price":
             summary = f"{explicit_dish.name} is priced at {card['price_text']} ({card['diet_label']}, {card['spice_level']} spice)."
@@ -687,14 +760,67 @@ def answer_question(
         else:
             summary = explicit_dish.short_desc or f"Verified menu and review details for {explicit_dish.name}."
 
+        structured = {"layout": "single_dish", "heading": explicit_dish.name, "summary": summary, "dishes": [card]}
+
+    # Case B: Mixed reviews / general customer review lookup across dishes
+    elif intent == "mixed_reviews":
+        mixed_dishes = []
+        for d in dishes:
+            revs = reviews_by_dish.get(d.id, [])
+            fb = _build_dish_feedback(revs)
+            if fb["disliked"] or any(r.overall_rating is not None and r.overall_rating <= 3 for r in revs):
+                mixed_dishes.append(d)
+        verified_dishes = mixed_dishes
+        if verified_dishes:
+            tr = time.perf_counter()
+            for h in _query_collection_hits(
+                db, resolved_id, collection, q_vec,
+                {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "dish_evidence"}]},
+                n_results=8,
+            ):
+                if h["metadata"].get("dish_id") in {d.id for d in verified_dishes}:
+                    _add_hit(h)
+            timings["review_query_ms"] = round((time.perf_counter() - tr) * 1000.0, 2)
+            structured = {
+                "layout": "multi_dish",
+                "heading": f"Dishes with Mixed Guest Feedback · {resolved_name}",
+                "summary": f"Dishes at {resolved_name} where verified guest reviews mention caveats or mixed ratings:",
+                "dishes": [
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=True)
+                    for d in verified_dishes
+                ],
+            }
+        else:
+            structured = {"layout": "insufficient", "heading": "Mixed Reviews", "summary": INSUFFICIENT_MSG, "dishes": []}
+
+    # Case C: Ingredients across matching category/name (e.g. "What are the ingredients in the biryani dishes?")
+    elif intent == "ingredients":
+        q_tokens = _tokenize(question)
+        matched = [
+            d for d in dishes
+            if any(tok in d.name.lower() or tok in cat_map.get(d.category_id, "").lower() for tok in q_tokens)
+        ]
+        verified_dishes = matched or dishes[:4]
+        tq = time.perf_counter()
+        for h in _query_collection_hits(
+            db, resolved_id, collection, q_vec,
+            {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}]},
+            n_results=max(top_k, len(dishes)),
+        ):
+            if h["metadata"].get("dish_id") in {d.id for d in verified_dishes}:
+                _add_hit(h)
+        timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
         structured = {
-            "layout": "single_dish",
-            "heading": explicit_dish.name,
-            "summary": summary,
-            "dishes": [card],
+            "layout": "multi_dish",
+            "heading": f"Dish Ingredients · {resolved_name}",
+            "summary": f"Verified ingredients from the {resolved_name} menu:",
+            "dishes": [
+                _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                for d in verified_dishes
+            ],
         }
 
-    # Case B: Allergen scan across the active menu (e.g. dairy, tree nuts)
+    # Case D: Allergen scan across the active menu
     elif intent == "allergen":
         q_lower = question.lower()
         terms: list[str] = []
@@ -715,16 +841,15 @@ def answer_question(
                 verified_dishes.append(d)
 
         if verified_dishes:
+            tq = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}]},
                 n_results=max(top_k, len(dishes)),
             ):
                 if h["metadata"].get("dish_id") in {d.id for d in verified_dishes}:
                     _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
                 "heading": f"Allergen Check · {resolved_name}",
@@ -733,53 +858,40 @@ def answer_question(
                     "(please confirm severe allergies with the kitchen for cross-contact):"
                 ),
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=False,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
                     for d in verified_dishes
                 ],
             }
         else:
             structured = {"layout": "insufficient", "heading": "Allergen Check", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case C: Signature dishes
+    # Case E: Signature dishes
     elif intent == "signature":
         verified_dishes = [d for d in dishes if d.is_featured] or dishes[:3]
         if verified_dishes:
+            tq = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"restaurant_id": resolved_id},
                 n_results=max(top_k, 8),
             ):
                 if h["metadata"].get("dish_id") in {d.id for d in verified_dishes}:
                     _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
                 "heading": f"Signature Dishes · {resolved_name}",
                 "summary": f"Featured signature dishes at {resolved_name} ({rest.tagline}):",
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=True,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=True)
                     for d in verified_dishes
                 ],
             }
         else:
             structured = {"layout": "insufficient", "heading": "Signature Dishes", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case D: Highest customer ratings
-    elif intent == "top_rated":
+    # Case F: Highest customer ratings OR general customer reviews across dishes
+    elif intent in ("top_rated", "reviews"):
         scored: list[tuple[float, int, Dish]] = []
         for d in dishes:
             revs = reviews_by_dish.get(d.id, [])
@@ -789,67 +901,53 @@ def answer_question(
         scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
         verified_dishes = [item[2] for item in scored[:5]]
         if verified_dishes:
+            tr = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "dish_evidence"}]},
                 n_results=8,
             ):
                 if h["metadata"].get("dish_id") in {d.id for d in verified_dishes}:
                     _add_hit(h)
+            timings["review_query_ms"] = round((time.perf_counter() - tr) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
-                "heading": f"Highest-Rated Dishes · {resolved_name}",
-                "summary": f"Dishes at {resolved_name} ranked by verified guest ratings:",
+                "heading": f"Guest Reviews · {resolved_name}",
+                "summary": f"Verified guest ratings and review highlights at {resolved_name}:",
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=True,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=True)
                     for d in verified_dishes
                 ],
             }
         else:
-            structured = {"layout": "insufficient", "heading": "Highest-Rated Dishes", "summary": INSUFFICIENT_MSG, "dishes": []}
+            structured = {"layout": "insufficient", "heading": "Guest Reviews", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case E: Vegetarian menu listing
+    # Case G: Vegetarian menu listing
     elif intent == "vegetarian":
         verified_dishes = [d for d in dishes if d.is_veg]
         if verified_dishes:
+            tq = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}, {"is_veg": True}]},
                 n_results=max(top_k, len(verified_dishes)),
             ):
                 if h["metadata"].get("is_veg") is True:
                     _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
                 "heading": f"Vegetarian Options · {resolved_name}",
                 "summary": f"Verified vegetarian dishes on the {resolved_name} menu ({len(verified_dishes)} options):",
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=False,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
                     for d in verified_dishes
                 ],
             }
         else:
             structured = {"layout": "insufficient", "heading": "Vegetarian Options", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case F: Non-vegetarian menu listing
+    # Case H: Non-vegetarian menu listing
     elif intent == "non_vegetarian":
         q_lower = question.lower()
         verified_dishes = [d for d in dishes if not d.is_veg]
@@ -860,35 +958,28 @@ def answer_question(
                 verified_dishes = filtered
         if verified_dishes:
             allowed_ids = {d.id for d in verified_dishes}
+            tq = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}, {"is_veg": False}]},
                 n_results=max(top_k, len(verified_dishes)),
             ):
                 if h["metadata"].get("dish_id") in allowed_ids:
                     _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
                 "heading": f"Non-Vegetarian Options · {resolved_name}",
                 "summary": f"Verified non-vegetarian dishes on the {resolved_name} menu:",
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=False,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
                     for d in verified_dishes
                 ],
             }
         else:
             structured = {"layout": "insufficient", "heading": "Non-Vegetarian Options", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case G: Spice-sensitive / mildest dishes
+    # Case I: Spice-sensitive / mildest dishes
     elif intent == "spice":
         q_lower = question.lower()
         wants_mild = any(k in q_lower for k in ("sensitive", "avoid", "mildest", "mild", "not spicy", "less spicy", "low spice"))
@@ -906,44 +997,36 @@ def answer_question(
 
         if verified_dishes:
             allowed_ids = {d.id for d in verified_dishes}
+            tq = time.perf_counter()
             for h in _query_collection_hits(
-                db,
-                resolved_id,
-                collection,
-                q_vec,
+                db, resolved_id, collection, q_vec,
                 {"restaurant_id": resolved_id},
                 n_results=max(8, top_k),
             ):
                 if h["metadata"].get("dish_id") in allowed_ids:
                     _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
             structured = {
                 "layout": "multi_dish",
                 "heading": heading,
                 "summary": summary,
                 "dishes": [
-                    _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=True,
-                    )
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=True)
                     for d in verified_dishes
                 ],
             }
         else:
             structured = {"layout": "insufficient", "heading": "Spice Guidance", "summary": INSUFFICIENT_MSG, "dishes": []}
 
-    # Case H: Semantic search with strict restaurant_id isolation + distance threshold
+    # Case J: Semantic search fallback
     else:
+        tq = time.perf_counter()
         raw_hits = _query_collection_hits(
-            db,
-            resolved_id,
-            collection,
-            q_vec,
+            db, resolved_id, collection, q_vec,
             {"restaurant_id": resolved_id},
             n_results=top_k,
         )
+        timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
         relevant_hits = [h for h in raw_hits if h["distance"] <= MAX_VECTOR_DISTANCE]
         for h in relevant_hits:
             did = h["metadata"].get("dish_id")
@@ -968,22 +1051,22 @@ def answer_question(
                 ),
                 "dishes": [
                     _dish_to_structured_card(
-                        d,
-                        cat_map.get(d.category_id, "Menu"),
-                        rest.currency_symbol,
-                        reviews_by_dish.get(d.id, []),
-                        include_feedback=(layout == "single_dish" or intent == "reviews"),
+                        d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol,
+                        reviews_by_dish.get(d.id, []), include_feedback=(layout == "single_dish"),
                     )
                     for d in verified_dishes
                 ],
             }
 
+    timings["context_build_ms"] = round((time.perf_counter() - t_ctx) * 1000.0, 2)
+
+    t_gen = time.perf_counter()
     sources: list[str] = []
     for d in verified_dishes:
         sources.append(f"{d.name} – Menu")
         if structured["layout"] not in ("insufficient", "off_topic"):
             fb = _build_dish_feedback(reviews_by_dish.get(d.id, []))
-            if fb["review_count"] > 0 and (structured["layout"] == "single_dish" or intent in ("reviews", "spice", "top_rated", "signature")):
+            if fb["review_count"] > 0 and (structured["layout"] == "single_dish" or intent in ("reviews", "mixed_reviews", "top_rated", "spice", "signature")):
                 sources.append(f"{d.name} – Customer Reviews ({fb['review_count']})")
 
     verified_dish_ids = {d.id for d in verified_dishes}
@@ -994,6 +1077,9 @@ def answer_question(
     ][:top_k]
 
     answer_text = _format_plain_answer(structured)
+    timings["generation_ms"] = round((time.perf_counter() - t_gen) * 1000.0, 2)
+    timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+    logger.info("RAG query=%r intent=%s timings_ms=%s", question, intent, timings)
 
     return {
         "answer": answer_text,
@@ -1002,4 +1088,5 @@ def answer_question(
         "structured": structured,
         "restaurant_id": resolved_id,
         "mode": "local_rag",
+        "timings_ms": timings,
     }

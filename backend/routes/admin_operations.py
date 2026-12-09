@@ -573,6 +573,8 @@ def moderate_review(
         details={"dish_id": review.dish_id, "from": old_status, "to": payload.moderation_status},
     )
     db.commit()
+    from backend.services.rag_service import invalidate_rag_cache
+    invalidate_rag_cache(user.restaurant_id)
     return {
         "id": review.id,
         "moderation_status": review.moderation_status,
@@ -604,6 +606,8 @@ def delete_admin_review(
         details={"dish_id": dish_id},
     )
     db.commit()
+    from backend.services.rag_service import invalidate_rag_cache
+    invalidate_rag_cache(user.restaurant_id)
     return {"deleted": True, "id": review_id}
 
 
