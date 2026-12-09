@@ -55,13 +55,23 @@
   }
 }
 
-/* When chatbot opens: fixed large waiter on the LEFT side of the right-anchored chat panel */
-.dc-waiter-root.is-panel-open {
-  right: 422px;
-  bottom: 14px;
-  z-index: 9420;
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+/* When expanded centered chatbot opens: position waiter cleanly on far left on wide desktop, yield behind backdrop on smaller screens */
+@media (min-width: 1280px) {
+  .dc-waiter-root.is-panel-open {
+    left: 12px;
+    right: auto;
+    bottom: 14px;
+    z-index: 9435;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 1279px) {
+  .dc-waiter-root.is-panel-open {
+    z-index: 9400;
+    opacity: 0.25;
+  }
 }
 
 .dc-waiter-stage {

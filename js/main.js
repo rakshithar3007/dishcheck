@@ -2983,6 +2983,10 @@
       });
     }
 
+    window.addEventListener("dishcheck:open-dish", (e) => {
+      if (e?.detail?.dishId) openDishById(e.detail.dishId);
+    });
+
     if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
     if (backdrop) backdrop.addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => {

@@ -42,15 +42,12 @@
 
     function getSuggestedQuestions(dish) {
       if (dish) {
-        const cat = String(dish.category || "").toLowerCase();
-        const isSweet = cat.includes("dessert") || cat.includes("beverage");
         return [
-          "What ingredients are used?",
-          isSweet ? "How sweet is this dessert?" : "Is this dish spicy?",
-          "Does it contain nuts?",
-          "Is this suitable for vegetarians?",
-          "What is the portion size?",
-          "What makes this dish special?",
+          "What are its ingredients?",
+          "How spicy is this dish?",
+          "Does it contain dairy or nuts?",
+          "What do customers say about it?",
+          "Is it suitable for someone who prefers mild food?",
         ];
       }
       return [
@@ -208,25 +205,35 @@
       form.setAttribute("novalidate", "");
       form.innerHTML = `
         <div class="dc-composer__row">
-          <input
-            type="text"
+          <textarea
+            rows="1"
             class="dc-composer__input"
             id="dcComposerInput"
-            placeholder="Ask a question about the food..."
-            aria-label="Ask a question about the food"
-            autocomplete="off"
-          />
+            placeholder="Ask about ingredients, spice level, reviews..."
+            aria-label="Ask about ingredients, spice level, reviews"
+          ></textarea>
           <button type="submit" class="dc-composer__send" id="dcSendBtn" aria-label="Send question">
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M3 10 L17 3 L13 17 L10 11 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
-        <p class="dc-composer__note" id="dcComposerNote">Powered by local DishCheck RAG · Menu &amp; approved reviews</p>
+        <p class="dc-composer__note" id="dcComposerNote">Powered by DishCheck RAG · Menu &amp; approved reviews</p>
       `;
+
+      const textarea = form.querySelector("#dcComposerInput");
+      if (textarea) {
+        textarea.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+        });
+      }
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (state.uiStatus === "loading") return;
         const input = refs.input;
         const question = input ? input.value.trim() : "";
         if (!question) {
@@ -337,6 +344,15 @@
       messagesList.id = "dcMessages";
       messagesList.hidden = true;
 
+      messagesList.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-open-dish]");
+        if (!trigger) return;
+        const dishId = trigger.getAttribute("data-open-dish");
+        if (!dishId) return;
+        minimizePanel();
+        window.dispatchEvent(new CustomEvent("dishcheck:open-dish", { detail: { dishId } }));
+      });
+
       const suggestions = DishCheckSuggestedQuestions();
 
       body.appendChild(welcome);
@@ -350,6 +366,8 @@
       panel.appendChild(contextBar);
       panel.appendChild(body);
       panel.appendChild(composer);
+
+      refs.welcome = welcome;
 
       refs.contextRestaurant = contextBar.querySelector("#dcContextRestaurant");
       refs.contextDishRow = contextBar.querySelector("#dcContextDishRow");
@@ -382,6 +400,15 @@
           `;
         } else {
           refs.contextDishRow.innerHTML = `<span class="dc-context__hint">Ask me about any dish on this menu.</span>`;
+        }
+      }
+
+      if (refs.welcome) {
+        const bodyP = refs.welcome.querySelector(".dc-welcome__body");
+        if (bodyP) {
+          bodyP.textContent = state.selectedDish
+            ? "Curious about this dish? Ask me about its ingredients, spice level, preparation or customer reviews."
+            : "Have questions about the dishes on this menu? I'm here to help you explore what's on your plate.";
         }
       }
 
@@ -456,27 +483,41 @@
 
       const dishes = Array.isArray(structured.dishes) ? structured.dishes : [];
       const isSingle = structured.layout === "single_dish" && dishes.length === 1;
+      const dishLookup = new Map(((state.restaurant && state.restaurant.dishes) || []).map((x) => [x.id, x]));
 
       const dishesHtml = dishes
         .map((d) => {
+          const fallbackDish = dishLookup.get(d.id);
+          const imgUrl = d.image_url || (fallbackDish && fallbackDish.image) || "";
           const ingRow = isSingle && Array.isArray(d.ingredients) && d.ingredients.length
             ? `<li><strong>Ingredients:</strong> ${escapeHtml(d.ingredients.join(", "))}</li>`
             : "";
           const availNote = d.available === false ? `<li><strong>Availability:</strong> Currently sold out</li>` : "";
           const fbHtml = d.feedback ? renderDishFeedbackBlock(d.feedback, isSingle ? "" : d.name) : "";
+          const thumbHtml = imgUrl
+            ? `<button type="button" class="dc-dish-card__thumb" data-open-dish="${escapeHtml(d.id)}" aria-label="View ${escapeHtml(d.name)}"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(d.name)}" loading="lazy" /></button>`
+            : "";
+
           return `
-            <div class="dc-ai-dish">
-              ${isSingle ? `<h5 class="dc-ai-subhead">Dish information</h5>` : `<h5 class="dc-ai-dish__name">${escapeHtml(d.name)}</h5>`}
-              <ul class="dc-ai-list">
-                <li><strong>Price:</strong> ${escapeHtml(d.price_text)}</li>
-                <li><strong>Category:</strong> ${escapeHtml(d.diet_label)}${d.category ? ` · ${escapeHtml(d.category)}` : ""}</li>
-                <li><strong>Spice level:</strong> ${escapeHtml(d.spice_level)}</li>
-                ${ingRow}
-                ${availNote}
-                ${d.description ? `<li><strong>Description:</strong> ${escapeHtml(d.description)}</li>` : ""}
-              </ul>
+            <article class="dc-dish-card">
+              <div class="dc-dish-card__top">
+                ${thumbHtml}
+                <div class="dc-dish-card__info">
+                  <div class="dc-dish-card__head">
+                    <button type="button" class="dc-dish-card__title" data-open-dish="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>
+                    <span class="dc-dish-card__price mono">${escapeHtml(d.price_text)}</span>
+                  </div>
+                  <div class="dc-dish-card__meta mono">
+                    <span>${escapeHtml(d.diet_label)}</span>
+                    ${d.spice_level ? `<span>· ${escapeHtml(d.spice_level)}</span>` : ""}
+                  </div>
+                  ${d.description ? `<p class="dc-dish-card__desc">${escapeHtml(d.description)}</p>` : ""}
+                  <button type="button" class="dc-dish-card__cta mono" data-open-dish="${escapeHtml(d.id)}">View Dish →</button>
+                </div>
+              </div>
+              ${(isSingle && (ingRow || availNote)) ? `<ul class="dc-ai-list dc-ai-list--inset">${ingRow}${availNote}</ul>` : ""}
               ${fbHtml}
-            </div>
+            </article>
           `;
         })
         .join("");
@@ -485,7 +526,7 @@
         <div class="dc-ai-structured">
           ${structured.heading ? `<h4 class="dc-ai-heading">${escapeHtml(structured.heading)}</h4>` : ""}
           ${structured.summary ? `<p class="dc-ai-summary">${escapeHtml(structured.summary)}</p>` : ""}
-          ${dishes.length ? `<div class="dc-ai-section">${!isSingle ? `<h5 class="dc-ai-subhead">Available dishes</h5>` : ""}${dishesHtml}</div>` : ""}
+          ${dishes.length ? `<div class="dc-dish-cards ${isSingle ? "dc-dish-cards--single" : ""}">${dishesHtml}</div>` : ""}
         </div>
       `;
     }
@@ -589,6 +630,10 @@
         if (badge) badge.hidden = true;
       }
 
+      if (refs.backdrop) {
+        refs.backdrop.hidden = false;
+        requestAnimationFrame(() => refs.backdrop.classList.add("is-open"));
+      }
       refs.panel.hidden = false;
       refs.panel.setAttribute("aria-hidden", "false");
       requestAnimationFrame(() => {
@@ -616,6 +661,12 @@
         if (badge) badge.hidden = false;
       }
 
+      if (refs.backdrop) {
+        refs.backdrop.classList.remove("is-open");
+        setTimeout(() => {
+          if (!state.isOpen && refs.backdrop) refs.backdrop.hidden = true;
+        }, prefersReducedMotion ? 0 : 280);
+      }
       refs.panel.classList.remove("is-open");
       refs.panel.setAttribute("aria-hidden", "true");
       setTimeout(() => {
@@ -637,6 +688,12 @@
         if (badge) badge.hidden = true;
       }
 
+      if (refs.backdrop) {
+        refs.backdrop.classList.remove("is-open");
+        setTimeout(() => {
+          if (!state.isOpen && refs.backdrop) refs.backdrop.hidden = true;
+        }, prefersReducedMotion ? 0 : 280);
+      }
       refs.panel.classList.remove("is-open");
       refs.panel.setAttribute("aria-hidden", "true");
       setTimeout(() => {
@@ -659,12 +716,20 @@
       root.id = "dishcheckAiRoot";
       root.setAttribute("data-lenis-prevent", "");
 
+      const backdrop = document.createElement("div");
+      backdrop.className = "dc-backdrop";
+      backdrop.id = "dcChatBackdrop";
+      backdrop.hidden = true;
+      backdrop.addEventListener("click", closePanel);
+
       const panel = DishCheckChatPanel();
 
+      root.appendChild(backdrop);
       root.appendChild(panel);
       document.body.appendChild(root);
 
       refs.root = root;
+      refs.backdrop = backdrop;
       refs.panel = panel;
       refs.invite = null;
       refs.orb = null;

@@ -519,6 +519,7 @@ def _dish_to_structured_card(
     return {
         "id": dish.id,
         "name": dish.name,
+        "image_url": dish.image_url or "",
         "price_text": f"{currency_symbol}{float(dish.price):.0f}",
         "category": cat_name,
         "diet_label": "Vegetarian" if dish.is_veg else "Non-Vegetarian",
@@ -990,7 +991,7 @@ def answer_question(
             structured = {
                 "layout": "multi_dish",
                 "heading": f"Vegetarian Options · {resolved_name}",
-                "summary": f"Verified vegetarian dishes on the {resolved_name} menu ({len(verified_dishes)} options):",
+                "summary": f"Here are {len(verified_dishes)} vegetarian options from the {resolved_name} menu. All information is based on this restaurant's available menu.",
                 "dishes": [
                     _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
                     for d in verified_dishes
