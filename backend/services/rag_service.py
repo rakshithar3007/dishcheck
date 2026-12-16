@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import re
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -58,9 +59,14 @@ _FOOD_DOMAIN_HINTS = {
     "review", "reviews", "rating", "ratings", "signature", "special",
     "preparation", "prep", "cooked", "nutrition", "nutritional", "calorie",
     "calories", "biryani", "paneer", "chicken", "lamb", "goat", "prawn",
-    "naan", "paratha", "lassi", "phirni", "dal", "starter", "dessert", "drink",
-    "dosa", "idli", "restaurant", "chef", "portion", "taste", "flavour", "mixed",
+    "naan", "paratha", "lassi", "phirni", "dal", "starter", "starters", "dessert", "desserts",
+    "drink", "drinks", "non-vegetarian", "non-veg", "mutton", "fish", "egg", "seafood",
+    "noodles", "rice", "curry", "bread", "breads", "cake", "cakes", "brownie", "pastry",
+    "unavailable", "pizza", "dosa", "idli", "vada", "pongal", "coffee", "tea", "chai", "restaurant", "chef", "portion", "taste", "flavour", "mixed",
 }
+
+_chroma_lock = threading.RLock()
+_embed_lock = threading.RLock()
 
 
 def get_embedder() -> tuple[TextEmbedding, float]:
@@ -80,18 +86,19 @@ def reset_chroma_client() -> None:
 
 def get_collection() -> tuple[chromadb.Collection, float, float]:
     global _chroma_client, _collection_cache
-    CHROMA_DIR.mkdir(parents=True, exist_ok=True)
-    t0 = time.perf_counter()
-    if _chroma_client is None:
-        _chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
-    t1 = time.perf_counter()
-    if _collection_cache is None:
-        _collection_cache = _chroma_client.get_or_create_collection(
-            name=COLLECTION_NAME,
-            metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
-        )
-    t2 = time.perf_counter()
-    return _collection_cache, (t1 - t0) * 1000.0, (t2 - t1) * 1000.0
+    with _chroma_lock:
+        CHROMA_DIR.mkdir(parents=True, exist_ok=True)
+        t0 = time.perf_counter()
+        if _chroma_client is None:
+            _chroma_client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+        t1 = time.perf_counter()
+        if _collection_cache is None:
+            _collection_cache = _chroma_client.get_or_create_collection(
+                name=COLLECTION_NAME,
+                metadata={"hnsw:space": "cosine", "embedding_model": MODEL_NAME},
+            )
+        t2 = time.perf_counter()
+        return _collection_cache, (t1 - t0) * 1000.0, (t2 - t1) * 1000.0
 
 
 def _clean_meta(raw: dict[str, Any]) -> dict[str, str | int | float | bool]:
@@ -239,14 +246,22 @@ def sync_live_restaurant_chunks(
                 "meta": _clean_meta(
                     {
                         "chunk_type": "menu_dish",
+                        "document_type": "menu_dish",
                         "restaurant_id": rest.id,
                         "restaurant_name": rest.name,
                         "dish_id": d.id,
                         "dish_name": d.name,
                         "category": cat_name,
+                        "food_type": (
+                            "dessert"
+                            if "dessert" in cat_name.lower()
+                            else ("vegetarian" if d.is_veg else "non_vegetarian")
+                        ),
                         "is_veg": bool(d.is_veg),
+                        "dietary_classification": getattr(d, "dietary_classification", None) or ("vegetarian" if d.is_veg else "non_vegetarian"),
                         "availability": bool(d.is_available),
                         "spice_level": d.spice_level,
+                        "price": float(d.price),
                         "price_inr": float(d.price),
                         "allergens": all_str,
                         "ingredients": ing_str,
@@ -309,18 +324,20 @@ def sync_live_restaurant_chunks(
 
     collection, _, _ = get_collection()
     try:
-        existing = collection.get(where={"$and": [{"restaurant_id": rest.id}, {"data_origin": "live_db"}]})
-        existing_ids = set(existing.get("ids") or [])
-        new_ids = {r["id"] for r in records}
-        stale_ids = list(existing_ids - new_ids)
-        if stale_ids:
-            collection.delete(ids=stale_ids)
+        with _chroma_lock:
+            existing = collection.get(where={"$and": [{"restaurant_id": rest.id}, {"data_origin": "live_db"}]})
+            existing_ids = set(existing.get("ids") or [])
+            new_ids = {r["id"] for r in records}
+            stale_ids = list(existing_ids - new_ids)
+            if stale_ids:
+                collection.delete(ids=stale_ids)
     except Exception as exc:
         logger.warning("Chroma cleanup failed, recreating collection %s: %s", COLLECTION_NAME, exc)
         reset_chroma_client()
         collection, _, _ = get_collection()
         try:
-            _chroma_client.delete_collection(COLLECTION_NAME)
+            with _chroma_lock:
+                _chroma_client.delete_collection(COLLECTION_NAME)
         except Exception:
             pass
         _collection_cache = None
@@ -328,12 +345,13 @@ def sync_live_restaurant_chunks(
 
     if records:
         vecs = _embed_texts([r["text"] for r in records])
-        collection.upsert(
-            ids=[r["id"] for r in records],
-            documents=[r["text"] for r in records],
-            embeddings=vecs,
-            metadatas=[r["meta"] for r in records],
-        )
+        with _chroma_lock:
+            collection.upsert(
+                ids=[r["id"] for r in records],
+                documents=[r["text"] for r in records],
+                embeddings=vecs,
+                metadatas=[r["meta"] for r in records],
+            )
 
     _synced_hashes[rest.id] = digest
     return len(records)
@@ -400,7 +418,7 @@ def _is_foreign_dish_query(
         resolved_id,
         collection,
         q_vec,
-        {"$and": [{"restaurant_id": {"$ne": resolved_id}}, {"chunk_type": "menu_dish"}]},
+        {"restaurant_id": {"$ne": resolved_id}},
         n_results=3,
         question_text=question,
     )
@@ -424,10 +442,16 @@ def _detect_intent(question: str) -> str:
     q = question.lower()
     if any(k in q for k in ("nutrition", "nutritional", "calorie", "calories", "protein", "carbs", "macro", "fat content")):
         return "nutrition"
-    if any(k in q for k in ("non-veg", "non vegetarian", "non-vegetarian", "meat", "chicken", "lamb", "goat", "prawn", "seafood")):
+    if any(k in q for k in ("unavailable", "sold out", "out of stock", "not available")):
+        return "unavailable"
+    if re.search(r"(?:below|under|less than|cheaper than|within|max)\s*(?:₹|rs\.?|inr)?\s*\d+", q):
+        return "price_filter"
+    if any(k in q for k in ("non-veg", "non vegetarian", "non-vegetarian", "meat", "chicken", "lamb", "goat", "mutton", "prawn", "seafood", "fish", "egg")):
         return "non_vegetarian"
     if any(k in q for k in ("vegetarian", "veg ", "veg?", "veggie", "vegan", "plant-based")):
         return "vegetarian"
+    if any(k in q for k in ("dessert", "desserts", "sweet", "sweets", "cake", "cakes", "ice cream", "brownie", "brownies", "pastry", "pastries", "gulab jamun", "phirni")):
+        return "desserts"
     if any(k in q for k in ("allergen", "allergy", "dairy", "tree nut", "tree nuts", "nut", "nuts", "cashew", "almond", "pistachio", "gluten", "milk", "ghee", "shellfish", "mustard")):
         return "allergen"
     if any(k in q for k in ("mixed review", "mixed reviews", "negative review", "complaints", "disliked")):
@@ -516,13 +540,16 @@ def _dish_to_structured_card(
     reviews: list[DishReview],
     include_feedback: bool = True,
 ) -> dict[str, Any]:
+    dc = getattr(dish, "dietary_classification", None) or ("vegetarian" if dish.is_veg else "non_vegetarian")
+    diet_label = "Eggetarian" if dc == "eggetarian" else ("Vegetarian" if dish.is_veg else "Non-Vegetarian")
     return {
         "id": dish.id,
         "name": dish.name,
         "image_url": dish.image_url or "",
         "price_text": f"{currency_symbol}{float(dish.price):.0f}",
         "category": cat_name,
-        "diet_label": "Vegetarian" if dish.is_veg else "Non-Vegetarian",
+        "diet_label": diet_label,
+        "dietary_classification": dc,
         "spice_level": dish.spice_level or "Medium",
         "available": bool(dish.is_available),
         "prep_method": dish.prep_method or "",
@@ -548,12 +575,13 @@ def _query_collection_hits(
 
     def _run(col: chromadb.Collection) -> list[dict[str, Any]]:
         if _use_onnx_embedder() and q_vec is not None:
-            res = col.query(
-                query_embeddings=[q_vec],
-                n_results=max(1, n_results),
-                where=where_clause,
-                include=["documents", "metadatas", "distances"],
-            )
+            with _chroma_lock:
+                res = col.query(
+                    query_embeddings=[q_vec],
+                    n_results=max(1, n_results),
+                    where=where_clause,
+                    include=["documents", "metadatas", "distances"],
+                )
             out: list[dict[str, Any]] = []
             for i, cid in enumerate(res.get("ids", [[]])[0]):
                 out.append(
@@ -567,7 +595,8 @@ def _query_collection_hits(
             return out
 
         # Memory-safe ChromaDB metadata retrieval + lexical distance ranking (512 MB Render tier)
-        got = col.get(where=where_clause, include=["documents", "metadatas"])
+        with _chroma_lock:
+            got = col.get(where=where_clause, include=["documents", "metadatas"])
         q_toks = _tokenize(question_text)
         scored: list[dict[str, Any]] = []
         for i, cid in enumerate(got.get("ids") or []):
@@ -975,9 +1004,130 @@ def answer_question(
         else:
             structured = {"layout": "insufficient", "heading": "Guest Reviews", "summary": INSUFFICIENT_MSG, "dishes": []}
 
+    # Case U: Unavailable / sold-out dishes
+    elif intent == "unavailable":
+        verified_dishes = [d for d in dishes if not d.is_available]
+        if verified_dishes:
+            allowed_ids = {d.id for d in verified_dishes}
+            tq = time.perf_counter()
+            for h in _query_collection_hits(
+                db, resolved_id, collection, q_vec,
+                {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}, {"availability": False}]},
+                n_results=max(top_k, len(verified_dishes)),
+            ):
+                if h["metadata"].get("dish_id") in allowed_ids:
+                    _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
+            structured = {
+                "layout": "multi_dish",
+                "heading": f"Currently Unavailable · {resolved_name}",
+                "summary": f"{len(verified_dishes)} dish(es) at {resolved_name} are currently marked unavailable / sold out:",
+                "dishes": [
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                    for d in verified_dishes
+                ],
+            }
+        else:
+            structured = {
+                "layout": "multi_dish",
+                "heading": f"Menu Availability · {resolved_name}",
+                "summary": f"All active dishes at {resolved_name} are currently available.",
+                "dishes": [],
+            }
+
+    # Case P: Price ceiling filter (e.g. "Show dishes below ₹250.")
+    elif intent == "price_filter":
+        q_lower = question.lower()
+        m = re.search(r"(?:below|under|less than|cheaper than|within|max)\s*(?:₹|rs\.?|inr)?\s*(\d+)", q_lower)
+        max_price = float(m.group(1)) if m else 250.0
+        candidates = [d for d in dishes if float(d.price) <= max_price]
+        if any(k in q_lower for k in ("non-veg", "non vegetarian", "non-vegetarian")):
+            candidates = [d for d in candidates if not d.is_veg]
+        elif any(k in q_lower for k in ("vegetarian", "veg ", "veg?")):
+            candidates = [d for d in candidates if d.is_veg]
+        if any(k in q_lower for k in ("dessert", "desserts", "sweet")):
+            candidates = [d for d in candidates if "dessert" in cat_map.get(d.category_id, "").lower()]
+        verified_dishes = sorted(candidates, key=lambda d: float(d.price))
+        if verified_dishes:
+            allowed_ids = {d.id for d in verified_dishes}
+            tq = time.perf_counter()
+            for h in _query_collection_hits(
+                db, resolved_id, collection, q_vec,
+                {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}]},
+                n_results=max(top_k, len(dishes)),
+            ):
+                if h["metadata"].get("dish_id") in allowed_ids:
+                    _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
+            structured = {
+                "layout": "multi_dish",
+                "heading": f"Dishes Under {rest.currency_symbol}{max_price:.0f} · {resolved_name}",
+                "summary": f"Found {len(verified_dishes)} dishes at {resolved_name} priced at or below {rest.currency_symbol}{max_price:.0f}:",
+                "dishes": [
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                    for d in verified_dishes
+                ],
+            }
+        else:
+            structured = {"layout": "insufficient", "heading": "Price Filter", "summary": INSUFFICIENT_MSG, "dishes": []}
+
+    # Case D2: Desserts & sweets
+    elif intent == "desserts":
+        q_lower = question.lower()
+        verified_dishes = [d for d in dishes if "dessert" in cat_map.get(d.category_id, "").lower()]
+        wants_popular = any(k in q_lower for k in ("popular", "best", "top", "rated", "recommend", "review"))
+        if wants_popular:
+            verified_dishes.sort(
+                key=lambda d: (
+                    sum(r.overall_rating for r in reviews_by_dish.get(d.id, []) if r.overall_rating is not None)
+                    / max(1, len([r for r in reviews_by_dish.get(d.id, []) if r.overall_rating is not None])),
+                    len(reviews_by_dish.get(d.id, [])),
+                ),
+                reverse=True,
+            )
+        if verified_dishes:
+            allowed_ids = {d.id for d in verified_dishes}
+            tq = time.perf_counter()
+            for h in _query_collection_hits(
+                db, resolved_id, collection, q_vec,
+                {"$and": [{"restaurant_id": resolved_id}, {"chunk_type": "menu_dish"}]},
+                n_results=max(top_k, len(dishes)),
+            ):
+                if h["metadata"].get("dish_id") in allowed_ids:
+                    _add_hit(h)
+            timings["menu_query_ms"] = round((time.perf_counter() - tq) * 1000.0, 2)
+            structured = {
+                "layout": "multi_dish",
+                "heading": f"Desserts · {resolved_name}",
+                "summary": f"Available desserts on the {resolved_name} menu ({len(verified_dishes)} items):",
+                "dishes": [
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=wants_popular)
+                    for d in verified_dishes
+                ],
+            }
+        else:
+            structured = {"layout": "insufficient", "heading": "Desserts", "summary": INSUFFICIENT_MSG, "dishes": []}
+
     # Case G: Vegetarian menu listing
     elif intent == "vegetarian":
+        q_lower = question.lower()
         verified_dishes = [d for d in dishes if d.is_veg]
+        wants_reviews = any(k in q_lower for k in ("good review", "reviews", "rated", "popular", "best", "recommend"))
+        if wants_reviews:
+            rated_veg = [
+                d for d in verified_dishes
+                if any(r.overall_rating is not None and r.overall_rating >= 4 for r in reviews_by_dish.get(d.id, []))
+            ]
+            if rated_veg:
+                rated_veg.sort(
+                    key=lambda d: (
+                        sum(r.overall_rating for r in reviews_by_dish.get(d.id, []) if r.overall_rating is not None)
+                        / max(1, len([r for r in reviews_by_dish.get(d.id, []) if r.overall_rating is not None])),
+                        len(reviews_by_dish.get(d.id, [])),
+                    ),
+                    reverse=True,
+                )
+                verified_dishes = rated_veg
         if verified_dishes:
             tq = time.perf_counter()
             for h in _query_collection_hits(
@@ -993,7 +1143,7 @@ def answer_question(
                 "heading": f"Vegetarian Options · {resolved_name}",
                 "summary": f"Here are {len(verified_dishes)} vegetarian options from the {resolved_name} menu. All information is based on this restaurant's available menu.",
                 "dishes": [
-                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=wants_reviews)
                     for d in verified_dishes
                 ],
             }
@@ -1004,11 +1154,24 @@ def answer_question(
     elif intent == "non_vegetarian":
         q_lower = question.lower()
         verified_dishes = [d for d in dishes if not d.is_veg]
-        meat_kw = next((w for w in ("chicken", "lamb", "goat", "prawn", "mutton") if w in q_lower), None)
+        meat_kw = next((w for w in ("chicken", "lamb", "goat", "mutton", "prawn", "fish", "egg", "seafood") if w in q_lower), None)
         if meat_kw:
-            filtered = [d for d in verified_dishes if meat_kw in d.name.lower() or meat_kw in " ".join(d.ingredients or []).lower()]
+            filtered = [
+                d for d in verified_dishes
+                if meat_kw in d.name.lower()
+                or meat_kw in cat_map.get(d.category_id, "").lower()
+                or meat_kw in " ".join(d.ingredients or []).lower()
+            ]
             if filtered:
                 verified_dishes = filtered
+        if any(k in q_lower for k in ("starter", "starters", "kebab", "tikka", "appetizer")):
+            starter_filtered = [
+                d for d in verified_dishes
+                if "starter" in cat_map.get(d.category_id, "").lower()
+                or any(k in d.name.lower() for k in ("tikka", "kebab", "tandoori", "65", "lollipop", "chilli", "wings", "pepper"))
+            ]
+            if starter_filtered:
+                verified_dishes = starter_filtered
         if verified_dishes:
             allowed_ids = {d.id for d in verified_dishes}
             tq = time.perf_counter()
@@ -1187,8 +1350,9 @@ def _lightweight_hash_vec(text: str, dim: int = 384) -> list[float]:
 
 def _embed_texts(texts: list[str]) -> list[list[float]]:
     if _use_onnx_embedder():
-        embedder, _ = get_embedder()
-        return [v.tolist() for v in embedder.embed(texts)]
+        with _embed_lock:
+            embedder, _ = get_embedder()
+            return [v.tolist() for v in embedder.embed(texts)]
     return [_lightweight_hash_vec(t) for t in texts]
 
 
@@ -1242,19 +1406,23 @@ def warm_and_log_startup(db: Session) -> dict[str, Any]:
     try:
         col, init_ms, load_ms = get_collection()
         chroma_ok = True
-        for c in _chroma_client.list_collections():
-            col_names.append(c.name)
-            col_counts[c.name] = _chroma_client.get_collection(c.name).count()
+        with _chroma_lock:
+            for c in _chroma_client.list_collections():
+                col_names.append(c.name)
+                col_counts[c.name] = _chroma_client.get_collection(c.name).count()
         if _use_onnx_embedder():
             embedder, emb_ms = get_embedder()
             embedder_ok = True
-            if col.count() == 0:
+            with _chroma_lock:
+                c_cnt = col.count()
+            if c_cnt == 0:
                 ensure_synthetic_chunks_if_empty(col, embedder)
         else:
             emb_ms = 0.0
             embedder_ok = True
         sync_live_restaurant_chunks(db, "mr-biriyaniwala")
-        col_counts[COLLECTION_NAME] = col.count()
+        with _chroma_lock:
+            col_counts[COLLECTION_NAME] = col.count()
         logger.info(
             "Startup RAG ready | env=%s | chroma_dir=%s | exists=%s | collections=%s | embedder=%s (ok=%s, %.1fms)",
             env_name, CHROMA_DIR, CHROMA_DIR.exists(), col_counts, MODEL_NAME, embedder_ok, emb_ms,

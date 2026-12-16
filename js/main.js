@@ -2481,16 +2481,19 @@
       if (historyPanel) historyPanel.focus();
 
       if (!saved.length) return;
-      await window.DishCheckOrderService?.ensureBackendConnection?.();
+      const connected = await window.DishCheckOrderService?.ensureBackendConnection?.();
       const fetched = await Promise.all(
         saved.map(async (item) => {
           const res = await window.DishCheckOrderService?.getOrderStatus(item.order_id);
-          return res?.ok ? res.data : null;
+          return res;
         })
       );
-      const liveOrders = fetched.filter(Boolean);
+      const liveOrders = fetched.filter((r) => r?.ok && r.data).map((r) => r.data);
       if (!liveOrders.length) {
-        historyBody.innerHTML = `<p style="color:var(--cream-70);">Could not reach the backend for live order statuses right now.</p>`;
+        const hadNetworkFail = !connected || fetched.some((r) => !r || r.status === 0 || r.status >= 500);
+        historyBody.innerHTML = hadNetworkFail
+          ? `<p style="color:var(--cream-70);">Could not reach the backend for live order statuses right now.</p>`
+          : `<p style="color:var(--cream-70);">No orders from this browser match the current database yet.</p>`;
         return;
       }
 
@@ -3395,6 +3398,14 @@
     initReviews();
     initRestaurantInfoAndFooter();
     initViewportVideos();
+    window.DishCheckAddToOrder = (dishId, qty = 1) => {
+      const d = getDishById(dishId);
+      if (d && d.available) {
+        cartCtrl.addItem(d, qty);
+        return true;
+      }
+      return false;
+    };
     if (window.DishCheckAI) {
       window.DishCheckAI.mount(RESTAURANT);
     }

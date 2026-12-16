@@ -55,6 +55,13 @@ def ensure_schema_extensions(target_engine=None) -> None:
     table_names = set(inspector.get_table_names())
     dialect = eng.dialect.name
 
+    if "dishes" in table_names:
+        dish_cols = {c["name"] for c in inspector.get_columns("dishes")}
+        if "dietary_classification" not in dish_cols:
+            with eng.begin() as conn:
+                conn.execute(text("ALTER TABLE dishes ADD COLUMN dietary_classification VARCHAR(32) NOT NULL DEFAULT 'unknown'"))
+                conn.execute(text("UPDATE dishes SET dietary_classification = CASE WHEN is_veg THEN 'vegetarian' ELSE 'non_vegetarian' END WHERE dietary_classification = 'unknown'"))
+
     if "payments" in table_names:
         cols = {c["name"] for c in inspector.get_columns("payments")}
         if "payment_mode" not in cols:

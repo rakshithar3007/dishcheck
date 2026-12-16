@@ -13,7 +13,7 @@
     bubble.innerHTML = `
       <div class="dc-waiter-greeting__body">
         <p class="dc-waiter-greeting__eyebrow">DISHCHECK AI WAITER</p>
-        <p class="dc-waiter-greeting__text">Hey there! Welcome! I'm your DishCheck AI waiter.</p>
+        <p class="dc-waiter-greeting__text">Hello! Welcome to our restaurant. I'm DishCheck, your AI dining assistant. I can help you find dishes based on your taste, preferences and budget. Would you like me to help you choose something?</p>
       </div>
       <button type="button" class="dc-waiter-greeting__close" aria-label="Dismiss waiter greeting">✕</button>
     `;

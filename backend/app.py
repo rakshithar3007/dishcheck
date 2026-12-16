@@ -9,8 +9,12 @@ from fastapi.staticfiles import StaticFiles
 from backend.auth import decode_user_from_token, extract_token_from_request
 from backend.config import settings
 from backend.database import Base, SessionLocal, engine, ensure_schema_extensions
+from backend.api import agent_routes, smart_dining_routes
 from backend.routes import admin_auth, admin_dashboard, admin_menu, admin_operations, public
 from backend.seed import seed_database
+
+
+_rag_warm_started = False
 
 
 def _warm_rag_in_background() -> None:
@@ -24,6 +28,7 @@ def _warm_rag_in_background() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    import os
     import threading
     Base.metadata.create_all(bind=engine)
     ensure_schema_extensions(engine)
@@ -32,8 +37,11 @@ async def lifespan(_app: FastAPI):
         seed_database(db)
     finally:
         db.close()
-    # Non-blocking background warm-up so Uvicorn binds $PORT immediately on Render
-    threading.Thread(target=_warm_rag_in_background, daemon=True).start()
+    # Non-blocking background warm-up once per process so Uvicorn binds $PORT immediately on Render
+    global _rag_warm_started
+    if not _rag_warm_started and not os.getenv("PYTEST_CURRENT_TEST"):
+        _rag_warm_started = True
+        threading.Thread(target=_warm_rag_in_background, daemon=True).start()
     yield
 
 
@@ -53,6 +61,8 @@ app.include_router(admin_auth.router)
 app.include_router(admin_dashboard.router)
 app.include_router(admin_menu.router)
 app.include_router(admin_operations.router)
+app.include_router(agent_routes.router)
+app.include_router(smart_dining_routes.router)
 
 legacy_review_alias_router = APIRouter(prefix="/api", tags=["Review API Aliases"])
 legacy_review_alias_router.add_api_route("/reviews", public.create_public_review, methods=["POST"])

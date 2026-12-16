@@ -460,7 +460,7 @@
             <tr data-dish-row="${escapeHtml(d.id)}">
               <td>
                 <div style="display:flex;align-items:center;gap:0.75rem;">
-                  <img class="dish-thumb" src="${escapeHtml(d.image_url.startsWith("/") ? d.image_url : "/" + d.image_url)}" alt="" />
+                  <img class="dish-thumb" src="${escapeHtml(d.image_url ? (d.image_url.startsWith("/") || d.image_url.startsWith("http") ? d.image_url : "/" + d.image_url) : "/public/images/ui/dish-fallback.webp")}" alt="${escapeHtml(d.name)}" onerror="this.onerror=null;this.src='/public/images/ui/dish-fallback.webp'" />
                   <div>
                     <strong style="color:var(--cream)">${escapeHtml(d.name)}</strong>
                     <div class="mono" style="font-size:0.65rem;color:var(--cream-45)">${escapeHtml(d.id)}</div>
@@ -571,9 +571,15 @@
           </label>
           <label class="admin-field admin-field--full">
             <span class="mono">IMAGE URL OR UPLOAD NEW FILE</span>
-            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-              <input type="text" name="image_url" id="dishImgUrlInput" style="flex:1 1 240px;" value="${escapeHtml(dish?.image_url || "media/img/handi-dum.webp")}" />
-              <input type="file" id="dishImgFileInput" accept="image/*" style="flex:0 1 220px;" />
+            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+              <img id="dishImgPreview" src="${escapeHtml(dish?.image_url ? (dish.image_url.startsWith("/") || dish.image_url.startsWith("http") ? dish.image_url : "/" + dish.image_url) : "/public/images/ui/dish-fallback.webp")}" alt="Dish preview" onerror="this.onerror=null;this.src='/public/images/ui/dish-fallback.webp'" style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#17100c;" />
+              <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:0.45rem;">
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <input type="text" name="image_url" id="dishImgUrlInput" placeholder="/public/images/dishes/... (leave blank for placeholder)" style="flex:1 1 220px;" value="${escapeHtml(dish?.image_url || "")}" />
+                  <button type="button" class="adm-btn adm-btn--outline adm-btn--sm" id="dishImgClearBtn">Remove Image</button>
+                </div>
+                <input type="file" id="dishImgFileInput" accept="image/*" />
+              </div>
             </div>
           </label>
           <label class="admin-field admin-field--full">
@@ -626,14 +632,29 @@
     const errBox = document.getElementById("dishFormErr");
     document.getElementById("dishCancelBtn").addEventListener("click", () => modal.close());
 
+    const previewImg = document.getElementById("dishImgPreview");
+    const urlInput = document.getElementById("dishImgUrlInput");
+    const syncPreview = (val) => {
+      const clean = (val || "").trim();
+      previewImg.src = clean ? (clean.startsWith("/") || clean.startsWith("http") ? clean : "/" + clean) : "/public/images/ui/dish-fallback.webp";
+    };
+    urlInput.addEventListener("input", () => syncPreview(urlInput.value));
+    document.getElementById("dishImgClearBtn").addEventListener("click", () => {
+      urlInput.value = "";
+      syncPreview("");
+    });
+
     document.getElementById("dishImgFileInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
+      const objUrl = URL.createObjectURL(f);
+      previewImg.src = objUrl;
       const fd = new FormData();
       fd.append("file", f);
       try {
         const uploaded = await apiFetch("/api/v1/admin/uploads/image", { method: "POST", body: fd });
-        document.getElementById("dishImgUrlInput").value = uploaded.url;
+        urlInput.value = uploaded.url;
+        syncPreview(uploaded.url);
         showToast("Dish image uploaded.");
       } catch (err) {
         errBox.textContent = err.message;

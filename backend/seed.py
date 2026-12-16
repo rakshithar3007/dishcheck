@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session
 
 from backend.auth import ROLE_PERMISSIONS, hash_password
 from backend.config import settings
-from backend.database import Base, SessionLocal, engine
+from backend.database import Base, SessionLocal, engine, ensure_schema_extensions
 from backend.models import AdminUser, Category, Dish, DishReview, InventoryItem, Restaurant
+from backend.expanded_menu_data import EXPANDED_CATEGORIES, EXPANDED_DISHES
 
 
 def slugify(text: str) -> str:
@@ -23,13 +24,13 @@ RESTAURANT_SEEDS = [
     {
         "id": "mr-biriyaniwala",
         "slug": "mr-biriyaniwala",
-        "name": "Mr. Biriyaniwala",
-        "name_prefix": "Mr.",
-        "name_emphasis": "Biriyaniwala",
-        "tagline": "Hyderabadi Dum Biryani & Charcoal Tandoor House",
+        "name": "SAFFRON & SPICE",
+        "name_prefix": "SAFFRON &",
+        "name_emphasis": "SPICE",
+        "tagline": "Every Flavour Has a Story",
         "cuisine_type": "Hyderabadi Dum & North Indian Charcoal Tandoor",
         "atmosphere": "Warm copper vessels, open-fire charcoal aromas, and tableside dough-sealed biryani service in an intimate, dimly lit dining room.",
-        "story": "Born from slow Hyderabadi kacchi dum craft and a 480-degree ironbark charcoal tandoor, Mr. Biriyaniwala finishes every handi under a baked wheat-dough seal and cracks it open only when it reaches your table.",
+        "story": "Born from slow Hyderabadi kacchi dum craft and a 480-degree ironbark charcoal tandoor, SAFFRON & SPICE finishes every handi under a baked wheat-dough seal and cracks it open only when it reaches your table.",
         "currency_symbol": "₹",
         "ordering_enabled": True,
         "tax_rate": Decimal("0.0500"),
@@ -79,18 +80,18 @@ RESTAURANT_SEEDS = [
         },
         "hero_config": {
             "eyebrow": "SIGNATURE KITCHEN · TABLE QR MENU",
-            "introTagline": "An Experience Crafted Around Every Flavour.",
+            "introTagline": "Every Flavour Has a Story.",
             "introWelcome": "Tradition, flavour and craftsmanship served on every plate.",
             "headlineLine1": "Fire, Copper",
             "headlineLine2": "& Living Flavour.",
-            "welcome": "From saffron-sealed Hyderabadi dum biryani to 480°C charcoal kebabs, velvety makhani curries, blistered breads, and cool Alphonso lassi—explore every course of the kitchen.",
+            "welcome": "Explore charcoal-kissed starters, slow-simmered curries, South Indian classics, wok-tossed plates, artisanal desserts, and signature dum biryanis—crafted fresh across every course.",
             "ctaLabel": "Explore Menu",
             "signatureClips": [
-                {"dishId": "hyderabadi-chicken-dum-biryani", "slug": "biryani-rise", "still": "public/images/dishes/biryani/chicken-dum-biryani.webp", "word": "Biriyani", "category": "01 · SIGNATURE DUM", "titleLine1": "Hyderabadi", "titleLine2": "Dum Biryani", "desc": "Two-year aged basmati, saffron milk and marinated chicken sealed under baked wheat dough until service.", "accent": "#f0a032", "cursorLabel": "Dum"},
+                {"dishId": "ajwain-paneer-tikka", "slug": "paneer", "still": "public/images/dishes/kebabs/ajwain-paneer-tikka.webp", "word": "Tandoor", "category": "01 · CHARCOAL STARTER", "titleLine1": "Ajwain-Charred", "titleLine2": "Paneer Tikka", "desc": "Fresh cottage cheese cubes marinated in smoked mustard oil, carom seed and Kashmiri chilli with sweet peppers.", "accent": "#f08832", "cursorLabel": "Taste"},
                 {"dishId": "old-delhi-butter-chicken", "slug": "butter-chicken", "still": "public/images/dishes/makhani/butter-chicken.webp", "word": "Makhani", "category": "02 · KADAI CLASSIC", "titleLine1": "Charred", "titleLine2": "Butter Chicken", "desc": "Tandoor-roasted chicken tikka simmered in velvety tomato-cashew makhani gravy with cold-churned butter.", "accent": "#e36d2d", "cursorLabel": "Taste"},
                 {"dishId": "charcoal-tandoori-chicken", "slug": "tandoori", "still": "public/images/dishes/tandoori/charcoal-tandoori-chicken.webp", "word": "Tandoori", "category": "03 · 480°C CHARCOAL", "titleLine1": "Smoke-Kissed", "titleLine2": "Tandoori Leg", "desc": "Overnight hung-curd and Kashmiri chilli marinade blistered over glowing lump charcoal.", "accent": "#c2361f", "cursorLabel": "Fire"},
-                {"dishId": "hand-minced-lamb-seekh", "slug": "seekh", "still": "public/images/dishes/kebabs/lamb-seekh-kebab.webp", "word": "Seekh", "category": "04 · IRON SKEWER", "titleLine1": "Hand-Minced", "titleLine2": "Lamb Seekh", "desc": "Shoulder lamb minced with ginger, green chilli and toasted cumin, basted with clarified butter on hot iron skewers.", "accent": "#c06a3a", "cursorLabel": "Fire"},
-                {"dishId": "ajwain-paneer-tikka", "slug": "paneer", "still": "public/images/dishes/kebabs/ajwain-paneer-tikka.webp", "word": "Tikka", "category": "05 · VEGETARIAN", "titleLine1": "Ajwain-Charred", "titleLine2": "Paneer Tikka", "desc": "Fresh cottage cheese cubes marinated in smoked mustard oil, carom seed and Kashmiri chilli with sweet peppers.", "accent": "#f08832", "cursorLabel": "Taste"},
+                {"dishId": "hyderabadi-chicken-dum-biryani", "slug": "biryani-rise", "still": "public/images/dishes/biryani/chicken-dum-biryani.webp", "word": "Dum", "category": "04 · SIGNATURE DUM", "titleLine1": "Hyderabadi", "titleLine2": "Dum Biryani", "desc": "Two-year aged basmati, saffron milk and marinated chicken sealed under baked wheat dough until service.", "accent": "#f0a032", "cursorLabel": "Dum"},
+                {"dishId": "hand-minced-lamb-seekh", "slug": "seekh", "still": "public/images/dishes/kebabs/lamb-seekh-kebab.webp", "word": "Seekh", "category": "05 · IRON SKEWER", "titleLine1": "Hand-Minced", "titleLine2": "Lamb Seekh", "desc": "Shoulder lamb minced with ginger, green chilli and toasted cumin, basted with clarified butter on hot iron skewers.", "accent": "#c06a3a", "cursorLabel": "Fire"},
                 {"dishId": "overnight-dal-makhani", "slug": "dal", "still": "public/images/dishes/dal/dal-makhani.webp", "word": "Dal", "category": "06 · OVERNIGHT EMBER", "titleLine1": "24-Hour", "titleLine2": "Dal Makhani", "desc": "Whole black urad lentils simmered overnight on dying tandoor embers with ginger, cream and slow-melted butter.", "accent": "#d48844", "cursorLabel": "Dum"},
                 {"dishId": "blistered-garlic-naan", "slug": "naan", "still": "public/images/dishes/breads/garlic-naan.webp", "word": "Naan", "category": "07 · CLAY WALL", "titleLine1": "Blistered", "titleLine2": "Garlic Naan", "desc": "Hand-stretched fermented dough baked on the hot clay tandoor wall and brushed with roasted garlic butter.", "accent": "#ffc35a", "cursorLabel": "Look"},
                 {"dishId": "alphonso-mango-lassi", "slug": "lassi", "still": "public/images/dishes/beverages/mango-lassi.webp", "word": "Lassi", "category": "08 · COOL FINISH", "titleLine1": "Alphonso", "titleLine2": "Mango Lassi", "desc": "House-set yoghurt churned thick with ripe Alphonso mango pulp, green cardamom, pistachio and saffron.", "accent": "#f5b841", "cursorLabel": "Taste"},
@@ -102,7 +103,7 @@ RESTAURANT_SEEDS = [
             {"name": "Main Course", "description": "Slow-simmered makhani gravies, 24-hour black lentils and iron kadai masalas.", "image_url": "public/images/categories/main-course.webp"},
             {"name": "Breads & Naan", "description": "Hand-stretched flatbreads blistered on hot clay tandoor walls.", "image_url": "public/images/categories/breads.webp"},
             {"name": "Desserts & Beverages", "description": "Chilled house yoghurt lassis and clay-set saffron phirni.", "image_url": "public/images/categories/beverages.webp"},
-        ],
+        ] + EXPANDED_CATEGORIES,
         "dishes": [
             {
                 "id": "hyderabadi-chicken-dum-biryani",
@@ -384,7 +385,7 @@ RESTAURANT_SEEDS = [
                 "dietary_suitability": ["Vegetarian"],
                 "reviews": [{"customer_name": "Pooja S.", "overall_rating": 4, "comment": "Delicate texture and not cloyingly sweet—ideal finish after biryani."}],
             },
-        ],
+        ] + EXPANDED_DISHES,
         "inventory": [
             {"ingredient_name": "Two-Year Aged Basmati Rice", "quantity": Decimal("42.00"), "unit": "kg", "low_stock_threshold": Decimal("10.00"), "linked_dish_id": "hyderabadi-chicken-dum-biryani"},
             {"ingredient_name": "Kashmiri Saffron Strands", "quantity": Decimal("0.35"), "unit": "kg", "low_stock_threshold": Decimal("0.20"), "linked_dish_id": "hyderabadi-chicken-dum-biryani"},
@@ -438,15 +439,18 @@ def seed_database(db: Session) -> None:
             db.add(restaurant)
             db.flush()
         else:
-            # Upgrade legacy placeholder paths on existing DB rows without touching custom edits
+            # Sync branding & media paths on existing catalog rows
+            restaurant.name = r_data["name"]
+            restaurant.name_prefix = r_data["name_prefix"]
+            restaurant.name_emphasis = r_data["name_emphasis"]
+            restaurant.tagline = r_data["tagline"]
+            restaurant.story = r_data["story"]
             restaurant.media_config = r_data["media_config"]
-            if not (restaurant.hero_config or {}).get("signatureClips") or any(
-                str(c.get("still", "")).startswith("media/img/")
-                for c in (restaurant.hero_config or {}).get("signatureClips", [])
-            ):
-                merged_hero = dict(restaurant.hero_config or {})
-                merged_hero["signatureClips"] = r_data["hero_config"]["signatureClips"]
-                restaurant.hero_config = merged_hero
+            merged_hero = dict(restaurant.hero_config or {})
+            merged_hero["introTagline"] = r_data["hero_config"]["introTagline"]
+            merged_hero["welcome"] = r_data["hero_config"]["welcome"]
+            merged_hero["signatureClips"] = r_data["hero_config"]["signatureClips"]
+            restaurant.hero_config = merged_hero
 
         cat_map: dict[str, Category] = {}
         existing_cats = db.query(Category).filter(Category.restaurant_id == restaurant.id).all()
@@ -487,6 +491,7 @@ def seed_database(db: Session) -> None:
                     image_url=d_data["image_url"],
                     hero_clip_slug=d_data.get("hero_clip_slug"),
                     is_veg=d_data["is_veg"],
+                    dietary_classification=d_data.get("dietary_classification") or ("vegetarian" if d_data["is_veg"] else "non_vegetarian"),
                     is_available=d_data["is_available"],
                     is_featured=d_data["is_featured"],
                     spice_level=d_data["spice_level"],
@@ -518,12 +523,15 @@ def seed_database(db: Session) -> None:
                         )
                     )
             else:
-                # Upgrade seeded placeholder paths if DB hasn't switched to public/images yet and not an /uploads/ image
+                # Sync seeded image path & dietary classifications on existing catalog rows while preserving admin /uploads/ images
                 cur_img = dish.image_url or ""
-                if not cur_img.startswith("/uploads/") and cur_img != d_data["image_url"] and not (
-                    cur_img.startswith("public/images/") and (settings.BASE_DIR / cur_img).exists()
-                ):
+                if not cur_img.startswith("/uploads/") and cur_img != d_data["image_url"]:
                     dish.image_url = d_data["image_url"]
+                expected_class = d_data.get("dietary_classification") or ("vegetarian" if d_data["is_veg"] else "non_vegetarian")
+                if dish.dietary_classification != expected_class or dish.is_veg != d_data["is_veg"]:
+                    dish.is_veg = d_data["is_veg"]
+                    dish.dietary_classification = expected_class
+                    dish.dietary_suitability = d_data["dietary_suitability"]
 
         if not db.query(InventoryItem).filter(InventoryItem.restaurant_id == restaurant.id).first():
             for inv in r_data.get("inventory", []):
@@ -552,6 +560,7 @@ def seed_database(db: Session) -> None:
 
 def create_admin_cli(username: str, email: str, full_name: str, password: str, role: str) -> None:
     Base.metadata.create_all(bind=engine)
+    ensure_schema_extensions(engine)
     db = SessionLocal()
     try:
         seed_database(db)
@@ -587,6 +596,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     Base.metadata.create_all(bind=engine)
+    ensure_schema_extensions(engine)
     session = SessionLocal()
     try:
         seed_database(session)

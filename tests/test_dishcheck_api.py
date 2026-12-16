@@ -761,7 +761,7 @@ def test_dishcheck_ai_rag_scenarios(client: TestClient):
     # Test 6: Foreign restaurant isolation (Chamundi Tiffin dish must NOT return Mr. Biriyaniwala dishes)
     r6 = client.post(
         "/api/v1/assistant/query",
-        json={"restaurant_slug": "mr-biriyaniwala", "question": "Tell me about Masala Dosa"},
+        json={"restaurant_slug": "mr-biriyaniwala", "question": "Tell me about Ghee Khara Pongal"},
     )
     assert r6.status_code == 200
     d6 = r6.json()

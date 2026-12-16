@@ -13,6 +13,7 @@ from backend.auth import require_permissions
 from backend.config import settings
 from backend.database import get_db
 from backend.models import AdminUser, Category, Dish, DishReview, OrderItem
+from backend.services.rag_service import invalidate_rag_cache
 from backend.schemas import (
     AvailabilityPatch,
     CategoryCreate,
@@ -193,6 +194,7 @@ def create_admin_dish(
         details={"name": dish.name, "price": float(dish.price), "category": cat.name},
     )
     db.commit()
+    invalidate_rag_cache(user.restaurant_id)
     db.refresh(dish)
     return _serialize_dish(dish, cat.name, [], 0)
 
@@ -250,6 +252,7 @@ def update_admin_dish(
         details={"fields": sorted(updates.keys())},
     )
     db.commit()
+    invalidate_rag_cache(user.restaurant_id)
     db.refresh(dish)
     cat = db.query(Category).filter(Category.id == dish.category_id).first()
     revs = db.query(DishReview).filter(DishReview.dish_id == dish.id).all()
@@ -285,6 +288,7 @@ def toggle_dish_availability(
         },
     )
     db.commit()
+    invalidate_rag_cache(user.restaurant_id)
     return {"id": dish.id, "is_available": dish.is_available, "unavailable_until": dish.unavailable_until.isoformat() if dish.unavailable_until else None}
 
 
@@ -313,6 +317,7 @@ def delete_admin_dish(
             details={"name": dish.name, "preserved_historical_orders": has_history},
         )
         db.commit()
+        invalidate_rag_cache(user.restaurant_id)
         return {"id": dish.id, "mode": "archived", "preserved_historical_orders": has_history}
 
     name = dish.name
@@ -327,6 +332,7 @@ def delete_admin_dish(
         details={"name": name},
     )
     db.commit()
+    invalidate_rag_cache(user.restaurant_id)
     return {"id": dish_id, "mode": "deleted"}
 
 

@@ -110,6 +110,7 @@ class Dish(Base):
     hero_clip_slug: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
     is_veg: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    dietary_classification: Mapped[str] = mapped_column(String(32), default="unknown", nullable=False)
     is_available: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     unavailable_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     unavailable_reason: Mapped[str] = mapped_column(String(200), default="", nullable=False)
@@ -296,3 +297,21 @@ class AuditLog(Base):
     target_id: Mapped[str] = mapped_column(String(100), nullable=False)
     details: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class SmartDiningSession(Base):
+    """Persistent Smart Dining Mode session state scoped to a single restaurant."""
+
+    __tablename__ = "smart_dining_sessions"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    stage: Mapped[str] = mapped_column(String(40), default="greeting", nullable=False)
+    channel: Mapped[str] = mapped_column(String(20), default="text", nullable=False)
+    pending_question_key: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    preferences: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    skipped_questions: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    conversation_history: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    last_recommendations: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

@@ -8,15 +8,15 @@ window.DISHCHECK_RESTAURANTS = {
   "mr-biriyaniwala": {
     id: "mr-biriyaniwala",
     slug: "mr-biriyaniwala",
-    name: "Mr. Biriyaniwala",
-    namePrefix: "Mr.",
-    nameEmphasis: "Biriyaniwala",
-    tagline: "Hyderabadi Dum Biryani & Charcoal Tandoor House",
+    name: "SAFFRON & SPICE",
+    namePrefix: "SAFFRON &",
+    nameEmphasis: "SPICE",
+    tagline: "Every Flavour Has a Story",
     cuisineType: "Hyderabadi Dum & North Indian Charcoal Tandoor",
     atmosphere:
       "Warm copper vessels, open-fire charcoal aromas, and tableside dough-sealed biryani service in an intimate, dimly lit dining room.",
     story:
-      "Born from slow Hyderabadi kacchi dum craft and a 480-degree ironbark charcoal tandoor, Mr. Biriyaniwala finishes every handi under a baked wheat-dough seal and cracks it open only when it reaches your table.",
+      "Born from slow Hyderabadi kacchi dum craft and a 480-degree ironbark charcoal tandoor, SAFFRON & SPICE finishes every handi under a baked wheat-dough seal and cracks it open only when it reaches your table.",
     currencySymbol: "₹",
     orderingEnabled: true,
     paymentMode: "demo",
@@ -73,26 +73,26 @@ window.DISHCHECK_RESTAURANTS = {
     },
     hero: {
       eyebrow: "SIGNATURE KITCHEN · TABLE QR MENU",
-      introTagline: "An Experience Crafted Around Every Flavour.",
+      introTagline: "Every Flavour Has a Story.",
       introWelcome: "Tradition, flavour and craftsmanship served on every plate.",
       headlineLine1: "Fire, Copper",
       headlineLine2: "& Living Flavour.",
       welcome:
-        "From saffron-sealed Hyderabadi dum biryani to 480°C charcoal kebabs, velvety makhani curries, blistered breads, and cool Alphonso lassi—explore every course of the kitchen.",
+        "Explore charcoal-kissed starters, slow-simmered curries, South Indian classics, wok-tossed plates, artisanal desserts, and signature dum biryanis—crafted fresh across every course.",
       ctaLabel: "Explore Menu",
-      // Eight signature dishes with whole-to-exploded scrub clips in media/hero/
+      // Eight signature dishes across courses
       signatureClips: [
         {
-          dishId: "hyderabadi-chicken-dum-biryani",
-          slug: "biryani-rise",
-          still: "public/images/dishes/biryani/chicken-dum-biryani.webp",
-          word: "Biriyani",
-          category: "01 · SIGNATURE DUM",
-          titleLine1: "Hyderabadi",
-          titleLine2: "Dum Biryani",
-          desc: "Two-year aged basmati, saffron milk and marinated chicken sealed under baked wheat dough until service.",
-          accent: "#f0a032",
-          cursorLabel: "Dum",
+          dishId: "ajwain-paneer-tikka",
+          slug: "paneer",
+          still: "public/images/dishes/kebabs/ajwain-paneer-tikka.webp",
+          word: "Tandoor",
+          category: "01 · CHARCOAL STARTER",
+          titleLine1: "Ajwain-Charred",
+          titleLine2: "Paneer Tikka",
+          desc: "Fresh cottage cheese cubes marinated in smoked mustard oil, carom seed and Kashmiri chilli with sweet peppers.",
+          accent: "#f08832",
+          cursorLabel: "Taste",
         },
         {
           dishId: "old-delhi-butter-chicken",
