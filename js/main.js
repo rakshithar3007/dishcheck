@@ -3179,19 +3179,14 @@
       return;
     }
 
-    // Session-based gating (skip if already seen in this tab unless ?intro=1 or explicit replay, or direct section link)
-    const sessionKey = `dishcheck_intro_seen_${RESTAURANT.id}`;
+    // Only skip intro on deep-link routes/hashes or reduced motion; play on normal homepage visits
     const urlForcesIntro = new URLSearchParams(window.location.search).get("intro") === "1";
     const urlTargetsDeepRoute = /^\/(?:menu|order-(?:confirmation|tracking|review)\/[^/]+)\/?$/i.test(
       window.location?.pathname || ""
     );
     const urlTargetsSection = (Boolean(window.location.hash) || urlTargetsDeepRoute) && !urlForcesIntro;
-    let alreadySeen = false;
-    try {
-      alreadySeen = sessionStorage.getItem(sessionKey) === "1";
-    } catch (_) {}
 
-    if (prefersReducedMotion || !hasGSAP || ((alreadySeen || urlTargetsSection) && !forceReplay && !urlForcesIntro)) {
+    if (prefersReducedMotion || !hasGSAP || (urlTargetsSection && !forceReplay && !urlForcesIntro)) {
       introEl.classList.add("is-done");
       syncScrollLock(lenis);
       onIntroFinish?.(true);
@@ -3263,9 +3258,6 @@
       if (finished) return;
       finished = true;
       clearTimeout(failsafeTimer);
-      try {
-        sessionStorage.setItem(sessionKey, "1");
-      } catch (_) {}
 
       if (masterTl) masterTl.kill();
       if (scene3El) scene3El.classList.remove("is-interactive");
