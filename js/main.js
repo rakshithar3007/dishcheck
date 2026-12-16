@@ -3179,17 +3179,39 @@
       return;
     }
 
-    // Only skip intro on deep-link routes/hashes or reduced motion; play on normal homepage visits
+    // Only skip intro on deep-link routes (/menu, /order-...) unless ?intro=1 or explicit replay
     const urlForcesIntro = new URLSearchParams(window.location.search).get("intro") === "1";
     const urlTargetsDeepRoute = /^\/(?:menu|order-(?:confirmation|tracking|review)\/[^/]+)\/?$/i.test(
       window.location?.pathname || ""
     );
-    const urlTargetsSection = (Boolean(window.location.hash) || urlTargetsDeepRoute) && !urlForcesIntro;
 
-    if (prefersReducedMotion || !hasGSAP || (urlTargetsSection && !forceReplay && !urlForcesIntro)) {
+    if (urlTargetsDeepRoute && !forceReplay && !urlForcesIntro) {
       introEl.classList.add("is-done");
       syncScrollLock(lenis);
       onIntroFinish?.(true);
+      return;
+    }
+
+    if (prefersReducedMotion || !hasGSAP) {
+      introEl.classList.remove("is-done");
+      introEl.style.opacity = "1";
+      if (scene1El) scene1El.style.opacity = "1";
+      if (scene3El) {
+        scene3El.style.opacity = "1";
+        scene3El.classList.add("is-interactive");
+      }
+      syncScrollLock(lenis);
+      let cssFinished = false;
+      const doneCssIntro = () => {
+        if (cssFinished) return;
+        cssFinished = true;
+        introEl.classList.add("is-done");
+        syncScrollLock(lenis);
+        onIntroFinish?.(true);
+      };
+      skipBtn?.addEventListener("click", doneCssIntro, { once: true });
+      exploreBtn?.addEventListener("click", doneCssIntro, { once: true });
+      setTimeout(doneCssIntro, 3200);
       return;
     }
 
