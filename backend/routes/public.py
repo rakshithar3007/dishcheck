@@ -697,6 +697,7 @@ def query_dishcheck_assistant(payload: AssistantQueryRequest, db: Session = Depe
             restaurant_name=payload.restaurant_name,
             selected_dish=payload.selected_dish,
             question=q_text,
+            language=payload.language,
         )
     except HTTPException:
         raise

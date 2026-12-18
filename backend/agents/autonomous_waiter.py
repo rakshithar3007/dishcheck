@@ -712,11 +712,18 @@ def run_autonomous_waiter(
     restaurant_id_or_slug: str,
     message: str,
     session_id: str | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
-    """Run the LangGraph-orchestrated Autonomous Dining & Cart-Building Waiter."""
+    """Run the LangGraph-orchestrated Autonomous Dining & Cart-Building Waiter with multilingual support."""
     from backend.agents.smart_dining_orchestrator import get_or_create_session
+    from backend.services.i18n_service import detect_language, localize_response, translate_query_to_english
+
     session, snap = get_or_create_session(db, session_id, restaurant_id_or_slug)
     rest: Restaurant = snap["rest"]
+
+    target_lang = detect_language(message, preferred_language=language or getattr(session, "language_code", "en"))
+    session.language_code = target_lang
+    en_message = translate_query_to_english(message, target_lang) if target_lang != "en" else message
 
     def _exec_node(state: AutonomousWaiterState) -> AutonomousWaiterState:
         out = _run_waiter_turn_core(db, snap, session, state["user_message"])
@@ -736,13 +743,17 @@ def run_autonomous_waiter(
             "restaurant_name": rest.name,
             "currency_symbol": rest.currency_symbol or "₹",
             "session_id": session.id,
-            "user_message": message,
+            "user_message": en_message or message,
         }
     )
 
+    final_answer = result.get("answer", "")
+    if target_lang != "en" and final_answer:
+        final_answer = localize_response(final_answer, target_lang)
+
     hist = list(session.conversation_history or [])
     hist.append({"role": "user", "content": message})
-    hist.append({"role": "assistant", "content": result.get("answer", "")})
+    hist.append({"role": "assistant", "content": final_answer})
     session.conversation_history = hist[-30:]
     db.commit()
 
@@ -750,8 +761,9 @@ def run_autonomous_waiter(
         "session_id": session.id,
         "restaurant_id": rest.id,
         "restaurant_name": rest.name,
+        "language": target_lang,
         "intent": result.get("intent", "rag_or_chat"),
-        "answer": result.get("answer", ""),
+        "answer": final_answer,
         "proposed_meal": result.get("proposed_meal"),
         "cart": result.get("cart"),
         "requires_confirmation": bool(result.get("requires_confirmation", False)),

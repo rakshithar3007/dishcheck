@@ -717,6 +717,39 @@ def answer_question(
     selected_dish: dict[str, Any] | None,
     question: str,
     top_k: int = 6,
+    language: str | None = None,
+) -> dict[str, Any]:
+    """Multilingual wrapper around _answer_question_core: detects language, translates query to English for ChromaDB/DB, and localizes answer."""
+    from backend.services.i18n_service import detect_language, localize_response, translate_query_to_english
+
+    target_lang = detect_language(question, preferred_language=language)
+    en_question = translate_query_to_english(question, target_lang) if target_lang != "en" else question
+    res = _answer_question_core(
+        db=db,
+        restaurant_id=restaurant_id,
+        restaurant_slug=restaurant_slug,
+        restaurant_name=restaurant_name,
+        selected_dish=selected_dish,
+        question=en_question or question,
+        top_k=top_k,
+    )
+    if target_lang != "en":
+        if res.get("answer"):
+            res["answer"] = localize_response(res["answer"], target_lang)
+        if isinstance(res.get("structured"), dict) and res["structured"].get("summary"):
+            res["structured"]["summary"] = localize_response(res["structured"]["summary"], target_lang)
+    res["language"] = target_lang
+    return res
+
+
+def _answer_question_core(
+    db: Session,
+    restaurant_id: str | None,
+    restaurant_slug: str | None,
+    restaurant_name: str | None,
+    selected_dish: dict[str, Any] | None,
+    question: str,
+    top_k: int = 6,
 ) -> dict[str, Any]:
     """Run metadata-filtered ChromaDB retrieval with TTL snapshot caching and stage timing logs."""
     t_start = time.perf_counter()
@@ -1268,18 +1301,20 @@ def answer_question(
     # Case I: Spice-sensitive / mildest dishes
     elif intent == "spice":
         q_lower = question.lower()
+        wants_veg = any(k in q_lower for k in ("vegetarian", "vegan")) or bool(re.search(r"(?<!non-)(?<!non )\bveg\b", q_lower))
+        spice_pool = [d for d in dishes if d.is_veg] if wants_veg else dishes
         wants_mild = any(k in q_lower for k in ("sensitive", "avoid", "mildest", "mild", "not spicy", "less spicy", "low spice"))
         if wants_mild:
             verified_dishes = sorted(
-                [d for d in dishes if (d.spice_level or "").lower() in ("mild", "mild-medium")],
+                [d for d in spice_pool if (d.spice_level or "").lower() in ("mild", "mild-medium")],
                 key=lambda d: 0 if (d.spice_level or "").lower() == "mild" else 1,
             )
             heading = f"Mildest & Spice-Sensitive Options · {resolved_name}"
-            summary = f"Mildest dishes at {resolved_name} (marked Mild or Mild-Medium on the verified menu):"
+            summary = f"Mildest {'vegetarian ' if wants_veg else ''}dishes at {resolved_name} (marked Mild or Mild-Medium on the verified menu):"
         else:
-            verified_dishes = [d for d in dishes if (d.spice_level or "").lower() in ("medium-hot", "hot")]
+            verified_dishes = [d for d in spice_pool if (d.spice_level or "").lower() in ("medium-hot", "hot")]
             heading = f"Spicier Dishes · {resolved_name}"
-            summary = f"Dishes at {resolved_name} with Medium-Hot or Hot spice levels:"
+            summary = f"{'Vegetarian d' if wants_veg else 'D'}ishes at {resolved_name} with Medium-Hot or Hot spice levels:"
 
         if verified_dishes:
             allowed_ids = {d.id for d in verified_dishes}
@@ -1430,7 +1465,7 @@ def ensure_synthetic_chunks_if_empty(collection: chromadb.Collection, embedder: 
     """Safely ingest processed/chunks.jsonl once if the ephemeral ChromaDB store is empty."""
     if collection.count() > 0:
         return 0
-    chunks_path = settings.BASE_DIR / "processed" / "chunks.jsonl"
+    chunks_path = settings.BASE_DIR / "data" / "processed" / "chunks.jsonl"
     if not chunks_path.exists():
         logger.warning("Dataset file %s not found; skipping base chunk ingestion.", chunks_path)
         return 0

@@ -244,4 +244,5 @@ class AssistantQueryRequest(BaseModel):
     restaurant_name: str | None = None
     selected_dish: dict[str, Any] | None = None
     question: str = Field(..., min_length=1, max_length=600)
+    language: str | None = Field(default=None, max_length=12)
     conversation_history: list[dict[str, Any]] = Field(default_factory=list)

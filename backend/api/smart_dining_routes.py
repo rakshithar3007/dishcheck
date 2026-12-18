@@ -25,6 +25,7 @@ class SmartDiningStartRequest(BaseModel):
     restaurant_id: str | None = Field(default=None, max_length=80)
     restaurant_slug: str | None = Field(default="mr-biriyaniwala", max_length=80)
     channel: str = Field(default="text", max_length=20)
+    language: str | None = Field(default=None, max_length=12)
 
 
 class SmartDiningMessageRequest(BaseModel):
@@ -33,6 +34,7 @@ class SmartDiningMessageRequest(BaseModel):
     session_id: str | None = Field(default=None, max_length=80)
     message: str = Field(..., min_length=1, max_length=1200)
     channel: str = Field(default="text", max_length=20)
+    language: str | None = Field(default=None, max_length=12)
     selected_dish_id: str | None = Field(default=None, max_length=100)
 
 
@@ -83,6 +85,7 @@ def smart_dining_start(payload: SmartDiningStartRequest, db: Session = Depends(g
             db,
             restaurant_id_or_slug=_resolve_rest_ref(payload.restaurant_id, payload.restaurant_slug),
             channel=payload.channel,
+            language=payload.language,
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -98,6 +101,7 @@ def smart_dining_message(payload: SmartDiningMessageRequest, db: Session = Depen
             session_id=payload.session_id,
             channel=payload.channel or "text",
             selected_dish_id=payload.selected_dish_id,
+            language=payload.language,
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -113,6 +117,7 @@ def smart_dining_voice(payload: SmartDiningMessageRequest, db: Session = Depends
             session_id=payload.session_id,
             channel="voice",
             selected_dish_id=payload.selected_dish_id,
+            language=payload.language,
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

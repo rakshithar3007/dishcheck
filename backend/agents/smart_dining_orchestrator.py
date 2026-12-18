@@ -621,6 +621,7 @@ def _serialize_session(sess: SmartDiningSession, rest_name: str, extra: dict[str
         "session_id": sess.id,
         "restaurant_id": sess.restaurant_id,
         "restaurant_name": rest_name,
+        "language": getattr(sess, "language_code", "en") or "en",
         "stage": sess.stage,
         "channel": sess.channel,
         "pending_question_key": sess.pending_question_key,
@@ -638,17 +639,24 @@ def start_smart_dining_session(
     db: Session,
     restaurant_id_or_slug: str,
     channel: str = "text",
+    language: str | None = None,
 ) -> dict[str, Any]:
+    from backend.services.i18n_service import get_smart_dining_strings, normalize_language_code
+
     snap = resolve_snapshot(db, restaurant_id_or_slug)
     if not snap:
         raise ValueError("Restaurant not found.")
     rest: Restaurant = snap["rest"]
-    greeting = GREETING_TEXT.format(restaurant_name=rest.name)
+    target_lang = normalize_language_code(language)
+    strings = get_smart_dining_strings(target_lang)
+    greeting = strings["greeting"].format(restaurant_name=rest.name)
+    q_prompt, q_replies = strings["questions"]["is_veg"]
     sess = SmartDiningSession(
         id=f"sd_{uuid.uuid4().hex[:14]}",
         restaurant_id=rest.id,
         stage="greeting",
         channel=channel,
+        language_code=target_lang,
         pending_question_key="is_veg",
         preferences={},
         skipped_questions=[],
@@ -666,8 +674,8 @@ def start_smart_dining_session(
             "voice_text": greeting,
             "next_question": {
                 "key": "is_veg",
-                "prompt": QUESTION_CATALOG[0][1],
-                "quick_replies": QUESTION_CATALOG[0][2],
+                "prompt": q_prompt,
+                "quick_replies": q_replies,
             },
             "structured": {"layout": "greeting", "heading": rest.name, "summary": greeting, "dishes": []},
             "sources": [],
@@ -716,15 +724,29 @@ def process_smart_dining_turn(
     session_id: str | None = None,
     channel: str = "text",
     selected_dish_id: str | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
+    from backend.services.i18n_service import (
+        detect_language,
+        get_smart_dining_strings,
+        localize_response,
+        translate_query_to_english,
+    )
+
     sess, snap = get_or_create_session(db, session_id, restaurant_id_or_slug, channel=channel)
     rest: Restaurant = snap["rest"]
 
+    target_lang = detect_language(message, preferred_language=language or getattr(sess, "language_code", "en"))
+    sess.language_code = target_lang
+    en_message = translate_query_to_english(message, target_lang) if target_lang != "en" else message
+
     from backend.agents.autonomous_waiter import _detect_waiter_intent, _run_waiter_turn_core
-    waiter_intent = _detect_waiter_intent(message, sess)
+    waiter_intent = _detect_waiter_intent(en_message, sess)
     if waiter_intent != "rag_or_chat":
-        w_out = _run_waiter_turn_core(db, snap, sess, message)
+        w_out = _run_waiter_turn_core(db, snap, sess, en_message)
         answer = w_out.get("answer", INSUFFICIENT_MSG)
+        if target_lang != "en" and answer:
+            answer = localize_response(answer, target_lang)
         history = list(sess.conversation_history or [])
         history.append({"role": "user", "content": message, "channel": channel})
         history.append({"role": "assistant", "content": answer, "channel": channel})
@@ -764,7 +786,7 @@ def process_smart_dining_turn(
             "currency_symbol": rest.currency_symbol or "₹",
             "session_id": sess.id,
             "channel": channel,
-            "user_message": message,
+            "user_message": en_message or message,
             "selected_dish_id": selected_dish_id,
             "preferences": dict(sess.preferences or {}),
             "skipped_questions": list(sess.skipped_questions or []),
@@ -775,6 +797,21 @@ def process_smart_dining_turn(
     )
 
     answer = out.get("answer", INSUFFICIENT_MSG)
+    if target_lang != "en" and answer:
+        answer = localize_response(answer, target_lang)
+
+    next_q = out.get("next_question")
+    if isinstance(next_q, dict) and target_lang != "en":
+        q_key = next_q.get("key")
+        strings = get_smart_dining_strings(target_lang)
+        if q_key in strings["questions"]:
+            q_prompt, q_replies = strings["questions"][q_key]
+            next_q = {"key": q_key, "prompt": q_prompt, "quick_replies": q_replies}
+
+    structured = out.get("structured") or {"layout": "multi_dish", "heading": rest.name, "summary": answer, "dishes": []}
+    if isinstance(structured, dict) and target_lang != "en" and structured.get("summary"):
+        structured = {**structured, "summary": answer}
+
     history.append({"role": "assistant", "content": answer, "channel": channel})
 
     sess.stage = out.get("stage", "follow_up")
@@ -792,8 +829,8 @@ def process_smart_dining_turn(
         {
             "answer": answer,
             "voice_text": answer,
-            "next_question": out.get("next_question"),
-            "structured": out.get("structured") or {"layout": "multi_dish", "heading": rest.name, "summary": answer, "dishes": []},
+            "next_question": next_q,
+            "structured": structured,
             "sources": out.get("sources") or [],
             "evidence": out.get("evidence") or [],
             "tools_used": out.get("tools_used") or [],

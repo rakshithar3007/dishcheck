@@ -79,6 +79,8 @@ def ensure_schema_extensions(target_engine=None) -> None:
                 conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN pending_confirmation BOOLEAN NOT NULL DEFAULT {bool_default}"))
             if "confirmed_order_ids" not in sd_cols:
                 conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN confirmed_order_ids {json_type} NOT NULL DEFAULT '[]'"))
+            if "language_code" not in sd_cols:
+                conn.execute(text("ALTER TABLE smart_dining_sessions ADD COLUMN language_code VARCHAR(12) NOT NULL DEFAULT 'en'"))
 
     if "payments" in table_names:
         cols = {c["name"] for c in inspector.get_columns("payments")}

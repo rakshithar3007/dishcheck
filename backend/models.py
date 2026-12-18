@@ -311,6 +311,7 @@ class SmartDiningSession(Base):
     restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
     stage: Mapped[str] = mapped_column(String(40), default="greeting", nullable=False)
     channel: Mapped[str] = mapped_column(String(20), default="text", nullable=False)
+    language_code: Mapped[str] = mapped_column(String(12), default="en", nullable=False)
     pending_question_key: Mapped[str | None] = mapped_column(String(40), nullable=True)
     preferences: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     skipped_questions: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
@@ -339,4 +340,26 @@ class DishEvidence(Base):
     source_type: Mapped[str] = mapped_column(String(40), default="synthetic_demonstration", nullable=False)
     source_reference: Mapped[str] = mapped_column(String(240), default="dishcheck_catalog", nullable=False)
     verification_status: Mapped[str] = mapped_column(String(40), default="synthetic_demonstration", nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class DishTranslation(Base):
+    """Scalable multilingual dish metadata preserving original dish identity and verification status."""
+
+    __tablename__ = "dish_translations"
+    __table_args__ = (
+        UniqueConstraint("dish_id", "language_code", name="uq_dish_translations_dish_lang"),
+        {"extend_existing": True},
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id", ondelete="CASCADE"), nullable=False, index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    language_code: Mapped[str] = mapped_column(String(12), nullable=False, index=True)
+    translated_name: Mapped[str] = mapped_column(String(180), nullable=False)
+    translated_description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    translated_ingredients: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    translated_allergens: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    translation_status: Mapped[str] = mapped_column(String(32), default="untranslated", nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(40), default="unverified", nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

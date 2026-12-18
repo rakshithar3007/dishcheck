@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "reviews": "Reviews",
+    "about": "About Us",
+    "contact": "Contact",
+    "order": "Order",
+    "askWaiter": "Ask Waiter"
+  },
+  "hero": {
+    "eyebrow": "SAFFRON & SPICE · EVERY FLAVOUR HAS A STORY",
+    "titleL1": "Fire, Copper",
+    "titleL2": "& Living Flavour.",
+    "welcome": "From saffron-sealed Hyderabadi dum biryani to 480°C charcoal kebabs, velvety makhani curries, blistered breads, and cool Alphonso lassi—explore every course of the kitchen.",
+    "exploreMenu": "Explore Menu",
+    "viewMenu": "View Menu"
+  },
+  "menu": {
+    "heading": "Explore the Complete Menu",
+    "sub": "Search by dish or ingredient, filter vegetarian or non-vegetarian options, and select any dish to view ingredients, allergens, spice level, and guest reviews.",
+    "searchPlaceholder": "Search dishes, ingredients, or flavours...",
+    "allDishes": "All Dishes",
+    "veg": "Veg",
+    "nonVeg": "Non-Veg",
+    "availableNow": "Available Now",
+    "available": "AVAILABLE",
+    "unavailable": "SOLD OUT",
+    "inspectDish": "View Details",
+    "addToOrder": "Add to Order",
+    "emptyTitle": "Nothing on the menu matches your current filters.",
+    "resetFilters": "Reset All Filters",
+    "spice": {
+      "Mild": "Mild",
+      "Mild-Medium": "Mild-Medium",
+      "Medium": "Medium",
+      "Medium-Hot": "Medium-Hot",
+      "Hot": "Hot"
+    }
+  },
+  "dish": {
+    "ingredients": "Ingredients",
+    "allergens": "Allergens",
+    "prepMethod": "Preparation",
+    "reviews": "Guest Reviews",
+    "each": "each"
+  },
+  "cart": {
+    "title": "Cart & Checkout",
+    "orderSummary": "ORDER SUMMARY",
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "taxes": "Taxes & Charges (5% GST)",
+    "total": "Final Payable",
+    "proceedPayment": "Proceed to Payment →",
+    "continueOrdering": "Continue Ordering",
+    "clearCart": "Clear Cart",
+    "emptyTray": "EMPTY TRAY",
+    "emptyDesc": "Your order tray is empty. Select any dish from the menu to inspect ingredients and add it here.",
+    "remove": "REMOVE",
+    "close": "CLOSE ✕"
+  },
+  "ai": {
+    "title": "DishCheck AI",
+    "subtitle": "Your food information assistant",
+    "welcome": "Hello! Welcome to Saffron & Spice. I'm DishCheck AI, your personal dining assistant. You can select your preferences below or simply ask me anything about our menu.",
+    "inputPlaceholder": "Ask about ingredients, spice level, reviews...",
+    "findMeals": "Find My Perfect Dishes →",
+    "confirmAdd": "Confirm and Add to Cart",
+    "modifyMeal": "Modify My Meal",
+    "alternatives": "Find Alternatives",
+    "cancel": "Cancel",
+    "loading": "Checking verified menu & reviews…"
+  },
+  "voice": {
+    "title": "Voice Assistant",
+    "tapToSpeak": "Speak",
+    "listening": "Listening…",
+    "processing": "Thinking…",
+    "speaking": "Speaking…",
+    "stop": "Stop",
+    "retry": "Retry",
+    "permDenied": "Microphone permission denied. Please allow mic access or type below.",
+    "unsupported": "Speech recognition is unavailable in this browser. Please type your request.",
+    "navigatedMenu": "Opening the menu for you.",
+    "navigatedVeg": "Showing vegetarian dishes on the menu.",
+    "navigatedNonVeg": "Showing non-vegetarian dishes on the menu.",
+    "navigatedCart": "Opening your cart.",
+    "navigatedCheckout": "Taking you to checkout.",
+    "navigatedHome": "Returning to the homepage.",
+    "navigatedReviews": "Scrolling to guest reviews.",
+    "navigatedAbout": "Scrolling to About Us.",
+    "navigatedContact": "Scrolling to Contact details.",
+    "emptyCart": "Your cart is currently empty. Add a dish first before checkout."
+  },
+  "proactive": {
+    "welcome": "Welcome to Saffron & Spice! I'm your AI waiter. I can help you explore our menu, find dishes that match your preferences, or answer questions. Would you like to talk or chat?",
+    "talkBtn": "Talk",
+    "chatBtn": "Chat",
+    "tipMenu": "Would you like help finding something?",
+    "tipDish": "Would you like to know more about its ingredients or spice level?",
+    "tipCart": "Would you like me to review your order?",
+    "tipSmart": "I can help you choose dishes based on your preferences.",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "minimize": "Minimize",
+    "disable": "Quiet Mode",
+    "enable": "Enable Assistant",
+    "textChat": "Text Chat",
+    "cancel": "Cancel",
+    "stopMic": "Stop Mic"
+  }
+}

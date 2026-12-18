@@ -27,7 +27,7 @@ class Settings:
     )
     embedding_model: str = os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
     dataset_dir: Path = Path(
-        os.getenv("DATASET_DIR", str(BASE_DIR / "data" / "DishCheck_AI_Dataset"))
+        os.getenv("DATASET_DIR", str(BASE_DIR / "data" / "raw"))
     )
 
 

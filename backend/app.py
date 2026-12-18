@@ -74,13 +74,15 @@ legacy_review_alias_router.add_api_route("/admin/reviews/{review_id}", admin_ope
 app.include_router(legacy_review_alias_router)
 
 # Static assets for Customer Website, Organized Public Images & Uploads
-app.mount("/public", StaticFiles(directory=str(settings.BASE_DIR / "public")), name="public")
-app.mount("/css", StaticFiles(directory=str(settings.BASE_DIR / "css")), name="customer-css")
-app.mount("/js", StaticFiles(directory=str(settings.BASE_DIR / "js")), name="customer-js")
-app.mount("/media", StaticFiles(directory=str(settings.BASE_DIR / "media")), name="customer-media")
+FRONTEND_DIR = settings.BASE_DIR / "frontend"
+app.mount("/public", StaticFiles(directory=str(FRONTEND_DIR / "public")), name="public")
+app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / "css")), name="customer-css")
+app.mount("/js", StaticFiles(directory=str(FRONTEND_DIR / "js")), name="customer-js")
+app.mount("/locales", StaticFiles(directory=str(FRONTEND_DIR / "locales")), name="locales")
+app.mount("/media", StaticFiles(directory=str(FRONTEND_DIR / "media")), name="customer-media")
 app.mount("/uploads", StaticFiles(directory=str(settings.UPLOAD_DIR)), name="uploads")
-app.mount("/admin/css", StaticFiles(directory=str(settings.BASE_DIR / "admin" / "css")), name="admin-css")
-app.mount("/admin/js", StaticFiles(directory=str(settings.BASE_DIR / "admin" / "js")), name="admin-js")
+app.mount("/admin/css", StaticFiles(directory=str(FRONTEND_DIR / "admin" / "css")), name="admin-css")
+app.mount("/admin/js", StaticFiles(directory=str(FRONTEND_DIR / "admin" / "js")), name="admin-js")
 
 
 @app.get("/api/health")
@@ -98,7 +100,7 @@ def admin_login_page(request: Request):
                 return RedirectResponse(url="/admin/dashboard", status_code=302)
         finally:
             db.close()
-    return FileResponse(str(settings.BASE_DIR / "admin" / "login.html"))
+    return FileResponse(str(FRONTEND_DIR / "admin" / "login.html"))
 
 
 @app.get("/admin/forgot-password")
@@ -111,7 +113,7 @@ def admin_forgot_password_page(request: Request):
                 return RedirectResponse(url="/admin/dashboard", status_code=302)
         finally:
             db.close()
-    return FileResponse(str(settings.BASE_DIR / "admin" / "forgot-password.html"))
+    return FileResponse(str(FRONTEND_DIR / "admin" / "forgot-password.html"))
 
 
 @app.get("/admin")
@@ -132,12 +134,12 @@ def protected_admin_shell(subpath: str, request: Request):
             return RedirectResponse(url="/admin/login", status_code=302)
     finally:
         db.close()
-    return FileResponse(str(settings.BASE_DIR / "admin" / "index.html"))
+    return FileResponse(str(FRONTEND_DIR / "admin" / "index.html"))
 
 
 @app.get("/r/{slug}")
 def customer_restaurant_route(slug: str):
-    return FileResponse(str(settings.BASE_DIR / "index.html"))
+    return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 
 @app.get("/menu")
@@ -145,9 +147,9 @@ def customer_restaurant_route(slug: str):
 @app.get("/order-tracking/{order_id}")
 @app.get("/order-review/{order_id}")
 def customer_spa_routes(order_id: str | None = None):
-    return FileResponse(str(settings.BASE_DIR / "index.html"))
+    return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 
 @app.get("/")
 def customer_root():
-    return FileResponse(str(settings.BASE_DIR / "index.html"))
+    return FileResponse(str(FRONTEND_DIR / "index.html"))

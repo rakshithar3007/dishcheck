@@ -61,6 +61,7 @@ class AutonomousDiningRequest(BaseModel):
     restaurant_slug: str | None = Field(default="mr-biriyaniwala", max_length=80)
     message: str = Field(..., min_length=1, max_length=1200)
     session_id: str | None = Field(default=None, max_length=80)
+    language: str | None = Field(default=None, max_length=12)
 
 
 class ConfirmMealRequest(BaseModel):
@@ -74,6 +75,7 @@ class SessionSyncRequest(BaseModel):
     restaurant_id: str | None = Field(default=None, max_length=80)
     restaurant_slug: str | None = Field(default="mr-biriyaniwala", max_length=80)
     session_id: str | None = Field(default=None, max_length=80)
+    language: str | None = Field(default=None, max_length=12)
     items: list[dict[str, Any]] | None = None
     order_ids: list[str] | None = None
 
@@ -88,6 +90,7 @@ def agent_dining_endpoint(payload: AutonomousDiningRequest, db: Session = Depend
             restaurant_id_or_slug=target,
             message=payload.message.strip(),
             session_id=payload.session_id,
+            language=payload.language,
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -159,6 +162,10 @@ def agent_sync_session_endpoint(payload: SessionSyncRequest, db: Session = Depen
     from backend.agents.smart_dining_orchestrator import get_or_create_session
     sess, snap = get_or_create_session(db, payload.session_id, target)
     dish_map = snap["dish_map"]
+
+    if payload.language:
+        from backend.services.i18n_service import normalize_language_code
+        sess.language_code = normalize_language_code(payload.language)
 
     if payload.items is not None:
         cleaned_cart: list[dict[str, Any]] = []

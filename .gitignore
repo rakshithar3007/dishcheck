@@ -26,3 +26,9 @@ Thumbs.db
 DISHCHECK_TECHNICAL_DOCUMENTATION/
 DISHCHECK_TECHNICAL_DOCUMENTATION/*.md
 
+# Generated ChromaDB vector store binaries & local SQLite artifacts
+data/chroma/
+*.pickle
+*.sqlite3
+
+
