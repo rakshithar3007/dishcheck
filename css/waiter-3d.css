@@ -35,7 +35,9 @@
 
 /* Yield unobtrusively during centered modals, checkout, payment, or review forms */
 .dc-waiter-root.is-yielded:not(.is-panel-open) {
-  opacity: 0.22;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transform: translate3d(20px, 12px, 0) scale(0.75);
 }
 
@@ -43,6 +45,7 @@
 @media (min-width: 1280px) {
   .dc-waiter-root.is-drawer-open:not(.is-panel-open) {
     opacity: 1;
+    visibility: visible;
     right: 10px;
     transform: translate3d(0, 0, 0) scale(0.86);
   }
@@ -50,12 +53,14 @@
 
 @media (max-width: 1279px) {
   .dc-waiter-root.is-drawer-open:not(.is-panel-open) {
-    opacity: 0.2;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transform: translate3d(20px, 12px, 0) scale(0.72);
   }
 }
 
-/* When expanded centered chatbot opens: position waiter cleanly on far left on wide desktop, yield behind backdrop on smaller screens */
+/* When expanded centered chatbot opens: position waiter cleanly on far left on wide desktop, hide cleanly behind backdrop on smaller screens */
 @media (min-width: 1280px) {
   .dc-waiter-root.is-panel-open {
     left: 12px;
@@ -63,6 +68,7 @@
     bottom: 14px;
     z-index: 9435;
     opacity: 1;
+    visibility: visible;
     transform: translate3d(0, 0, 0);
   }
 }
@@ -70,7 +76,9 @@
 @media (max-width: 1279px) {
   .dc-waiter-root.is-panel-open {
     z-index: 9400;
-    opacity: 0.25;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 
@@ -222,53 +230,67 @@
   color: #ffffff;
 }
 
-/* Tablet responsiveness */
+/* Tablet responsiveness: dedicated narrower right rail so waiter never overlaps menu cards */
 @media (max-width: 1023px) and (min-width: 720px) {
-  .dc-waiter-stage {
-    width: 176px;
-    height: 260px;
+  body.dc-waiter-active #main {
+    padding-right: 168px;
+    box-sizing: border-box;
   }
 
-  .dc-waiter-root.is-panel-open .dc-waiter-stage {
-    width: 220px;
-    height: 320px;
+  .dc-waiter-root {
+    right: 8px;
+    bottom: 10px;
+  }
+
+  .dc-waiter-stage {
+    width: 152px;
+    height: 224px;
   }
 
   .dc-waiter-greeting {
-    right: 165px;
+    right: 148px;
     width: 205px;
   }
 }
 
-/* Mobile responsiveness: compact corner capsule, never obstructs menu cards */
+/* Mobile responsiveness: compact, non-obstructive corner capsule; hidden during modals/chat */
 @media (max-width: 719px) {
+  body.dc-waiter-active #main {
+    padding-bottom: 118px;
+  }
+
   .dc-waiter-root {
     right: 8px;
-    bottom: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom, 8px));
+    z-index: 90;
+    max-width: calc(100vw - 16px);
+    padding: 3px 5px 5px;
+    border-radius: 16px;
+    background: rgba(14, 10, 7, 0.86);
+    border: 1px solid rgba(240, 160, 50, 0.34);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
   }
 
   .dc-waiter-stage {
-    width: 112px;
-    height: 164px;
-  }
-
-  .dc-waiter-root.is-panel-open {
-    right: 10px;
-    bottom: 634px;
-  }
-
-  .dc-waiter-root.is-panel-open .dc-waiter-stage {
-    width: 100px;
-    height: 144px;
+    width: 68px;
+    height: 96px;
   }
 
   .dc-waiter-label {
-    padding: 3px 10px;
-    font-size: 0.66rem;
+    padding: 2px 8px;
+    font-size: 0.6rem;
+    bottom: 2px;
   }
 
   .dc-waiter-greeting {
-    right: 110px;
-    width: 190px;
+    right: 82px;
+    top: auto;
+    bottom: 8px;
+    width: min(200px, calc(100vw - 100px));
+    padding: 0.5rem 0.65rem;
+  }
+
+  .dc-waiter-greeting__text {
+    font-size: 0.72rem;
   }
 }

@@ -218,7 +218,7 @@
           </svg>
         </span>
         <span class="nav__wordmark" id="navBrandName">
-          <span>SAFFRON &amp;</span><em>SPICE</em>
+          <span>SAFFRON &amp;</span> <em>SPICE</em>
         </span>
       </a>
 
@@ -246,11 +246,6 @@
         <a href="#menu" class="btn btn--primary nav__cta" data-magnetic id="navMenuBtn">
           <span>Menu</span>
         </a>
-
-        <button type="button" class="btn btn--outline nav__orders-btn" id="navOrdersBtn" hidden aria-label="View your placed orders">
-          <span>Orders</span>
-          <span class="cart-btn__count mono" id="navOrdersCount">0</span>
-        </button>
 
         <button type="button" class="cart-btn" id="navCartBtn" aria-label="Open your order cart" aria-controls="cartDrawer" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1087,21 +1082,6 @@
       </div>
     </div>
   </section>
-
-  <!-- CUSTOMER ORDER HISTORY MODAL -->
-  <div class="checkout-modal" id="orderHistoryModal" role="dialog" aria-modal="true" aria-labelledby="orderHistoryTitle" aria-hidden="true" hidden data-lenis-prevent>
-    <div class="checkout-modal__backdrop" id="orderHistoryBackdrop"></div>
-    <article class="checkout-modal__panel" tabindex="-1">
-      <header class="checkout-modal__header">
-        <div>
-          <span class="eyebrow mono" id="orderHistoryRestLabel">RECENT TABLE ORDERS</span>
-          <h2 class="checkout-modal__title" id="orderHistoryTitle">Your Orders</h2>
-        </div>
-        <button type="button" class="dish-drawer__close mono" id="orderHistoryClose" aria-label="Close order history">CLOSE ✕</button>
-      </header>
-      <div class="checkout-modal__body" id="orderHistoryBody"></div>
-    </article>
-  </div>
 
   <!-- POST-ORDER RATING & REVIEW MODAL (/order-review/:orderId) -->
   <section class="checkout-modal" id="postOrderReviewView" role="dialog" aria-modal="true" aria-labelledby="reviewFlowTitle" aria-hidden="true" hidden data-lenis-prevent>

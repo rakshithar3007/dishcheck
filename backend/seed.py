@@ -556,6 +556,11 @@ def seed_database(db: Session) -> None:
         )
 
     db.commit()
+    try:
+        from backend.services.knowledge_builder import enrich_and_sync_knowledge
+        enrich_and_sync_knowledge(db)
+    except Exception:
+        pass
 
 
 def create_admin_cli(username: str, email: str, full_name: str, password: str, role: str) -> None:

@@ -720,6 +720,38 @@ def process_smart_dining_turn(
     sess, snap = get_or_create_session(db, session_id, restaurant_id_or_slug, channel=channel)
     rest: Restaurant = snap["rest"]
 
+    from backend.agents.autonomous_waiter import _detect_waiter_intent, _run_waiter_turn_core
+    waiter_intent = _detect_waiter_intent(message, sess)
+    if waiter_intent != "rag_or_chat":
+        w_out = _run_waiter_turn_core(db, snap, sess, message)
+        answer = w_out.get("answer", INSUFFICIENT_MSG)
+        history = list(sess.conversation_history or [])
+        history.append({"role": "user", "content": message, "channel": channel})
+        history.append({"role": "assistant", "content": answer, "channel": channel})
+        sess.conversation_history = history[-30:]
+        sess.channel = channel
+        db.commit()
+        db.refresh(sess)
+        return _serialize_session(
+            sess,
+            rest.name,
+            {
+                "answer": answer,
+                "voice_text": answer,
+                "intent": w_out.get("intent"),
+                "proposed_meal": w_out.get("proposed_meal"),
+                "cart": w_out.get("cart"),
+                "requires_confirmation": w_out.get("requires_confirmation", False),
+                "next_question": None,
+                "structured": {"layout": "multi_dish", "heading": rest.name, "summary": answer, "dishes": []},
+                "sources": w_out.get("sources") or [],
+                "evidence": w_out.get("evidence") or [],
+                "tools_used": w_out.get("tools_used") or [],
+                "actions": w_out.get("actions") or [],
+                "mode": "autonomous_waiter",
+            },
+        )
+
     history = list(sess.conversation_history or [])
     history.append({"role": "user", "content": message, "channel": channel})
 

@@ -14,7 +14,7 @@ from fastembed import TextEmbedding
 from sqlalchemy.orm import Session
 
 from backend.config import settings
-from backend.models import Category, Dish, DishReview, Restaurant
+from backend.models import Category, Dish, DishEvidence, DishReview, Restaurant
 
 logger = logging.getLogger("dishcheck.rag")
 
@@ -41,6 +41,12 @@ _collection_cache: chromadb.Collection | None = None
 _synced_hashes: dict[str, str] = {}
 _snapshot_cache: dict[str, dict[str, Any]] = {}
 _last_rag_error: str | None = None
+
+
+def get_last_rag_error() -> str | None:
+    """Return the most recent RAG initialization, sync, or retrieval error."""
+    return _last_rag_error
+
 
 _STOP_WORDS = {
     "a", "an", "and", "are", "about", "any", "available", "can", "could",
@@ -272,6 +278,30 @@ def sync_live_restaurant_chunks(
             }
         )
 
+    # Index structured 11-category DishEvidence documents from PostgreSQL
+    ev_rows = db.query(DishEvidence).filter(DishEvidence.restaurant_id == rest.id).all()
+    for ev in ev_rows:
+        records.append(
+            {
+                "id": ev.id,
+                "text": f"{rest.name} — {ev.dish_name} [{ev.evidence_category}] ({ev.verification_status}): {ev.content}",
+                "meta": _clean_meta(
+                    {
+                        "chunk_type": "dish_evidence",
+                        "document_type": "dish_evidence",
+                        "evidence_category": ev.evidence_category,
+                        "verification_status": ev.verification_status,
+                        "source_type": ev.source_type,
+                        "restaurant_id": rest.id,
+                        "restaurant_name": rest.name,
+                        "dish_id": ev.dish_id,
+                        "dish_name": ev.dish_name,
+                        "data_origin": "live_db",
+                    }
+                ),
+            }
+        )
+
     for rev in reviews:
         dish = dish_map.get(rev.dish_id)
         if not dish:
@@ -314,6 +344,15 @@ def sync_live_restaurant_chunks(
                 ),
             }
         )
+
+    deduped_records: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for rec in records:
+        rid = str(rec["id"])
+        if rid not in seen_ids:
+            seen_ids.add(rid)
+            deduped_records.append(rec)
+    records = deduped_records
 
     digest = hashlib.sha256(
         json.dumps([(r["id"], r["text"]) for r in records], sort_keys=True).encode("utf-8")
@@ -383,6 +422,10 @@ def _match_dish_in_question(question: str, dishes: list[Dish]) -> Dish | None:
         d_lower = d.name.lower()
         if d_lower in q_lower:
             return d
+        alt_names = (getattr(d, "knowledge_meta", None) or {}).get("alternative_names") or []
+        for alt in alt_names:
+            if alt and alt.lower() in q_lower:
+                return d
         d_tokens = _tokenize(d.name)
         if not d_tokens:
             continue
@@ -442,6 +485,10 @@ def _detect_intent(question: str) -> str:
     q = question.lower()
     if any(k in q for k in ("nutrition", "nutritional", "calorie", "calories", "protein", "carbs", "macro", "fat content")):
         return "nutrition"
+    if any(k in q for k in ("portion", "serving size", "how big", "for two")):
+        return "portion"
+    if any(k in q for k in ("taste like", "flavour", "flavor", "texture", "less sweet", "sweetness")):
+        return "taste_flavour"
     if any(k in q for k in ("unavailable", "sold out", "out of stock", "not available")):
         return "unavailable"
     if re.search(r"(?:below|under|less than|cheaper than|within|max)\s*(?:₹|rs\.?|inr)?\s*\d+", q):
@@ -584,14 +631,22 @@ def _query_collection_hits(
                 )
             out: list[dict[str, Any]] = []
             for i, cid in enumerate(res.get("ids", [[]])[0]):
+                doc_txt = res["documents"][0][i]
+                dist = float(res["distances"][0][i])
+                q_toks = _tokenize(question_text)
+                kw_bonus = 0.0
+                if q_toks:
+                    d_toks = _tokenize(doc_txt)
+                    kw_bonus = 0.08 * (len(q_toks & d_toks) / max(1, len(q_toks)))
                 out.append(
                     {
                         "chunk_id": cid,
-                        "distance": round(float(res["distances"][0][i]), 4),
+                        "distance": round(max(0.0, dist - kw_bonus), 4),
                         "metadata": res["metadatas"][0][i],
-                        "document": res["documents"][0][i],
+                        "document": doc_txt,
                     }
                 )
+            out.sort(key=lambda x: x["distance"])
             return out
 
         # Memory-safe ChromaDB metadata retrieval + lexical distance ranking (512 MB Render tier)
@@ -833,12 +888,27 @@ def answer_question(
         elif intent == "ingredients":
             ing_txt = ", ".join(card["ingredients"]) or "Not specified"
             summary = f"{explicit_dish.name} is prepared with: {ing_txt}."
+        elif intent == "portion":
+            km = getattr(explicit_dish, "knowledge_meta", None) or {}
+            ps = km.get("portion_size") or "Standard single restaurant serving"
+            summary = f"Portion size for {explicit_dish.name}: {ps}."
+        elif intent == "taste_flavour":
+            km = getattr(explicit_dish, "knowledge_meta", None) or {}
+            tp = km.get("taste_profile") or "Balanced savoury & aromatic"
+            tx = km.get("texture") or "Freshly cooked"
+            summary = f"{explicit_dish.name} taste & texture: {tp} ({tx})."
         elif intent == "vegetarian":
-            summary = (
-                f"Yes, {explicit_dish.name} is vegetarian."
-                if explicit_dish.is_veg
-                else f"No, {explicit_dish.name} is non-vegetarian."
-            )
+            dc = getattr(explicit_dish, "dietary_classification", None) or ("vegetarian" if explicit_dish.is_veg else "non_vegetarian")
+            if "vegan" in question.lower():
+                summary = (
+                    f"{explicit_dish.name} is classified as {dc}; dairy/ghee/animal-derived ingredients may be present unless explicitly marked vegan."
+                )
+            else:
+                summary = (
+                    f"Yes, {explicit_dish.name} is vegetarian."
+                    if dc in ("vegetarian", "vegan")
+                    else f"No, {explicit_dish.name} is {dc.replace('_', '-')}."
+                )
         else:
             summary = explicit_dish.short_desc or f"Verified menu and review details for {explicit_dish.name}."
 

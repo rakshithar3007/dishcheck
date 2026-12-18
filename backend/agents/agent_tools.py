@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Any
 from sqlalchemy.orm import Session
 
-from backend.models import Dish, DishReview, Restaurant
+from backend.models import Dish, DishReview, Order, Restaurant, SmartDiningSession
 from backend.services.rag_service import (
     COLLECTION_NAME,
     _build_dish_feedback,
@@ -19,11 +20,17 @@ from backend.services.rag_service import (
 
 ALL_TOOL_NAMES = (
     "menu_search",
+    "filter_by_budget_and_diet",
     "dish_details",
     "rag_evidence",
     "review_analysis",
     "dietary_allergen",
     "dish_availability",
+    "calculate_cart_total",
+    "add_to_cart",
+    "get_cart",
+    "update_cart",
+    "get_order_status",
 )
 
 
@@ -376,3 +383,400 @@ def dish_availability_tool(
         for d in targets
     }
     return {"tool": "dish_availability", "availability": statuses}
+
+
+_ALLERGEN_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "nuts": ("nut", "nuts", "tree nut", "tree nuts", "cashew", "almond", "pistachio", "walnut", "hazelnut", "peanut", "peanuts"),
+    "peanuts": ("peanut", "peanuts", "groundnut"),
+    "dairy": ("dairy", "milk", "paneer", "ghee", "butter", "yoghurt", "yogurt", "cream", "cheese", "curd", "malai", "khoya", "condensed milk"),
+    "gluten": ("gluten", "wheat", "maida", "atta", "flour", "naan", "roti", "paratha", "kulcha", "bread", "noodle", "noodles"),
+    "soy": ("soy", "soya", "soybean", "tofu"),
+    "shellfish": ("shellfish", "prawn", "prawns", "shrimp", "crab", "lobster"),
+}
+
+
+def evaluate_dish_allergen_safety(
+    dish: Dish,
+    requested_allergies: list[str] | None = None,
+) -> dict[str, Any]:
+    """Classify verified allergen presence, verified absence, unknown allergen info, and cross-contamination."""
+    km = dict(getattr(dish, "knowledge_meta", None) or {})
+    known_allergens = [str(a).strip() for a in (dish.allergens or km.get("known_allergens") or []) if str(a).strip()]
+    ingredients = [str(i).strip() for i in (dish.ingredients or []) if str(i).strip()]
+    verified_free = [str(x).strip().lower() for x in (km.get("verified_allergen_free") or []) if str(x).strip()]
+    unknown_allergens = list(km.get("unknown_allergens") or [])
+    cross_contam = str(km.get("cross_contamination") or "unknown").strip()
+
+    blob = " ".join(known_allergens + ingredients).lower()
+    req_list = [str(a).strip().lower() for a in (requested_allergies or []) if str(a).strip()]
+
+    verified_present: list[str] = []
+    verified_absent: list[str] = []
+    unknown_info: list[str] = []
+
+    for req in req_list:
+        terms = _ALLERGEN_SYNONYMS.get(req, (req,))
+        if any(t in blob for t in terms):
+            verified_present.append(req)
+        elif req in verified_free or f"{req}-free" in verified_free:
+            verified_absent.append(req)
+        else:
+            unknown_info.append(req)
+
+    cc_unknown = cross_contam.lower() in ("", "unknown", "unverified", "not_documented")
+    if not known_allergens and not ingredients:
+        unknown_info.extend([r for r in req_list if r not in unknown_info])
+
+    return {
+        "dish_id": dish.id,
+        "dish_name": dish.name,
+        "known_allergens": known_allergens,
+        "verified_present": verified_present,
+        "verified_absent": verified_absent,
+        "unknown_allergen_info": unknown_info,
+        "unknown_allergens_list": unknown_allergens,
+        "cross_contamination_status": cross_contam,
+        "unknown_cross_contamination": cc_unknown,
+        "safe_to_exclude": bool(verified_present),
+        "is_verified_safe": bool(req_list) and not verified_present and not unknown_info and not cc_unknown,
+    }
+
+
+def filter_by_budget_and_diet_tool(
+    db: Session,
+    snap: dict[str, Any],
+    food_preference: str | None = None,
+    dietary_restrictions: list[str] | None = None,
+    allergy_restrictions: list[str] | None = None,
+    budget_min: float | None = None,
+    budget_max: float | None = None,
+    spice_preference: str | None = None,
+    meal_category: str | None = None,
+    cuisine: str | None = None,
+    avoid_ingredients: list[str] | None = None,
+    available_only: bool = True,
+) -> dict[str, Any]:
+    """Tool 2: Apply strict database/service-layer dietary, allergen, spice, and budget filters."""
+    fp = (food_preference or "").strip().lower()
+    is_veg: bool | None = None
+    strict_diet = False
+    if fp in ("vegetarian", "veg", "vegan", "pure_veg", "pure veg"):
+        is_veg = True
+        strict_diet = True
+    elif fp in ("non_vegetarian", "non-vegetarian", "non_veg", "non-veg"):
+        is_veg = False
+
+    base = menu_search_tool(
+        db=db,
+        snap=snap,
+        is_veg=is_veg,
+        strict_dietary_filter=strict_diet,
+        dietary_preference=fp or None,
+        spice_max=spice_preference,
+        budget_min=budget_min,
+        budget_max=budget_max,
+        meal_type=meal_category,
+        cuisine=cuisine,
+        avoid_ingredients=avoid_ingredients,
+        available_only=available_only,
+    )
+
+    dish_map: dict[str, Dish] = snap["dish_map"]
+    allergies = list(allergy_restrictions or [])
+    restrictions = [str(r).strip().lower() for r in (dietary_restrictions or []) if str(r).strip()]
+
+    filtered_dishes: list[dict[str, Any]] = []
+    excluded_allergen_dishes: list[str] = []
+    disclosures: list[str] = []
+
+    for card in base["dishes"]:
+        d = dish_map.get(card["id"])
+        if not d:
+            continue
+        if "vegan" in restrictions and (getattr(d, "dietary_classification", "") or "").lower() != "vegan":
+            continue
+        if allergies:
+            eval_res = evaluate_dish_allergen_safety(d, allergies)
+            if eval_res["safe_to_exclude"]:
+                excluded_allergen_dishes.append(d.name)
+                continue
+            card = dict(card)
+            card["allergen_safety"] = eval_res
+            if eval_res["unknown_allergen_info"]:
+                disclosures.append(
+                    f"{d.name}: allergen info for {', '.join(eval_res['unknown_allergen_info'])} is not explicitly certified allergen-free."
+                )
+            if eval_res["unknown_cross_contamination"]:
+                disclosures.append(
+                    f"{d.name}: cross-contamination status is unknown; please verify with staff."
+                )
+        filtered_dishes.append(card)
+
+    return {
+        "tool": "filter_by_budget_and_diet",
+        "restaurant_id": snap["rest"].id,
+        "count": len(filtered_dishes),
+        "dishes": filtered_dishes,
+        "excluded_for_allergens": excluded_allergen_dishes,
+        "safety_disclosures": list(dict.fromkeys(disclosures))[:6],
+    }
+
+
+def calculate_cart_total_tool(
+    db: Session,
+    snap: dict[str, Any],
+    items: list[dict[str, Any]],
+    people: int = 1,
+) -> dict[str, Any]:
+    """Tool 7: Calculate authoritative subtotal, tax, packaging fee, and grand total using Restaurant pricing."""
+    rest: Restaurant = snap["rest"]
+    dish_map: dict[str, Dish] = snap["dish_map"]
+
+    subtotal = Decimal("0.00")
+    line_items: list[dict[str, Any]] = []
+    unavailable_items: list[str] = []
+
+    for entry in items:
+        dish_id = str(entry.get("dish_id") or entry.get("id") or "").strip()
+        qty = max(1, int(entry.get("quantity") or 1))
+        dish = dish_map.get(dish_id)
+        if not dish:
+            continue
+        if not dish.is_available:
+            unavailable_items.append(dish.name)
+        unit_price = Decimal(str(dish.price)).quantize(Decimal("0.01"))
+        line_total = (unit_price * qty).quantize(Decimal("0.01"))
+        subtotal += line_total
+        line_items.append(
+            {
+                "dish_id": dish.id,
+                "dish_name": dish.name,
+                "quantity": qty,
+                "unit_price": float(unit_price),
+                "line_total": float(line_total),
+                "is_available": bool(dish.is_available),
+                "is_veg": bool(dish.is_veg),
+                "image_url": dish.image_url,
+                "spice_level": dish.spice_level,
+            }
+        )
+
+    tax_rate = Decimal(str(rest.tax_rate or Decimal("0.00")))
+    tax_amount = (subtotal * tax_rate).quantize(Decimal("0.01"))
+    packaging_fee = Decimal(str(rest.packaging_fee or Decimal("0.00"))).quantize(Decimal("0.01")) if subtotal > 0 else Decimal("0.00")
+    total_amount = (subtotal + tax_amount + packaging_fee).quantize(Decimal("0.01"))
+
+    return {
+        "tool": "calculate_cart_total",
+        "restaurant_id": rest.id,
+        "currency_symbol": rest.currency_symbol or "₹",
+        "people": max(1, int(people or 1)),
+        "items": line_items,
+        "subtotal": float(subtotal),
+        "tax_rate": float(tax_rate),
+        "tax_amount": float(tax_amount),
+        "packaging_fee": float(packaging_fee),
+        "total_amount": float(total_amount),
+        "unavailable_items": unavailable_items,
+    }
+
+
+def get_cart_tool(
+    db: Session,
+    snap: dict[str, Any],
+    session: SmartDiningSession,
+) -> dict[str, Any]:
+    """Tool 9: Retrieve the authenticated session's persistent cart with live database totals."""
+    raw_items = list(session.cart_items or [])
+    totals = calculate_cart_total_tool(db, snap, raw_items)
+    return {
+        "tool": "get_cart",
+        "session_id": session.id,
+        **totals,
+    }
+
+
+def add_to_cart_tool(
+    db: Session,
+    snap: dict[str, Any],
+    session: SmartDiningSession,
+    items: list[dict[str, Any]],
+    confirmed: bool = False,
+    idempotency_key: str | None = None,
+    replace_existing: bool = False,
+) -> dict[str, Any]:
+    """Tool 8: Add confirmed dishes to the session cart with idempotency and live availability/price validation."""
+    if not confirmed:
+        return {
+            "tool": "add_to_cart",
+            "added": False,
+            "requires_confirmation": True,
+            "message": "Explicit customer confirmation is required before modifying your cart.",
+            **get_cart_tool(db, snap, session),
+        }
+
+    prefs = dict(session.preferences or {})
+    seen_keys = list(prefs.get("_cart_idempotency_keys") or [])
+    if idempotency_key and idempotency_key in seen_keys:
+        cart_state = get_cart_tool(db, snap, session)
+        return {
+            "tool": "add_to_cart",
+            "added": True,
+            "idempotent_replay": True,
+            "message": "These confirmed items were already added to your cart.",
+            **cart_state,
+        }
+
+    dish_map: dict[str, Dish] = snap["dish_map"]
+    for entry in items:
+        did = str(entry.get("dish_id") or entry.get("id") or "").strip()
+        dish = dish_map.get(did)
+        if not dish:
+            return {"tool": "add_to_cart", "added": False, "error": f"Dish '{did}' was not found on this restaurant's menu."}
+        if not dish.is_available:
+            return {"tool": "add_to_cart", "added": False, "error": f"'{dish.name}' is currently unavailable and cannot be added."}
+
+    existing_map: dict[str, int] = {}
+    if not replace_existing:
+        for cur in list(session.cart_items or []):
+            cid = str(cur.get("dish_id") or "").strip()
+            if cid and cid in dish_map:
+                existing_map[cid] = existing_map.get(cid, 0) + max(1, int(cur.get("quantity") or 1))
+
+    for entry in items:
+        did = str(entry.get("dish_id") or entry.get("id") or "").strip()
+        qty = max(1, int(entry.get("quantity") or 1))
+        if did in dish_map:
+            existing_map[did] = existing_map.get(did, 0) + qty
+
+    new_cart = [{"dish_id": did, "quantity": q} for did, q in existing_map.items()]
+    session.cart_items = new_cart
+    session.pending_confirmation = False
+    if idempotency_key:
+        seen_keys.append(idempotency_key)
+        prefs["_cart_idempotency_keys"] = seen_keys[-25:]
+        session.preferences = prefs
+    db.commit()
+    db.refresh(session)
+
+    cart_state = get_cart_tool(db, snap, session)
+    return {
+        "tool": "add_to_cart",
+        "added": True,
+        "idempotent_replay": False,
+        "message": "Confirmed dishes added to your cart.",
+        **cart_state,
+    }
+
+
+def update_cart_tool(
+    db: Session,
+    snap: dict[str, Any],
+    session: SmartDiningSession,
+    action: str,
+    dish_id: str | None = None,
+    quantity: int = 1,
+    replacement_dish_id: str | None = None,
+    confirmed: bool = True,
+) -> dict[str, Any]:
+    """Tool 10: Modify existing session cart items (increment, decrement, set_qty, remove, replace, clear)."""
+    if not confirmed:
+        return {
+            "tool": "update_cart",
+            "updated": False,
+            "requires_confirmation": True,
+            **get_cart_tool(db, snap, session),
+        }
+
+    dish_map: dict[str, Dish] = snap["dish_map"]
+    cart_map: dict[str, int] = {}
+    for cur in list(session.cart_items or []):
+        cid = str(cur.get("dish_id") or "").strip()
+        if cid:
+            cart_map[cid] = max(1, int(cur.get("quantity") or 1))
+
+    act = (action or "").strip().lower()
+    if act == "clear":
+        cart_map.clear()
+    elif act == "remove" and dish_id:
+        cart_map.pop(dish_id, None)
+    elif act == "increment" and dish_id and dish_id in dish_map and dish_map[dish_id].is_available:
+        cart_map[dish_id] = cart_map.get(dish_id, 0) + max(1, quantity)
+    elif act == "decrement" and dish_id and dish_id in cart_map:
+        new_q = cart_map[dish_id] - max(1, quantity)
+        if new_q <= 0:
+            cart_map.pop(dish_id, None)
+        else:
+            cart_map[dish_id] = new_q
+    elif act == "set_qty" and dish_id and dish_id in dish_map:
+        if quantity <= 0:
+            cart_map.pop(dish_id, None)
+        elif dish_map[dish_id].is_available:
+            cart_map[dish_id] = quantity
+    elif act == "replace" and dish_id and replacement_dish_id and replacement_dish_id in dish_map:
+        rep_dish = dish_map[replacement_dish_id]
+        if not rep_dish.is_available:
+            return {"tool": "update_cart", "updated": False, "error": f"'{rep_dish.name}' is currently unavailable."}
+        old_qty = cart_map.pop(dish_id, max(1, quantity))
+        cart_map[replacement_dish_id] = cart_map.get(replacement_dish_id, 0) + old_qty
+
+    session.cart_items = [{"dish_id": did, "quantity": q} for did, q in cart_map.items()]
+    db.commit()
+    db.refresh(session)
+    return {
+        "tool": "update_cart",
+        "updated": True,
+        **get_cart_tool(db, snap, session),
+    }
+
+
+def get_order_status_tool(
+    db: Session,
+    snap: dict[str, Any],
+    session: SmartDiningSession,
+    order_id: str | None = None,
+) -> dict[str, Any]:
+    """Tool 11: Retrieve order status strictly scoped to this restaurant and session's confirmed orders."""
+    rest: Restaurant = snap["rest"]
+    allowed_ids = set(str(x) for x in (session.confirmed_order_ids or []))
+    target_id = (order_id or "").strip()
+
+    if target_id:
+        if allowed_ids and target_id not in allowed_ids:
+            return {
+                "tool": "get_order_status",
+                "found": False,
+                "orders": [],
+                "message": "That order ID is not linked to your current dining session.",
+            }
+        order = (
+            db.query(Order)
+            .filter(Order.id == target_id, Order.restaurant_id == rest.id)
+            .first()
+        )
+        orders = [order] if order else []
+    elif allowed_ids:
+        orders = (
+            db.query(Order)
+            .filter(Order.restaurant_id == rest.id, Order.id.in_(list(allowed_ids)))
+            .order_by(Order.created_at.desc())
+            .all()
+        )
+    else:
+        orders = []
+
+    return {
+        "tool": "get_order_status",
+        "found": bool(orders),
+        "orders": [
+            {
+                "order_id": o.id,
+                "order_status": o.status,
+                "payment_status": o.payment_status,
+                "total_amount": float(o.total_amount),
+                "table_number": o.table_number,
+                "created_at": o.created_at.isoformat() if o.created_at else None,
+            }
+            for o in orders
+        ],
+    }

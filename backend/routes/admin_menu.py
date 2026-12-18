@@ -12,8 +12,9 @@ from backend.audit import record_audit
 from backend.auth import require_permissions
 from backend.config import settings
 from backend.database import get_db
-from backend.models import AdminUser, Category, Dish, DishReview, OrderItem
-from backend.services.rag_service import invalidate_rag_cache
+from backend.models import AdminUser, Category, Dish, DishEvidence, DishReview, OrderItem
+from backend.services.knowledge_builder import build_completeness_report, enrich_and_sync_knowledge
+from backend.services.rag_service import invalidate_rag_cache, sync_live_restaurant_chunks
 from backend.schemas import (
     AvailabilityPatch,
     CategoryCreate,
@@ -494,3 +495,76 @@ def delete_admin_category(
     )
     db.commit()
     return {"ok": True, "archived_id": cat.id}
+
+
+# ---------------------------------------------------------------------------
+# Knowledge Base Completeness, Evidence Management & Re-Indexing
+# ---------------------------------------------------------------------------
+@router.get("/knowledge/completeness")
+def get_knowledge_completeness(
+    user: AdminUser = Depends(require_permissions("menu.read")),
+    db: Session = Depends(get_db),
+):
+    return build_completeness_report(db, restaurant_id=user.restaurant_id)
+
+
+@router.post("/knowledge/reindex")
+def reindex_knowledge_base(
+    user: AdminUser = Depends(require_permissions("menu.write")),
+    db: Session = Depends(get_db),
+):
+    stats = enrich_and_sync_knowledge(db, restaurant_id=user.restaurant_id)
+    invalidate_rag_cache(user.restaurant_id)
+    vectors = sync_live_restaurant_chunks(db, user.restaurant_id, force=True)
+    report = build_completeness_report(db, restaurant_id=user.restaurant_id)
+    return {"stats": stats, "vectors_synced": vectors, "report": report}
+
+
+@router.get("/knowledge/evidence")
+def list_knowledge_evidence(
+    dish_id: str | None = Query(default=None),
+    evidence_category: str | None = Query(default=None),
+    user: AdminUser = Depends(require_permissions("menu.read")),
+    db: Session = Depends(get_db),
+):
+    q = db.query(DishEvidence).filter(DishEvidence.restaurant_id == user.restaurant_id)
+    if dish_id:
+        q = q.filter(DishEvidence.dish_id == dish_id)
+    if evidence_category:
+        q = q.filter(DishEvidence.evidence_category == evidence_category)
+    rows = q.order_by(DishEvidence.dish_name.asc(), DishEvidence.evidence_category.asc()).limit(250).all()
+    return [
+        {
+            "id": r.id,
+            "dish_id": r.dish_id,
+            "dish_name": r.dish_name,
+            "evidence_category": r.evidence_category,
+            "content": r.content,
+            "source_type": r.source_type,
+            "source_reference": r.source_reference,
+            "verification_status": r.verification_status,
+            "updated_at": r.updated_at.isoformat() if r.updated_at else None,
+        }
+        for r in rows
+    ]
+
+
+@router.put("/knowledge/evidence/{evidence_id}")
+def update_knowledge_evidence(
+    evidence_id: str,
+    payload: dict,
+    user: AdminUser = Depends(require_permissions("menu.write")),
+    db: Session = Depends(get_db),
+):
+    ev = db.query(DishEvidence).filter(DishEvidence.id == evidence_id, DishEvidence.restaurant_id == user.restaurant_id).first()
+    if not ev:
+        raise HTTPException(status_code=404, detail="Evidence record not found.")
+    if "content" in payload and str(payload["content"]).strip():
+        ev.content = str(payload["content"]).strip()
+    if "verification_status" in payload and payload["verification_status"] in (
+        "verified_restaurant", "publicly_sourced", "synthetic_demonstration", "unknown"
+    ):
+        ev.verification_status = payload["verification_status"]
+    db.commit()
+    invalidate_rag_cache(user.restaurant_id)
+    return {"id": ev.id, "verification_status": ev.verification_status, "content": ev.content}

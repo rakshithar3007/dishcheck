@@ -71,7 +71,7 @@
       introActive ||
       Boolean(
         document.querySelector(
-          "#dishDrawer.is-open, #cartDrawer.is-open, #paymentModal.is-open, #postOrderReviewView.is-open, #orderHistoryModal.is-open, #menuOverlay.is-open, #orderConfirmationView:not([hidden]), #orderTrackingView:not([hidden])"
+          "#dishDrawer.is-open, #cartDrawer.is-open, #paymentModal.is-open, #postOrderReviewView.is-open, #menuOverlay.is-open, #orderConfirmationView:not([hidden]), #orderTrackingView:not([hidden])"
         )
       );
     if (anyOpen) {
@@ -1484,7 +1484,7 @@
     });
 
     renderCart();
-    return {
+    const api = {
       enabled: true,
       addItem,
       openCart,
@@ -1492,6 +1492,29 @@
       clearCart: () => {
         items.length = 0;
         renderCart();
+      },
+      syncFromAgentCart: (agentItems) => {
+        if (!Array.isArray(agentItems)) return;
+        agentItems.forEach((it) => {
+          const id = it.dish_id || it.id;
+          if (!id) return;
+          const qty = Math.max(1, parseInt(it.quantity, 10) || 1);
+          const existing = items.find((x) => x.id === id);
+          if (existing) {
+            existing.quantity = qty;
+          } else {
+            items.push({
+              id,
+              name: it.dish_name || it.name || id,
+              image: it.image_url || it.image || FALLBACK_DISH_IMAGE,
+              price: Number(it.unit_price ?? it.price ?? 0),
+              veg: Boolean(it.is_veg ?? it.veg ?? true),
+              quantity: qty,
+            });
+          }
+        });
+        renderCart();
+        syncBadge(true);
       },
       getSummary: () => ({
         items: items.map((i) => ({ ...i })),
@@ -1501,6 +1524,8 @@
         onProceedToPayment = fn;
       },
     };
+    window.__dishcheckCart = api;
+    return api;
   }
 
   /* ------------------------------------------------------------------------
@@ -2064,6 +2089,11 @@
         isSubmitting = false;
         if (payConfirmBtn) payConfirmBtn.disabled = false;
         if (backendOrder?.confirmed) {
+          window.DishCheckAIService?.syncSessionState?.({
+            restaurant: RESTAURANT,
+            items: [],
+            orderIds: [backendOrder.order_id],
+          });
           showConfirmedOrder(backendOrder, {
             paymentMode: backendOrder.payment_mode || (demo ? "demo" : "razorpay"),
             transactionRef: backendOrder.transaction_ref,
@@ -2490,7 +2520,7 @@
       );
       const liveOrders = fetched.filter((r) => r?.ok && r.data).map((r) => r.data);
       if (!liveOrders.length) {
-        const hadNetworkFail = !connected || fetched.some((r) => !r || r.status === 0 || r.status >= 500);
+        const hadNetworkFail = !connected || fetched.some((r) => !r || r.code === "NETWORK_ERROR" || r.code === "TIMEOUT" || r.status === 0 || r.status >= 500);
         historyBody.innerHTML = hadNetworkFail
           ? `<p style="color:var(--cream-70);">Could not reach the backend for live order statuses right now.</p>`
           : `<p style="color:var(--cream-70);">No orders from this browser match the current database yet.</p>`;

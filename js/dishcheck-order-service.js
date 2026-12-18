@@ -28,12 +28,10 @@
     );
   }
 
-  async function ensureBackendConnection() {
-    if (isBackendConfigured()) return true;
-    const base = (DISHCHECK_API_CONFIG.baseUrl || "").replace(/\/$/, "");
+  async function _probeHealth(base) {
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3000);
+      const timer = setTimeout(() => controller.abort(), 12000);
       const res = await fetch(`${base}${DISHCHECK_API_CONFIG.healthEndpoint}`, {
         cache: "no-store",
         signal: controller.signal,
@@ -41,14 +39,32 @@
       clearTimeout(timer);
       if (!res.ok) return false;
       const data = await res.json().catch(() => null);
-      if (data && data.status === "ok") {
-        sameOriginDetected = true;
-        return true;
-      }
-      return false;
+      return Boolean(data && data.status === "ok");
     } catch (_) {
       return false;
     }
+  }
+
+  async function ensureBackendConnection() {
+    if (isBackendConfigured()) return true;
+    const base = (DISHCHECK_API_CONFIG.baseUrl || "").replace(/\/$/, "");
+    if (await _probeHealth(base)) {
+      sameOriginDetected = true;
+      return true;
+    }
+    const host = global.location?.hostname || "";
+    if ((host === "localhost" || host === "127.0.0.1" || global.location?.protocol === "file:") && !base) {
+      const localApi = "http://127.0.0.1:8000";
+      if (await _probeHealth(localApi)) {
+        DISHCHECK_API_CONFIG.baseUrl = localApi;
+        if (global.DISHCHECK_AI_CONFIG && !global.DISHCHECK_AI_CONFIG.baseUrl) {
+          global.DISHCHECK_AI_CONFIG.baseUrl = localApi;
+        }
+        sameOriginDetected = true;
+        return true;
+      }
+    }
+    return false;
   }
 
   function setPaymentMode(mode) {
@@ -79,6 +95,9 @@
   }
 
   async function requestJson(path, options = {}) {
+    if (!isBackendConfigured()) {
+      await ensureBackendConnection();
+    }
     if (!isBackendConfigured()) {
       return {
         ok: false,

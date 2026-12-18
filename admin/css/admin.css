@@ -915,3 +915,34 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  .admin-main {
+    padding: 14px 12px;
+  }
+
+  .admin-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head,
+  .toolbar,
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .adm-table {
+    min-width: 580px;
+  }
+}

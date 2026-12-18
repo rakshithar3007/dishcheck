@@ -255,6 +255,53 @@
     });
   }
 
+  async function confirmProposedMeal({ restaurant, idempotencyKey = null } = {}) {
+    if (!smartDiningSessionId) {
+      return { status: "error", notice: "No active dining session found." };
+    }
+    try {
+      const baseUrl = (DISHCHECK_AI_CONFIG.baseUrl || global.DISHCHECK_API_CONFIG?.baseUrl || "").trim().replace(/\/$/, "");
+      const res = await fetch(`${baseUrl}/api/agent/confirm-meal`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          restaurant_id: restaurant?.id || null,
+          restaurant_slug: restaurant?.slug || "mr-biriyaniwala",
+          session_id: smartDiningSessionId,
+          idempotency_key: idempotencyKey,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return { status: "error", notice: data.detail || "Unable to confirm meal." };
+      return { status: "success", ...data };
+    } catch (_) {
+      return { status: "error", notice: "Unable to confirm meal right now." };
+    }
+  }
+
+  async function syncSessionState({ restaurant, items = null, orderIds = null } = {}) {
+    try {
+      const baseUrl = (DISHCHECK_AI_CONFIG.baseUrl || global.DISHCHECK_API_CONFIG?.baseUrl || "").trim().replace(/\/$/, "");
+      const res = await fetch(`${baseUrl}/api/agent/session/sync`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          restaurant_id: restaurant?.id || null,
+          restaurant_slug: restaurant?.slug || "mr-biriyaniwala",
+          session_id: smartDiningSessionId,
+          items,
+          order_ids: orderIds,
+        }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      if (data?.session_id) smartDiningSessionId = data.session_id;
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
   global.DISHCHECK_AI_CONFIG = DISHCHECK_AI_CONFIG;
   global.DishCheckAIService = {
     buildQueryPayload,
@@ -265,6 +312,8 @@
     resetSmartDining,
     submitChecklistPreferences,
     fetchViewMoreDishes,
+    confirmProposedMeal,
+    syncSessionState,
     getSmartDiningSessionId: () => smartDiningSessionId,
   };
 })(window);

@@ -40,7 +40,13 @@ def check_query_safety(question: str, has_dish_match: bool = False) -> str | Non
 
     from backend.services.rag_service import _FOOD_DOMAIN_HINTS
     words = set(re.findall(r"[a-z0-9-]+", q_lower))
-    follow_up_tokens = {"it", "that", "this", "less", "more", "mild", "milder", "spicier", "recommend", "suggest", "other", "another"}
+    follow_up_tokens = {
+        "it", "that", "this", "less", "more", "mild", "milder", "spicier",
+        "recommend", "suggest", "other", "another",
+        "order", "orders", "status", "track", "cart", "tray",
+        "confirm", "remove", "replace", "swap", "cheaper",
+        "dinner", "lunch", "breakfast", "drinks", "starter", "dessert",
+    }
     if not has_dish_match and not (words & (_FOOD_DOMAIN_HINTS | follow_up_tokens)) and len(words) >= 3:
         return OFF_TOPIC_RESPONSE
 

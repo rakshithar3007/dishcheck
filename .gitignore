@@ -22,3 +22,7 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Technical documentation package
+DISHCHECK_TECHNICAL_DOCUMENTATION/
+DISHCHECK_TECHNICAL_DOCUMENTATION/*.md
+

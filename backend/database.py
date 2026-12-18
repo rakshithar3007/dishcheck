@@ -57,10 +57,28 @@ def ensure_schema_extensions(target_engine=None) -> None:
 
     if "dishes" in table_names:
         dish_cols = {c["name"] for c in inspector.get_columns("dishes")}
-        if "dietary_classification" not in dish_cols:
-            with eng.begin() as conn:
+        with eng.begin() as conn:
+            if "dietary_classification" not in dish_cols:
                 conn.execute(text("ALTER TABLE dishes ADD COLUMN dietary_classification VARCHAR(32) NOT NULL DEFAULT 'unknown'"))
                 conn.execute(text("UPDATE dishes SET dietary_classification = CASE WHEN is_veg THEN 'vegetarian' ELSE 'non_vegetarian' END WHERE dietary_classification = 'unknown'"))
+            if "knowledge_meta" not in dish_cols:
+                col_type = "JSON" if dialect == "postgresql" else "TEXT"
+                default_val = "'{}'"
+                conn.execute(text(f"ALTER TABLE dishes ADD COLUMN knowledge_meta {col_type} NOT NULL DEFAULT {default_val}"))
+
+    if "smart_dining_sessions" in table_names:
+        sd_cols = {c["name"] for c in inspector.get_columns("smart_dining_sessions")}
+        json_type = "JSON" if dialect == "postgresql" else "TEXT"
+        bool_default = "FALSE" if dialect == "postgresql" else "0"
+        with eng.begin() as conn:
+            if "cart_items" not in sd_cols:
+                conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN cart_items {json_type} NOT NULL DEFAULT '[]'"))
+            if "proposed_meal" not in sd_cols:
+                conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN proposed_meal {json_type}"))
+            if "pending_confirmation" not in sd_cols:
+                conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN pending_confirmation BOOLEAN NOT NULL DEFAULT {bool_default}"))
+            if "confirmed_order_ids" not in sd_cols:
+                conn.execute(text(f"ALTER TABLE smart_dining_sessions ADD COLUMN confirmed_order_ids {json_type} NOT NULL DEFAULT '[]'"))
 
     if "payments" in table_names:
         cols = {c["name"] for c in inspector.get_columns("payments")}
@@ -76,6 +94,11 @@ def ensure_schema_extensions(target_engine=None) -> None:
             if "moderated_at" not in rev_cols:
                 col_type = "TIMESTAMP WITH TIME ZONE" if dialect == "postgresql" else "DATETIME"
                 conn.execute(text(f"ALTER TABLE dish_reviews ADD COLUMN moderated_at {col_type}"))
+            if "provenance" not in rev_cols:
+                conn.execute(text("ALTER TABLE dish_reviews ADD COLUMN provenance VARCHAR(40) NOT NULL DEFAULT 'verified_customer'"))
+            if "extracted_aspects" not in rev_cols:
+                col_type = "JSON" if dialect == "postgresql" else "TEXT"
+                conn.execute(text(f"ALTER TABLE dish_reviews ADD COLUMN extracted_aspects {col_type} NOT NULL DEFAULT '{{}}'"))
 
             if dialect == "postgresql":
                 for col_name in (

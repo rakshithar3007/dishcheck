@@ -123,6 +123,7 @@ class Dish(Base):
     ingredients: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     allergens: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     dietary_suitability: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    knowledge_meta: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -242,6 +243,8 @@ class DishReview(Base):
     moderated_by: Mapped[str | None] = mapped_column(String(100), nullable=True)
     moderated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     moderation_history: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    provenance: Mapped[str] = mapped_column(String(40), default="verified_customer", nullable=False)
+    extracted_aspects: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
@@ -313,5 +316,27 @@ class SmartDiningSession(Base):
     skipped_questions: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     conversation_history: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     last_recommendations: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    cart_items: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    proposed_meal: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    pending_confirmation: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    confirmed_order_ids: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class DishEvidence(Base):
+    """Structured per-dish knowledge base evidence document stored in PostgreSQL/SQLite."""
+
+    __tablename__ = "dish_evidence"
+    __table_args__ = {"extend_existing": True}
+
+    id: Mapped[str] = mapped_column(String(140), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id", ondelete="CASCADE"), nullable=False, index=True)
+    dish_name: Mapped[str] = mapped_column(String(180), nullable=False)
+    evidence_category: Mapped[str] = mapped_column(String(48), nullable=False, index=True)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    source_type: Mapped[str] = mapped_column(String(40), default="synthetic_demonstration", nullable=False)
+    source_reference: Mapped[str] = mapped_column(String(240), default="dishcheck_catalog", nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(40), default="synthetic_demonstration", nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

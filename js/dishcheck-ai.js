@@ -371,9 +371,13 @@
             role: "assistant",
             content: res.answer,
             structured: res.structured || null,
+            proposed_meal: res.proposed_meal || null,
             sources: res.sources || [],
             next_question: res.next_question || null,
           });
+          if (res.cart && Array.isArray(res.cart.items) && res.intent === "confirm_meal") {
+            global.__dishcheckCart?.syncFromAgentCart?.(res.cart.items);
+          }
           window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "speaking", answer: res.answer } }));
         } else if (res.status === "empty") {
           state.uiStatus = "empty";
@@ -440,7 +444,47 @@
       messagesList.id = "dcMessages";
       messagesList.hidden = true;
 
-      messagesList.addEventListener("click", (e) => {
+      messagesList.addEventListener("click", async (e) => {
+        const confirmBtn = e.target.closest("[data-meal-confirm]");
+        if (confirmBtn) {
+          confirmBtn.disabled = true;
+          confirmBtn.textContent = "Adding to Cart…";
+          const res = await global.DishCheckAIService?.confirmProposedMeal?.({ restaurant: state.restaurant });
+          if (res && res.status === "success" && res.added) {
+            global.__dishcheckCart?.syncFromAgentCart?.(res.cart?.items || []);
+            state.messages.push({
+              role: "assistant",
+              content: res.message || "Confirmed meal added to your cart!",
+              proposed_meal: null,
+            });
+            renderMessages({ scrollToNewAssistant: true });
+          } else {
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Confirm & Add to Cart";
+          }
+          return;
+        }
+        if (e.target.closest("[data-meal-modify]")) {
+          if (refs.input) {
+            refs.input.value = "Replace the starter with something cheaper";
+            refs.input.focus();
+          }
+          return;
+        }
+        if (e.target.closest("[data-meal-alternatives]")) {
+          if (refs.input && refs.form) {
+            refs.input.value = "Show me another option";
+            refs.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+          return;
+        }
+        if (e.target.closest("[data-meal-cancel]")) {
+          if (refs.input && refs.form) {
+            refs.input.value = "Cancel this meal plan";
+            refs.form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+          return;
+        }
         const trigger = e.target.closest("[data-open-dish]");
         if (!trigger) return;
         const dishId = trigger.getAttribute("data-open-dish");
@@ -645,6 +689,62 @@
       `;
     }
 
+    function renderProposedMealCard(plan) {
+      if (!plan || !Array.isArray(plan.items) || !plan.items.length) return "";
+      const cur = escapeHtml(plan.currency_symbol || "₹");
+      const rowsHtml = plan.items
+        .map((it) => {
+          const img = it.image_url || "/public/images/ui/dish-fallback.webp";
+          const vegBadge = it.is_veg ? "Veg" : "Non-Veg";
+          return `
+            <div style="display:flex;gap:0.65rem;align-items:flex-start;padding:0.55rem 0;border-bottom:1px solid rgba(201,130,62,0.2);">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(it.dish_name)}" width="54" height="54" style="border-radius:8px;object-fit:cover;flex-shrink:0;" onerror="this.onerror=null;this.src='/public/images/ui/dish-fallback.webp'" />
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;justify-content:space-between;gap:0.5rem;align-items:baseline;">
+                  <strong style="color:#F5EBDD;font-size:0.86rem;">${escapeHtml(it.slot_label)}: ${escapeHtml(it.dish_name)}${it.quantity > 1 ? ` ×${it.quantity}` : ""}</strong>
+                  <span class="mono" style="color:#E9A33B;font-size:0.82rem;">${cur}${Number(it.line_total).toFixed(2)}</span>
+                </div>
+                <div class="mono" style="font-size:0.7rem;color:#B8A897;margin:0.15rem 0;">${vegBadge} · ${escapeHtml(it.spice_level || "")} · ${escapeHtml(it.portion_note || "")}</div>
+                ${it.short_desc ? `<p style="margin:0.15rem 0 0;font-size:0.76rem;color:#D6C7B5;">${escapeHtml(it.short_desc)}</p>` : ""}
+                <div style="font-size:0.72rem;color:#B8A897;margin-top:0.15rem;">${escapeHtml(it.review_summary || "")}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const disclosuresHtml =
+        Array.isArray(plan.safety_disclosures) && plan.safety_disclosures.length
+          ? `<div style="margin-top:0.5rem;padding:0.45rem 0.6rem;border-radius:8px;background:rgba(233,163,59,0.1);border:1px solid rgba(233,163,59,0.35);font-size:0.74rem;color:#F5EBDD;">${plan.safety_disclosures.map((d) => escapeHtml(d)).join(" ")}</div>`
+          : "";
+
+      const remainingHtml =
+        plan.budget_remaining !== null && plan.budget_remaining !== undefined
+          ? `<span class="mono" style="color:#B8A897;font-size:0.74rem;">Budget remaining: ${cur}${Number(plan.budget_remaining).toFixed(2)}</span>`
+          : "";
+
+      return `
+        <div class="dc-meal-proposal" style="margin-top:0.65rem;background:#21150F;border:1px solid #59402B;border-radius:12px;padding:0.85rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;color:#E9A33B;">PROPOSED MEAL · ${escapeHtml(String(plan.people || 1))} GUEST(S)</span>
+            ${remainingHtml}
+          </div>
+          ${rowsHtml}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.6rem;font-size:0.82rem;color:#F5EBDD;">
+            <span>Subtotal ${cur}${Number(plan.subtotal).toFixed(2)} + Taxes &amp; Charges ${cur}${(Number(plan.tax_amount) + Number(plan.packaging_fee)).toFixed(2)}</span>
+            <strong class="mono" style="color:#E9A33B;font-size:0.92rem;">Total: ${cur}${Number(plan.total_amount).toFixed(2)}</strong>
+          </div>
+          ${disclosuresHtml}
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
+            <button type="button" class="dc-dish-card__cta mono" data-meal-confirm="1" style="background:linear-gradient(135deg,#E9A33B,#C9823E);color:#17100C;font-weight:700;border:none;border-radius:999px;padding:0.45rem 0.9rem;font-size:0.74rem;cursor:pointer;">Confirm and Add to Cart</button>
+            <button type="button" class="dc-dish-card__cta mono" data-meal-modify="1" style="border-radius:999px;padding:0.45rem 0.8rem;font-size:0.74rem;cursor:pointer;">Modify My Meal</button>
+            <button type="button" class="dc-dish-card__cta mono" data-meal-alternatives="1" style="border-radius:999px;padding:0.45rem 0.8rem;font-size:0.74rem;cursor:pointer;">Find Alternatives</button>
+            <button type="button" class="dc-dish-card__cta mono" data-meal-cancel="1" style="border-radius:999px;padding:0.45rem 0.8rem;font-size:0.74rem;cursor:pointer;">Cancel</button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderMessages(scrollOpts = {}) {
       if (!refs.statusSlot || !refs.messagesList) return;
 
@@ -683,9 +783,13 @@
             m.role === "assistant"
               ? renderStructuredAnswer(m.structured, m.content)
               : `<p>${escapeHtml(m.content)}</p>`;
+          const mealHtml = m.role === "assistant" && m.proposed_meal && Array.isArray(m.proposed_meal.items) && m.proposed_meal.items.length
+            ? renderProposedMealCard(m.proposed_meal)
+            : "";
           return `
             <div class="dc-msg dc-msg--${escapeHtml(m.role)}">
               ${bodyHtml}
+              ${mealHtml}
               ${sourcesHtml}
             </div>
           `;
