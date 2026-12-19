@@ -1,51 +1,326 @@
-restaurant_id,dish_id,dish_name,ingredient,ingredient_status,allergen_status,data_origin,is_synthetic
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,ginger,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,goat meat,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,ginger,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH002,Nizami Goat Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH003,Subz Handi Dum Biryani,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH003,Subz Handi Dum Biryani,mixed vegetables,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH003,Subz Handi Dum Biryani,onion,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH003,Subz Handi Dum Biryani,herbs,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH003,Subz Handi Dum Biryani,whole spices,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH004,Charcoal Tandoori Chicken,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH004,Charcoal Tandoori Chicken,marinade ingredients (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH005,Hand-minced Lamb Seekh Kebab,lamb,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH005,Hand-minced Lamb Seekh Kebab,seasoning (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH006,Ajwain-charred Paneer Tikka,paneer,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH006,Ajwain-charred Paneer Tikka,ajwain,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH006,Ajwain-charred Paneer Tikka,marinade ingredients (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH007,Smoked Chilli and Garlic Prawns,prawns,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH007,Smoked Chilli and Garlic Prawns,chilli,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH007,Smoked Chilli and Garlic Prawns,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH008,Old Delhi Butter Chicken,chicken,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH008,Old Delhi Butter Chicken,tomato-based sauce (typical profile; verify),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH008,Old Delhi Butter Chicken,dairy may be present - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH009,24-Hours Dal Makhani,black lentils,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH009,24-Hours Dal Makhani,kidney beans may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH009,24-Hours Dal Makhani,dairy may be present - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH010,Roasted Kadai Paneer,paneer,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH010,Roasted Kadai Paneer,bell pepper may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH010,Roasted Kadai Paneer,tomato/onion base may be included - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH011,Blistered Garlic Butter Naan,wheat flour,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH011,Blistered Garlic Butter Naan,garlic,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH011,Blistered Garlic Butter Naan,butter,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH012,Flaky Lachha Paratha,wheat flour (typical; verify),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH012,Flaky Lachha Paratha,fat/oil (unspecified),illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH013,Alphonso Mango Lassi,mango,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH013,Alphonso Mango Lassi,yoghurt/milk may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH013,Alphonso Mango Lassi,sweetener may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH014,Chilled Saffron Phirni,milk may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH014,Chilled Saffron Phirni,rice,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH014,Chilled Saffron Phirni,saffron,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
-REST001,DISH014,Chilled Saffron Phirni,sweetener may be used - verify,illustrative_or_unverified,not_verified,synthetic_profile_estimate,True
+restaurant_id,dish_id,dish_name,ingredient,ingredient_status,allergen_status,data_origin,is_synthetic,image_url
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Aged basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Bone-in chicken cuts,verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Hung yoghurt,verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Crisp fried shallots,verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Fresh mint & coriander,verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Kashmiri saffron & warm milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Clarified butter (ghee),verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,"Whole green cardamom, cloves, star anise & cinnamon",verified,none,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,Wheat flour dough seal,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Bone-in goat shoulder,verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Aged basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Hung yoghurt,verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Shahi jeera (royal caraway),verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Rosewater & saffron,verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Fried onions & mint,verified,none,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Aged basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Cauliflower florets,verified,none,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Tender jackfruit,verified,none,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Paneer (cottage cheese),verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Hung yoghurt & cashew paste,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Saffron milk & mint,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,Whole toasted spices,verified,none,dishcheck_menu,false,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Chicken leg quarters,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Hung yoghurt,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Kashmiri chilli powder,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Mustard oil,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Ginger & garlic,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Lemon juice & chaat spice,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,Red onion rings & mint chutney,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Minced lamb shoulder,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Fresh ginger & green chillies,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Coriander leaves & seeds,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Toasted cumin,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,Mint-coriander chutney,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,Fresh cottage cheese (paneer),verified,potential_allergen,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,Hung yoghurt,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,Carom seeds (ajwain),verified,none,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,Kashmiri chilli & turmeric,verified,none,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,Mustard oil,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,"Bell peppers, tomato & red onion",verified,none,dishcheck_menu,false,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,King prawns,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,Roasted garlic,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,Tellicherry black pepper,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,Curry leaves & lime,verified,none,dishcheck_menu,false,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,Boneless chicken thigh tikka,verified,none,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,Slow-simmered tomatoes,verified,none,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,White butter & fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,Cashew paste,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,Dried fenugreek leaves (kasuri methi),verified,none,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,Ginger juliennes & Kashmiri chilli,verified,none,dishcheck_menu,false,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,Whole black urad lentils,verified,none,dishcheck_menu,false,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,Red kidney beans (trace),verified,none,dishcheck_menu,false,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,Vine-ripened tomatoes,verified,none,dishcheck_menu,false,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,White butter & cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,Ginger & Kashmiri chilli,verified,none,dishcheck_menu,false,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Fresh paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Green & red bell peppers,verified,none,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Onions & tomatoes,verified,none,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Crushed coriander seeds,verified,none,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Whole dried red chillies,verified,none,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,Refined wheat flour,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,Yoghurt & milk starter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,Minced roasted garlic,verified,none,dishcheck_menu,false,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,Fresh coriander,verified,none,dishcheck_menu,false,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,flaky-malabar-parotta,Flaky Laccha Paratha,Whole-wheat flour,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/breads/laccha-paratha.webp
+mr-biriyaniwala,flaky-malabar-parotta,Flaky Laccha Paratha,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/breads/laccha-paratha.webp
+mr-biriyaniwala,flaky-malabar-parotta,Flaky Laccha Paratha,Sea salt,verified,none,dishcheck_menu,false,public/images/dishes/breads/laccha-paratha.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,House-set yoghurt,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,Alphonso mango puree,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,Green cardamom,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,Crushed pistachios,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,Saffron strands,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,Cane sugar,verified,none,dishcheck_menu,false,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,Ground basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,Whole milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,Saffron & green cardamom,verified,none,dishcheck_menu,false,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,Cane sugar,verified,none,dishcheck_menu,false,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,Slivered almonds & pistachios,verified,none,dishcheck_menu,false,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Spinach,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Green peas,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Potato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Ginger,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Coriander,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,Cashew,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,Button mushrooms,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,Paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,Hung yoghurt,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,Yellow chilli,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,Kasoori methi,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,Sweet corn,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,Cornflour,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,Spring onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,Cracked black pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,Lime,verified,none,dishcheck_menu,false,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Fermented rice batter,verified,none,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Urad dal,verified,none,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Potato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Mustard seeds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,Ghee,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,ghee-podi-idli,Ghee Podi Mini Idli,Steamed rice cakes,verified,none,dishcheck_menu,false,public/images/dishes/expanded/ghee-podi-idli.webp
+mr-biriyaniwala,ghee-podi-idli,Ghee Podi Mini Idli,Roasted lentil podi,verified,none,dishcheck_menu,false,public/images/dishes/expanded/ghee-podi-idli.webp
+mr-biriyaniwala,ghee-podi-idli,Ghee Podi Mini Idli,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/ghee-podi-idli.webp
+mr-biriyaniwala,ghee-podi-idli,Ghee Podi Mini Idli,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/ghee-podi-idli.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,Urad dal,verified,none,dishcheck_menu,false,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,Black peppercorns,verified,none,dishcheck_menu,false,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,Ginger,verified,none,dishcheck_menu,false,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,Tamarind sambar,verified,none,dishcheck_menu,false,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Fresh paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Plum tomatoes,verified,none,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Cashew paste,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,Kasoori methi,verified,none,dishcheck_menu,false,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,Baby spinach,verified,none,dishcheck_menu,false,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,Fresh paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,Roasted garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,Cumin,verified,none,dishcheck_menu,false,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,Cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Potato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Cashew,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Almond,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,Saffron,verified,none,dishcheck_menu,false,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Chickpeas,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Tomato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Anardana,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Amchoor,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,Ginger,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Bell peppers,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Dark soy,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Green chillies,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,Spring onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,Cabbage,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,Carrot,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,French beans,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,Garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,Soy sauce,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,Coriander,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,Wheat noodles,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,Cabbage,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,Carrot,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,Capsicum,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,Soy sauce,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,White pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,Long-grain rice,verified,none,dishcheck_menu,false,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,Crispy garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,French beans,verified,none,dishcheck_menu,false,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,Carrot,verified,none,dishcheck_menu,false,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,Spring onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,Aged basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,Cumin seeds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,Green peas,verified,none,dishcheck_menu,false,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,Ghee,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,Bay leaf,verified,none,dishcheck_menu,false,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,butter-tandoori-roti,Tandoori Butter Roti,Whole wheat flour,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/butter-tandoori-roti.webp
+mr-biriyaniwala,butter-tandoori-roti,Tandoori Butter Roti,Water,verified,none,dishcheck_menu,false,public/images/dishes/expanded/butter-tandoori-roti.webp
+mr-biriyaniwala,butter-tandoori-roti,Tandoori Butter Roti,Salt,verified,none,dishcheck_menu,false,public/images/dishes/expanded/butter-tandoori-roti.webp
+mr-biriyaniwala,butter-tandoori-roti,Tandoori Butter Roti,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/butter-tandoori-roti.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,Refined flour,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,Spiced potato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,Coriander,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,Anardana,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,Fermented wheat dough,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,Cheddar,verified,none,dishcheck_menu,false,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,Mozzarella,verified,none,dishcheck_menu,false,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,Green chillies,verified,none,dishcheck_menu,false,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Saffron,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Raisins,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Almonds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Cashews,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,Paneer,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,Boneless chicken,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,Garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,Yoghurt,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,Red chilli,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,Chicken breast,verified,none,dishcheck_menu,false,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,Fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,Processed cheese,verified,none,dishcheck_menu,false,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,White pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,Green cardamom,verified,none,dishcheck_menu,false,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,Chicken thigh,verified,none,dishcheck_menu,false,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,Tellicherry black pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,Shallots,verified,none,dishcheck_menu,false,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,Ghee,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Chicken tikka,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Tomato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Ginger-garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,Garam masala,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,Chicken cuts,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,Bell peppers,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,Coriander seeds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,Dry red chillies,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,Tomato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,Lamb shoulder,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,Kashmiri chilli,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,Fennel powder,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,Hung curd,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,Saffron,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Minced mutton,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Green peas,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Ginger,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Cloves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,Cinnamon,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,Boneless mutton,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,Shallots,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,Black pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,Ghee,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,River sole fillet,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,Gram flour,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,Carom seeds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,Lemon,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,Ginger-garlic,verified,none,dishcheck_menu,false,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,Sea bass,verified,none,dishcheck_menu,false,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,Coconut milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,Tamarind,verified,none,dishcheck_menu,false,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,Kashmiri chilli,verified,none,dishcheck_menu,false,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,King prawns,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,Coconut oil,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,Shallots,verified,none,dishcheck_menu,false,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,Curry leaves,verified,none,dishcheck_menu,false,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,Black pepper,verified,none,dishcheck_menu,false,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Farm eggs,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Tomato,verified,none,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Cumin,verified,none,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Coriander,verified,none,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,Turmeric,verified,none,dishcheck_menu,false,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,Aged basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,Eggs,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,Fried onions,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,Saffron milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,Mint,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,Jasmine/basmati rice,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,Chicken,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,Egg,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,Soy sauce,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,Spring onion,verified,none,dishcheck_menu,false,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),Khoya milk solids,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),Green cardamom,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),Rosewater,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),Sugar syrup,verified,none,dishcheck_menu,false,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),Pistachio,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,Chhena (cottage cheese),verified,none,dishcheck_menu,false,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,Reduced milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,Saffron,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,Almonds,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,Pistachios,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,Brioche bread,verified,none,dishcheck_menu,false,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,Saffron rabri,verified,none,dishcheck_menu,false,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,Ghee,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,Cashews,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,Pistachios,verified,none,dishcheck_menu,false,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Red carrots,verified,none,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Whole milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Clarified butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Khoya,verified,none,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Almonds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,Cashews,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,70% dark chocolate,verified,none,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,Cocoa,verified,none,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,Wheat flour,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,Cane sugar,verified,none,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,Eggs,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,Chocolate brownie,verified,none,dishcheck_menu,false,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,Walnuts,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,Vanilla ice cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,Hot fudge,verified,none,dishcheck_menu,false,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,Eggs,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,Cocoa sponge,verified,none,dishcheck_menu,false,public/images/dishes/expanded/opera-chocolate-truffle-cake.webp
+mr-biriyaniwala,opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,Dark chocolate ganache,verified,none,dishcheck_menu,false,public/images/dishes/expanded/opera-chocolate-truffle-cake.webp
+mr-biriyaniwala,opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,Fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/opera-chocolate-truffle-cake.webp
+mr-biriyaniwala,opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,Butter,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/opera-chocolate-truffle-cake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,Cream cheese,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,Heavy cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,Vanilla bean,verified,none,dishcheck_menu,false,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,Digestive biscuit,verified,none,dishcheck_menu,false,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,Berry compote,verified,none,dishcheck_menu,false,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,Whole milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/madagascar-vanilla-ice-cream.webp
+mr-biriyaniwala,madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,Fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/madagascar-vanilla-ice-cream.webp
+mr-biriyaniwala,madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,Madagascar vanilla bean,verified,none,dishcheck_menu,false,public/images/dishes/expanded/madagascar-vanilla-ice-cream.webp
+mr-biriyaniwala,madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,Sugar,verified,none,dishcheck_menu,false,public/images/dishes/expanded/madagascar-vanilla-ice-cream.webp
+mr-biriyaniwala,kesar-pista-kulfi,Matka Kesar Pista Kulfi,Reduced milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/kesar-pista-kulfi.webp
+mr-biriyaniwala,kesar-pista-kulfi,Matka Kesar Pista Kulfi,Saffron strands,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kesar-pista-kulfi.webp
+mr-biriyaniwala,kesar-pista-kulfi,Matka Kesar Pista Kulfi,Roasted pistachios,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kesar-pista-kulfi.webp
+mr-biriyaniwala,kesar-pista-kulfi,Matka Kesar Pista Kulfi,Cardamom,verified,none,dishcheck_menu,false,public/images/dishes/expanded/kesar-pista-kulfi.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,Mascarpone cheese,verified,none,dishcheck_menu,false,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,Espresso,verified,none,dishcheck_menu,false,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,Savoiardi biscuits,verified,none,dishcheck_menu,false,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,Cocoa powder,verified,none,dishcheck_menu,false,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,Cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,Puff pastry,verified,none,dishcheck_menu,false,public/images/dishes/expanded/french-butter-croissant-pastry.webp
+mr-biriyaniwala,french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,Vanilla pastry cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/french-butter-croissant-pastry.webp
+mr-biriyaniwala,french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,Toasted almonds,verified,none,dishcheck_menu,false,public/images/dishes/expanded/french-butter-croissant-pastry.webp
+mr-biriyaniwala,french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,Dark chocolate,verified,none,dishcheck_menu,false,public/images/dishes/expanded/french-butter-croissant-pastry.webp
+mr-biriyaniwala,mango-pannacotta,Alphonso Mango Panna Cotta,Fresh cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/mango-pannacotta.webp
+mr-biriyaniwala,mango-pannacotta,Alphonso Mango Panna Cotta,Alphonso mango puree,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mango-pannacotta.webp
+mr-biriyaniwala,mango-pannacotta,Alphonso Mango Panna Cotta,Vanilla,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mango-pannacotta.webp
+mr-biriyaniwala,mango-pannacotta,Alphonso Mango Panna Cotta,Agar,verified,none,dishcheck_menu,false,public/images/dishes/expanded/mango-pannacotta.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,Milk,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/royal-paan-ice-cream.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,Cream,verified,potential_allergen,dishcheck_menu,false,public/images/dishes/expanded/royal-paan-ice-cream.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,Betel leaf,verified,none,dishcheck_menu,false,public/images/dishes/expanded/royal-paan-ice-cream.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,Gulkand rose preserve,verified,none,dishcheck_menu,false,public/images/dishes/expanded/royal-paan-ice-cream.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,Candied fennel,verified,none,dishcheck_menu,false,public/images/dishes/expanded/royal-paan-ice-cream.webp

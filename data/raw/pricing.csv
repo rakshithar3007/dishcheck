@@ -1,15 +1,62 @@
-restaurant_id,dish_id,dish_name,price_inr,serving_size,price_verification_status,data_origin,last_verified,source_reference
-REST001,DISH001,Hyderabadi Chicken Dum Biryani,,Unknown,not_provided,not_available,,
-REST001,DISH002,Nizami Goat Dum Biryani,,Unknown,not_provided,not_available,,
-REST001,DISH003,Subz Handi Dum Biryani,,Unknown,not_provided,not_available,,
-REST001,DISH004,Charcoal Tandoori Chicken,,Unknown,not_provided,not_available,,
-REST001,DISH005,Hand-minced Lamb Seekh Kebab,,Unknown,not_provided,not_available,,
-REST001,DISH006,Ajwain-charred Paneer Tikka,,Unknown,not_provided,not_available,,
-REST001,DISH007,Smoked Chilli and Garlic Prawns,,Unknown,not_provided,not_available,,
-REST001,DISH008,Old Delhi Butter Chicken,,Unknown,not_provided,not_available,,
-REST001,DISH009,24-Hours Dal Makhani,,Unknown,not_provided,not_available,,
-REST001,DISH010,Roasted Kadai Paneer,,Unknown,not_provided,not_available,,
-REST001,DISH011,Blistered Garlic Butter Naan,,Unknown,not_provided,not_available,,
-REST001,DISH012,Flaky Lachha Paratha,,Unknown,not_provided,not_available,,
-REST001,DISH013,Alphonso Mango Lassi,,Unknown,not_provided,not_available,,
-REST001,DISH014,Chilled Saffron Phirni,,Unknown,not_provided,not_available,,
+restaurant_id,dish_id,dish_name,price_inr,serving_size,price_verification_status,data_origin,last_verified,source_reference,image_url
+mr-biriyaniwala,hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,490.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/biryani/chicken-dum-biryani.webp
+mr-biriyaniwala,nizami-goat-dum-biryani,Nizami Goat Dum Biryani,590.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/biryani/nizami-goat-dum-biryani.webp
+mr-biriyaniwala,subz-handi-dum-biryani,Subz Handi Dum Biryani,410.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/biryani/subz-handi-dum-biryani.webp
+mr-biriyaniwala,charcoal-tandoori-chicken,Charcoal Tandoori Chicken,420.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/tandoori/charcoal-tandoori-chicken.webp
+mr-biriyaniwala,hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,450.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/kebabs/lamb-seekh-kebab.webp
+mr-biriyaniwala,ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,380.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/kebabs/ajwain-paneer-tikka.webp
+mr-biriyaniwala,smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,540.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/tandoori/smoked-chilli-prawns.webp
+mr-biriyaniwala,old-delhi-butter-chicken,Old Delhi Butter Chicken,460.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/makhani/butter-chicken.webp
+mr-biriyaniwala,overnight-dal-makhani,24-Hour Dal Makhani,360.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/dal/dal-makhani.webp
+mr-biriyaniwala,kadai-paneer-capsicum,Roasted Kadai Paneer,380.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/curries/kadai-paneer.webp
+mr-biriyaniwala,blistered-garlic-naan,Blistered Garlic Butter Naan,120.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/breads/garlic-naan.webp
+mr-biriyaniwala,flaky-malabar-parotta,Flaky Laccha Paratha,110.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/breads/laccha-paratha.webp
+mr-biriyaniwala,alphonso-mango-lassi,Alphonso Mango Lassi,180.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/beverages/mango-lassi.webp
+mr-biriyaniwala,saffron-pistachio-phirni,Chilled Saffron Phirni,210.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/beverages/saffron-phirni.webp
+mr-biriyaniwala,crispy-hara-bhara-kebab,Hara Bhara Kebab,240.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/crispy-hara-bhara-kebab.webp
+mr-biriyaniwala,tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,290.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/tandoori-stuffed-mushroom.webp
+mr-biriyaniwala,crispy-corn-pepper,Crispy Corn & Pepper,220.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/crispy-corn-pepper.webp
+mr-biriyaniwala,masala-dosa-classic,Classic Mysore Masala Dosa,190.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/masala-dosa-classic.webp
+mr-biriyaniwala,ghee-podi-idli,Ghee Podi Mini Idli,170.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/ghee-podi-idli.webp
+mr-biriyaniwala,medu-vada-sambar,Crisp Medu Vada & Sambar,160.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/medu-vada-sambar.webp
+mr-biriyaniwala,paneer-butter-masala,Paneer Butter Masala,360.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/paneer-butter-masala.webp
+mr-biriyaniwala,palak-paneer-lahsuni,Lahsuni Palak Paneer,340.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/palak-paneer-lahsuni.webp
+mr-biriyaniwala,malai-kofta-royal,Shahi Malai Kofta,370.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/malai-kofta-royal.webp
+mr-biriyaniwala,chana-masala-pindi,Pindi Chana Masala,260.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/chana-masala-pindi.webp
+mr-biriyaniwala,chilli-paneer-dry,Wok-Tossed Chilli Paneer,310.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/chilli-paneer-dry.webp
+mr-biriyaniwala,veg-manchurian-gravy,Veg Manchurian,270.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/veg-manchurian-gravy.webp
+mr-biriyaniwala,veg-hakka-noodles,Street-Style Veg Hakka Noodles,240.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/veg-hakka-noodles.webp
+mr-biriyaniwala,burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,230.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/burnt-garlic-veg-fried-rice.webp
+mr-biriyaniwala,jeera-peas-pulao,Subz Jeera Pulao,210.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/jeera-peas-pulao.webp
+mr-biriyaniwala,butter-tandoori-roti,Tandoori Butter Roti,55.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/butter-tandoori-roti.webp
+mr-biriyaniwala,amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,130.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/amritsari-aloo-kulcha.webp
+mr-biriyaniwala,cheese-chilli-naan,Cheese & Green Chilli Naan,145.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/cheese-chilli-naan.webp
+mr-biriyaniwala,kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,320.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/kashmiri-veg-dum-pulao.webp
+mr-biriyaniwala,chicken-65-hyderabadi,Hyderabadi Chicken 65,340.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/chicken-65-hyderabadi.webp
+mr-biriyaniwala,murgh-malai-tikka,Murgh Malai Kebab,380.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/murgh-malai-tikka.webp
+mr-biriyaniwala,pepper-chicken-roast,Guntur Pepper Chicken,360.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/pepper-chicken-roast.webp
+mr-biriyaniwala,chicken-tikka-masala,Charred Chicken Tikka Masala,440.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/chicken-tikka-masala.webp
+mr-biriyaniwala,kadai-chicken-classic,Desi Kadai Chicken,420.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/kadai-chicken-classic.webp
+mr-biriyaniwala,hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,540.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/hyderabadi-mutton-rogan-josh.webp
+mr-biriyaniwala,mutton-keema-matar,Dhaba Mutton Keema Matar,490.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/mutton-keema-matar.webp
+mr-biriyaniwala,tawa-mutton-pepper,Tawa Mutton Roast,530.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/tawa-mutton-pepper.webp
+mr-biriyaniwala,amritsari-fish-tikka,Ajwain Amritsari Fish Fry,430.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/amritsari-fish-tikka.webp
+mr-biriyaniwala,goan-fish-curry,Coastal Coconut Fish Curry,480.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/goan-fish-curry.webp
+mr-biriyaniwala,malabar-prawn-moilee,Malabar Prawn Roast,520.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/malabar-prawn-moilee.webp
+mr-biriyaniwala,dhaba-egg-curry,Dhaba Masala Egg Curry,240.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/dhaba-egg-curry.webp
+mr-biriyaniwala,hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,310.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/hyderabadi-egg-biryani.webp
+mr-biriyaniwala,chicken-fried-rice,Wok Chicken Fried Rice,290.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/chicken-fried-rice.webp
+mr-biriyaniwala,hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),150.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/hot-gulab-jamun.webp
+mr-biriyaniwala,kesar-rasmalai,Chilled Kesar Rasmalai,190.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/kesar-rasmalai.webp
+mr-biriyaniwala,shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,210.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/shahi-tukda-hyderabadi.webp
+mr-biriyaniwala,gajar-ka-halwa,Warm Gajar Ka Halwa,185.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/gajar-ka-halwa.webp
+mr-biriyaniwala,belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,220.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/belgian-chocolate-brownie.webp
+mr-biriyaniwala,sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,280.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/sizzling-brownie-sundae.webp
+mr-biriyaniwala,opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,240.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/opera-chocolate-truffle-cake.webp
+mr-biriyaniwala,biscoff-baked-cheesecake,Classic New York Baked Cheesecake,275.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/biscoff-baked-cheesecake.webp
+mr-biriyaniwala,madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,140.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/madagascar-vanilla-ice-cream.webp
+mr-biriyaniwala,kesar-pista-kulfi,Matka Kesar Pista Kulfi,175.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/kesar-pista-kulfi.webp
+mr-biriyaniwala,classic-tiramisu-cup,Espresso Mascarpone Tiramisu,260.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/classic-tiramisu-cup.webp
+mr-biriyaniwala,french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,230.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/french-butter-croissant-pastry.webp
+mr-biriyaniwala,mango-pannacotta,Alphonso Mango Panna Cotta,210.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/mango-pannacotta.webp
+mr-biriyaniwala,royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,165.00,1 portion,verified,dishcheck_menu,2026-12-19,backend/seed.py,public/images/dishes/expanded/royal-paan-ice-cream.webp
