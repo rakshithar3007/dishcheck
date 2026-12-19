@@ -347,14 +347,22 @@ def _run_orchestrator_turn(db: Session, snap: dict[str, Any], state_in: SmartDin
             }
 
         # Direct dish follow-up (ingredients, allergens, reviews, spice, price)
-        if matched_dish is not None and (
+        followup_dish_id = matched_dish.id if matched_dish is not None else None
+        if (
+            followup_dish_id is None
+            and (state.get("last_recommendations") or [])
+            and any(k in q.lower() for k in ("this dish", "that dish", "is it good", "is this good", "worth it"))
+        ):
+            followup_dish_id = state["last_recommendations"][0]
+
+        if followup_dish_id is not None and (
             intent in ("allergen", "ingredients", "reviews", "spice", "price", "preparation")
             or any(k in q.lower() for k in ("good", "how is", "worth it"))
         ):
             return {
                 **state,
                 "preferences": prefs,
-                "selected_dish_id": matched_dish.id,
+                "selected_dish_id": followup_dish_id,
                 "route": "dish_followup",
             }
 

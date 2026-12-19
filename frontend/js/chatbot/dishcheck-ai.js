@@ -20,7 +20,7 @@
       invitationDismissed: false,
       orbState: "idle", // 'idle' | 'hover' | 'active' | 'thinking' | 'closed'
       uiStatus: "idle", // 'idle' | 'loading' | 'success' | 'empty' | 'error'
-      smartDiningActive: true,
+      smartDiningActive: false,
       checklistCompleted: false,
       preferences: {},
       lastQuestion: "",
@@ -153,8 +153,8 @@
         <div class="dc-panel__identity">
           <span class="dc-mini-orb" aria-hidden="true"></span>
           <div>
-            <h2 class="dc-panel__title" id="dcPanelTitle">DishCheck AI</h2>
-            <p class="dc-panel__subtitle">Your food information assistant</p>
+            <h2 class="dc-panel__title" id="dcPanelTitle">DishCheck AI Waiter</h2>
+            <p class="dc-panel__subtitle"><span class="dc-status-dot" aria-hidden="true"></span><span id="dcStatusReadyText">Online · Ready</span></p>
           </div>
         </div>
         <div class="dc-panel__controls">
@@ -164,6 +164,7 @@
             <option value="hi">हिन्दी</option>
             <option value="mr">मराठी</option>
           </select>
+          <button type="button" class="dc-icon-btn" id="dcMuteBtn" aria-label="Mute or unmute voice" title="Mute / Unmute">🔊</button>
           <button type="button" class="dc-icon-btn" id="dcMinimizeBtn" aria-label="Minimise DishCheck AI" title="Minimise">
             <span aria-hidden="true">—</span>
           </button>
@@ -187,10 +188,18 @@
       const lblStyle = "display:block;font-size:0.65rem;letter-spacing:0.1em;color:#E9A33B;margin-bottom:0.35rem;";
       box.innerHTML = `
         <div class="dc-msg dc-msg--assistant" style="margin-bottom:0.75rem;">
-          <p style="margin:0;color:#F5EBDD;">Hello! Welcome to Saffron &amp; Spice. I'm DishCheck AI, your personal dining assistant. You can select your preferences below or simply ask me anything about our menu.</p>
+          <p id="dcWelcomeText" style="margin:0;color:#F5EBDD;">Hello! Welcome to Saffron &amp; Spice. I'm your AI waiter. How can I help you today?</p>
         </div>
 
-        <form id="dcChecklistForm" novalidate style="background:#21150F;border:1px solid #59402B;border-radius:12px;padding:0.85rem;">
+        <div class="dc-quick-actions" id="dcQuickActions" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
+          <button type="button" class="dc-quick-btn mono" data-qa="explore_menu">Explore Menu</button>
+          <button type="button" class="dc-quick-btn mono" data-qa="veg">Find Vegetarian Food</button>
+          <button type="button" class="dc-quick-btn mono" data-qa="mild">Find Mild Dishes</button>
+          <button type="button" class="dc-quick-btn mono" data-qa="view_cart">View My Cart</button>
+          <button type="button" class="dc-quick-btn mono" id="dcToggleChecklistBtn">Customize Preferences</button>
+        </div>
+
+        <form id="dcChecklistForm" hidden novalidate style="background:#21150F;border:1px solid #59402B;border-radius:12px;padding:0.85rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
             <span class="mono" id="dcChecklistProgress" style="font-size:0.66rem;color:#E9A33B;">PREFERENCE CHECKLIST · OPTIONAL OR QUICK START</span>
             <span class="mono" style="font-size:0.64rem;color:#B8A897;">Strict dietary filtering</span>
@@ -284,7 +293,10 @@
       form.className = "dc-composer";
       form.setAttribute("novalidate", "");
       form.innerHTML = `
+        <div id="dcVoiceHelperNote" class="dc-voice-note" hidden></div>
         <div class="dc-composer__row">
+          <button type="button" class="dc-voice-mic-btn" id="dcVoiceMicBtn" aria-label="Voice input" title="Speak">🎤</button>
+          <button type="button" class="dc-voice-stop-btn mono" id="dcVoiceStopSpeakBtn" hidden>Stop</button>
           <textarea
             rows="1"
             class="dc-composer__input"
@@ -414,17 +426,13 @@
       const contextBar = document.createElement("div");
       contextBar.className = "dc-context";
       contextBar.innerHTML = `
-        <div class="dc-context__row">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;width:100%;">
-            <span class="dc-context__label mono" id="dcContextLabel">EXPLORING</span>
-            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <button type="button" class="dc-dish-card__cta mono" id="dcSmartDiningToggle" style="font-size:0.68rem;padding:0.25rem 0.6rem;">Smart Dining Mode</button>
-              <button type="button" class="dc-dish-card__cta mono" id="dcSmartSkipBtn" hidden style="font-size:0.68rem;padding:0.25rem 0.6rem;">Skip</button>
-              <button type="button" class="dc-dish-card__cta mono" id="dcSmartResetBtn" hidden style="font-size:0.68rem;padding:0.25rem 0.6rem;">Restart</button>
-            </div>
-          </div>
-          <span class="dc-context__label mono">Exploring:</span>
+        <div class="dc-context__row" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;width:100%;">
           <strong class="dc-context__val" id="dcContextRestaurant"></strong>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button type="button" class="dc-dish-card__cta mono" id="dcSmartDiningToggle" style="font-size:0.68rem;padding:0.25rem 0.6rem;">Smart Dining Mode</button>
+            <button type="button" class="dc-dish-card__cta mono" id="dcSmartSkipBtn" hidden style="font-size:0.68rem;padding:0.25rem 0.6rem;">Skip</button>
+            <button type="button" class="dc-dish-card__cta mono" id="dcSmartResetBtn" hidden style="font-size:0.68rem;padding:0.25rem 0.6rem;">Restart</button>
+          </div>
         </div>
         <div class="dc-context__dish" id="dcContextDishRow"></div>
         <div id="dcPrefBar" hidden style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.45rem;"></div>
@@ -508,6 +516,29 @@
 
       const composer = DishCheckMessageComposer();
 
+      messagesList.addEventListener("click", (e) => {
+        const speakBtn = e.target.closest("[data-speak-idx]");
+        if (!speakBtn) return;
+        const idx = Number(speakBtn.getAttribute("data-speak-idx"));
+        const msg = Number.isInteger(idx) ? state.messages[idx] : null;
+        if (!msg?.content) return;
+        if (speakBtn.classList.contains("is-speaking")) {
+          refs.voiceCtrl?.stopSpeaking?.();
+          speakBtn.classList.remove("is-speaking");
+          speakBtn.textContent = "🔊 Listen";
+          return;
+        }
+        messagesList.querySelectorAll(".dc-msg__speak-btn.is-speaking").forEach((b) => {
+          b.classList.remove("is-speaking");
+          b.textContent = "🔊 Listen";
+        });
+        const started = refs.voiceCtrl?.speak?.(msg.content, { force: true });
+        if (started) {
+          speakBtn.classList.add("is-speaking");
+          speakBtn.textContent = "⏹ Stop";
+        }
+      });
+
       panel.appendChild(header);
       panel.appendChild(contextBar);
       panel.appendChild(body);
@@ -525,15 +556,193 @@
       refs.form = composer;
       refs.body = body;
 
+      const micBtn = composer.querySelector("#dcVoiceMicBtn");
+      const stopSpeakBtn = composer.querySelector("#dcVoiceStopSpeakBtn");
+      const voiceNoteEl = composer.querySelector("#dcVoiceHelperNote");
+      const muteBtn = header.querySelector("#dcMuteBtn");
+
+      const showVoiceNote = (msg) => {
+        if (!voiceNoteEl) return;
+        if (msg) {
+          voiceNoteEl.textContent = msg;
+          voiceNoteEl.hidden = false;
+        } else {
+          voiceNoteEl.textContent = "";
+          voiceNoteEl.hidden = true;
+        }
+      };
+
+      const voiceCtrl = global.DishCheckVoiceAssistant?.createPanelVoiceController?.({
+        onTranscript: (text) => {
+          const nav = global.DishCheckVoiceAssistant?.executeVoiceNavigation?.(text);
+          if (nav?.handled) {
+            state.messages.push({ role: "user", content: text });
+            state.messages.push({ role: "assistant", content: nav.message });
+            renderMessages({ scrollToNewAssistant: true });
+            voiceCtrl?.speak?.(nav.message);
+            return;
+          }
+          if (refs.input) refs.input.value = text;
+          state.inputChannel = "voice";
+          state.voiceReplyPending = true;
+          refs.form?.dispatchEvent(new Event("submit", { cancelable: true }));
+        },
+        onStatusChange: (status) => {
+          if (micBtn) {
+            micBtn.classList.toggle("is-listening", status === "listening");
+          }
+          if (status === "listening") {
+            const t = (k, fb) => global.DishCheckI18n?.t?.(k, fb) || fb;
+            showVoiceNote(t("voice.listening", "Listening..."));
+          } else if (status === "idle" && voiceCtrl?.isSupported) {
+            showVoiceNote("");
+          }
+        },
+        onSpeakChange: (isSpeaking) => {
+          if (stopSpeakBtn) stopSpeakBtn.hidden = !isSpeaking;
+          if (!isSpeaking) {
+            messagesList.querySelectorAll(".dc-msg__speak-btn.is-speaking").forEach((b) => {
+              b.classList.remove("is-speaking");
+              b.textContent = "🔊 Listen";
+            });
+          }
+        },
+        onNote: (msg) => showVoiceNote(msg),
+      });
+
+      if (voiceCtrl) {
+        refs.voiceCtrl = voiceCtrl;
+        if (muteBtn) {
+          const mutedNow = Boolean(voiceCtrl.isMuted?.());
+          muteBtn.textContent = mutedNow ? "🔇" : "🔊";
+          muteBtn.setAttribute("aria-pressed", String(mutedNow));
+        }
+        if (!voiceCtrl.isSupported && micBtn) {
+          const t = (k, fb) => global.DishCheckI18n?.t?.(k, fb) || fb;
+          micBtn.classList.add("is-unsupported");
+          micBtn.setAttribute("aria-disabled", "true");
+          showVoiceNote(t("voice.unsupported", "Voice input isn't supported in this browser — type your question anytime."));
+        }
+        micBtn?.addEventListener("click", () => {
+          if (!voiceCtrl.isSupported) {
+            const t = (k, fb) => global.DishCheckI18n?.t?.(k, fb) || fb;
+            showVoiceNote(t("voice.unsupported", "Voice input isn't supported in this browser — type your question anytime."));
+            return;
+          }
+          if (voiceCtrl.isListening) {
+            voiceCtrl.stopMic();
+          } else {
+            voiceCtrl.startMic();
+          }
+        });
+        stopSpeakBtn?.addEventListener("click", () => {
+          voiceCtrl.stopSpeaking();
+        });
+        muteBtn?.addEventListener("click", () => {
+          const nextMuted = !Boolean(voiceCtrl.isMuted?.());
+          voiceCtrl.setMuted(nextMuted);
+          muteBtn.textContent = nextMuted ? "🔇" : "🔊";
+          muteBtn.setAttribute("aria-pressed", String(nextMuted));
+        });
+      }
+
+      window.addEventListener("dishcheck:ai-state", (e) => {
+        if (e.detail?.fromTTS) return;
+        if (e.detail?.status === "speaking" && e.detail?.answer) {
+          const shouldSpeak = state.voiceReplyPending || !Boolean(voiceCtrl?.isMuted?.());
+          state.voiceReplyPending = false;
+          if (shouldSpeak) {
+            voiceCtrl?.speak?.(e.detail.answer);
+          }
+        }
+      });
+
+      const toggleChecklistBtn = welcome.querySelector("#dcToggleChecklistBtn");
+      const checklistFormEl = welcome.querySelector("#dcChecklistForm");
+      toggleChecklistBtn?.addEventListener("click", () => {
+        if (!checklistFormEl) return;
+        checklistFormEl.hidden = !checklistFormEl.hidden;
+        if (!checklistFormEl.hidden) {
+          checklistFormEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      const quickActions = welcome.querySelector("#dcQuickActions");
+      const quickPrompts = {
+        veg: "Show me vegetarian dishes on this menu",
+        mild: "What are the mildest dishes for spice-sensitive guests?",
+        ingredients: "Tell me about the key ingredients and allergens in your signature dishes.",
+        recommend: "Recommend your best dishes for me",
+      };
+      quickActions?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-qa]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-qa");
+        if (action === "explore_menu") {
+          header.querySelector("#dcCloseBtn")?.click();
+          document.getElementById("menu")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        if (action === "view_cart") {
+          header.querySelector("#dcCloseBtn")?.click();
+          const cartBtn = document.getElementById("openCartBtn") || document.querySelector("[data-open-cart]");
+          if (cartBtn) cartBtn.click();
+          else global.__dishcheckCart?.openCart?.();
+          return;
+        }
+        if (action === "recommend") {
+          const checklistCard = welcome.querySelector("#dcChecklistCard");
+          if (checklistCard && !checklistCard.hidden) {
+            checklistCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            return;
+          }
+        }
+        const promptText = quickPrompts[action];
+        if (promptText && refs.input) {
+          state.inputChannel = "text";
+          state.voiceReplyPending = false;
+          refs.input.value = promptText;
+          refs.form?.dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+      });
+
       window.addEventListener("dishcheck:language-changed", () => {
         const t = (k, fb) => global.DishCheckI18n?.t?.(k, fb) || fb;
         if (refs.input) refs.input.setAttribute("placeholder", t("ai.inputPlaceholder", "Ask about ingredients, spice level, reviews..."));
+        const titleEl = header.querySelector("#dcPanelTitle");
+        if (titleEl) titleEl.textContent = t("ai.title", "DishCheck AI");
         const subEl = header.querySelector(".dc-panel__subtitle");
         if (subEl) subEl.textContent = t("ai.subtitle", "Your food information assistant");
-        const welcomeP = welcome.querySelector(".dc-msg--assistant p");
+        const readyEl = header.querySelector("#dcStatusReadyText");
+        if (readyEl) readyEl.textContent = t("ai.statusReady", "Online · Ready");
+        const welcomeP = welcome.querySelector("#dcWelcomeText") || welcome.querySelector(".dc-msg--assistant p");
         if (welcomeP) welcomeP.textContent = t("ai.welcome", welcomeP.textContent);
         const submitBtn = welcome.querySelector("#dcSubmitChecklistBtn");
         if (submitBtn) submitBtn.textContent = t("ai.findMeals", "Find My Perfect Dishes →");
+        if (stopSpeakBtn) stopSpeakBtn.textContent = t("voice.stopSpeaking", "Stop");
+        const qaFallback = {
+          explore_menu: "Explore Menu",
+          veg: "Find Vegetarian Food",
+          mild: "Find Mild Dishes",
+          ingredients: "Ask About Ingredients",
+          recommend: "Get Recommendations",
+          view_cart: "View My Cart",
+        };
+        const qaKeyMap = {
+          explore_menu: "ai.quick.exploreMenu",
+          veg: "ai.quick.vegFood",
+          mild: "ai.quick.mildDishes",
+          ingredients: "ai.quick.ingredients",
+          recommend: "ai.quick.recommendations",
+          view_cart: "ai.quick.viewCart",
+        };
+        welcome.querySelectorAll("[data-qa]").forEach((el) => {
+          const k = el.getAttribute("data-qa");
+          if (k && qaKeyMap[k]) el.textContent = t(qaKeyMap[k], qaFallback[k]);
+        });
+        if (voiceCtrl && !voiceCtrl.isSupported) {
+          showVoiceNote(t("voice.unsupported", "Voice input isn't supported in this browser — type your question anytime."));
+        }
       });
 
       return panel;
@@ -556,7 +765,7 @@
             </span>
           `;
         } else {
-          refs.contextDishRow.innerHTML = `<span class="dc-context__hint">Ask me about any dish on this menu.</span>`;
+          refs.contextDishRow.innerHTML = "";
         }
       }
 
@@ -791,7 +1000,7 @@
 
       refs.messagesList.hidden = false;
       refs.messagesList.innerHTML = state.messages
-        .map((m) => {
+        .map((m, idx) => {
           const sourcesHtml =
             Array.isArray(m.sources) && m.sources.length
               ? `<div class="dc-msg__sources"><span class="dc-msg__sources-label mono">Sources</span><ul class="dc-msg__sources-list">${m.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul></div>`
@@ -803,10 +1012,14 @@
           const mealHtml = m.role === "assistant" && m.proposed_meal && Array.isArray(m.proposed_meal.items) && m.proposed_meal.items.length
             ? renderProposedMealCard(m.proposed_meal)
             : "";
+          const speakActionHtml = m.role === "assistant" && m.content
+            ? `<div class="dc-msg__actions"><button type="button" class="dc-msg__speak-btn mono" data-speak-idx="${idx}" aria-label="Listen to waiter">🔊 Listen</button></div>`
+            : "";
           return `
             <div class="dc-msg dc-msg--${escapeHtml(m.role)}">
               ${bodyHtml}
               ${mealHtml}
+              ${speakActionHtml}
               ${sourcesHtml}
             </div>
           `;
@@ -1105,7 +1318,7 @@
           if (checklistErr) checklistErr.hidden = true;
 
           state.checklistCompleted = true;
-          state.smartDiningActive = true;
+          state.smartDiningActive = false;
           if (smartIntroEl) smartIntroEl.hidden = true;
           if (smartResetBtn) smartResetBtn.hidden = false;
 

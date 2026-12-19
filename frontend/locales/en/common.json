@@ -60,16 +60,25 @@
     "close": "CLOSE ✕"
   },
   "ai": {
-    "title": "DishCheck AI",
-    "subtitle": "Your food information assistant",
-    "welcome": "Hello! Welcome to Saffron & Spice. I'm DishCheck AI, your personal dining assistant. You can select your preferences below or simply ask me anything about our menu.",
+    "title": "DishCheck AI Waiter",
+    "subtitle": "Your personal Saffron & Spice assistant",
+    "statusReady": "Online · Ready",
+    "welcome": "Hello! Welcome to Saffron & Spice. I'm your AI waiter. How can I help you today?",
     "inputPlaceholder": "Ask about ingredients, spice level, reviews...",
     "findMeals": "Find My Perfect Dishes →",
     "confirmAdd": "Confirm and Add to Cart",
     "modifyMeal": "Modify My Meal",
     "alternatives": "Find Alternatives",
     "cancel": "Cancel",
-    "loading": "Checking verified menu & reviews…"
+    "loading": "Checking verified menu & reviews…",
+    "quick": {
+      "exploreMenu": "Explore Menu",
+      "findVeg": "Find Vegetarian Food",
+      "findMild": "Find Mild Dishes",
+      "ingredients": "Ask About Ingredients",
+      "recommend": "Get Recommendations",
+      "viewCart": "View My Cart"
+    }
   },
   "voice": {
     "title": "Voice Assistant",
@@ -79,8 +88,8 @@
     "speaking": "Speaking…",
     "stop": "Stop",
     "retry": "Retry",
-    "permDenied": "Microphone permission denied. Please allow mic access or type below.",
-    "unsupported": "Speech recognition is unavailable in this browser. Please type your request.",
+    "permDenied": "Microphone access wasn't granted — you can type your request below anytime.",
+    "unsupported": "Voice input isn't supported in this browser — please type below anytime.",
     "navigatedMenu": "Opening the menu for you.",
     "navigatedVeg": "Showing vegetarian dishes on the menu.",
     "navigatedNonVeg": "Showing non-vegetarian dishes on the menu.",

@@ -25,6 +25,7 @@
         const ans = detail.answer || "";
         const nextAnim = ans.length > 140 ? "EXPLAINING" : "SPEAKING";
         setWaiterState(nextAnim);
+        if (detail.fromTTS) return;
         const spokeWithTTS = voiceCtrl.speak(ans);
         if (!spokeWithTTS) {
           speakIdleTimer = setTimeout(() => {
@@ -58,7 +59,7 @@
       panel.dataset.waiterVoiceBound = "1";
 
       const controls = panel.querySelector(".dc-panel__controls");
-      if (controls && voiceCtrl.isTTSSupported) {
+      if (controls && voiceCtrl.isTTSSupported && !panel.querySelector("#dcMuteBtn")) {
         const voiceBtn = document.createElement("button");
         voiceBtn.type = "button";
         voiceBtn.className = "dc-icon-btn dc-waiter-voice-btn";
@@ -79,7 +80,7 @@
       const composerRow = panel.querySelector(".dc-composer__row");
       const input = panel.querySelector("#dcComposerInput");
       const form = panel.querySelector("#dcComposerInput")?.closest("form");
-      if (composerRow && input && voiceCtrl.isSTTSupported) {
+      if (composerRow && input && voiceCtrl.isSTTSupported && !panel.querySelector("#dcVoiceMicBtn")) {
         const micBtn = document.createElement("button");
         micBtn.type = "button";
         micBtn.className = "dc-waiter-mic-btn";

@@ -87,6 +87,7 @@
             message: payload.question,
             session_id: agentSessionId,
             selected_dish: payload.selected_dish,
+            language: global.DishCheckI18n?.getLanguage?.() || "en",
           }
         : payload;
 

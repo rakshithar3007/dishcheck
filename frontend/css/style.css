@@ -5309,9 +5309,9 @@ svg {
   top: 50%;
   left: 50%;
   z-index: 9430;
-  width: min(75vw, 1200px);
-  height: min(86vh, 880px);
-  max-height: 90vh;
+  width: min(78vw, 1200px);
+  height: min(88vh, 880px);
+  max-height: 92vh;
   border-radius: 22px;
   background: linear-gradient(180deg, #1A1510 0%, #100D0A 100%);
   border: 1px solid rgba(199, 123, 67, 0.28);
@@ -5331,6 +5331,131 @@ svg {
 .dc-panel.is-open {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+@media (min-width: 1280px) {
+  .dc-panel {
+    left: calc(50% + 95px);
+    width: min(74vw, 1080px);
+  }
+}
+
+.dc-panel__status-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: #B8AA99;
+}
+
+.dc-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.55);
+  flex-shrink: 0;
+}
+
+.dc-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.dc-quick-btn {
+  appearance: none;
+  background: rgba(243, 165, 47, 0.08);
+  border: 1px solid rgba(199, 123, 67, 0.32);
+  color: #F5EBDD;
+  border-radius: 999px;
+  padding: 0.38rem 0.78rem;
+  font-size: 0.76rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.dc-quick-btn:hover {
+  background: rgba(243, 165, 47, 0.18);
+  border-color: #F3A52F;
+  transform: translateY(-1px);
+}
+
+.dc-voice-note {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #B8AA99;
+  padding: 0.25rem 0.35rem;
+}
+
+.dc-voice-note[hidden] {
+  display: none;
+}
+
+.dc-voice-mic-btn,
+.dc-voice-stop-btn {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 123, 67, 0.34);
+  background: rgba(33, 26, 20, 0.9);
+  color: #F5EBDD;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dc-voice-mic-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.dc-voice-mic-btn.is-listening {
+  border-color: #F3A52F;
+  background: rgba(243, 165, 47, 0.22);
+  box-shadow: 0 0 14px rgba(243, 165, 47, 0.38);
+}
+
+.dc-voice-mic-btn.is-unsupported {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dc-voice-stop-btn {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.7rem;
+  color: #F3A52F;
+}
+
+.dc-msg__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.dc-msg__speak-btn {
+  appearance: none;
+  background: rgba(243, 165, 47, 0.1);
+  border: 1px solid rgba(199, 123, 67, 0.35);
+  color: #F3A52F;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dc-msg__speak-btn:hover,
+.dc-msg__speak-btn.is-speaking {
+  background: rgba(243, 165, 47, 0.22);
+  border-color: #F3A52F;
 }
 
 .dc-panel__header {
@@ -5905,7 +6030,7 @@ svg {
   color: #F3A52F;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .dc-panel {
     width: calc(100vw - 24px);
     height: min(90dvh, 860px);
@@ -5914,10 +6039,10 @@ svg {
 
 @media (max-width: 600px) {
   .dc-panel {
-    width: calc(100vw - 12px);
-    height: calc(100dvh - 12px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    width: 100vw;
+    height: 100dvh;
     max-height: 100dvh;
-    border-radius: 16px;
+    border-radius: 0;
   }
 
   .dc-msg--user {
