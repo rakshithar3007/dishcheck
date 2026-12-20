@@ -32,3 +32,5 @@ data/chroma/
 *.sqlite3
 
 
+
+.env

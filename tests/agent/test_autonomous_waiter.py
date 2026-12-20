@@ -221,3 +221,67 @@ def test_agent_api_endpoints_end_to_end():
     )
     assert r_status.status_code == 200
     assert r_status.json()["intent"] == "order_status"
+
+
+def test_time_aware_4pm_afternoon_vs_8pm_dinner():
+    """Frozen-clock tests: 4 PM yields afternoon snacks/drinks/dessert; 8 PM yields multi-course dinner; explicit overrides."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from backend.agents.autonomous_waiter import run_autonomous_waiter
+    from backend.database import SessionLocal
+
+    db_session = SessionLocal()
+    try:
+        ist = ZoneInfo("Asia/Kolkata")
+        t_4pm = datetime(2026, 12, 19, 16, 0, tzinfo=ist)
+        t_8pm = datetime(2026, 12, 19, 20, 0, tzinfo=ist)
+
+        # 1. 4 PM request without explicit meal type -> afternoon (no main_course)
+        res_4pm = run_autonomous_waiter(
+            db_session,
+            "mr-biriyaniwala",
+            "Suggest something vegetarian and nut-free under ₹800",
+            current_time=t_4pm,
+        )
+        assert res_4pm["requires_confirmation"] is True
+        assert res_4pm["cart"]["items"] == []
+        pm_4pm = res_4pm["proposed_meal"]
+        assert pm_4pm is not None
+        assert pm_4pm["constraints"]["meal_type"] == "afternoon"
+        assert pm_4pm["constraints"]["meal_type_assumed"] is True
+        assert pm_4pm["total_amount"] <= 800
+        assert all(it["is_veg"] for it in pm_4pm["items"])
+        assert all(it["slot"] != "main_course" for it in pm_4pm["items"])
+
+        # 2. 8 PM request without explicit meal type -> multi-course dinner
+        res_8pm = run_autonomous_waiter(
+            db_session,
+            "mr-biriyaniwala",
+            "Build me a vegetarian nut-free meal for 2 under ₹1200",
+            current_time=t_8pm,
+        )
+        assert res_8pm["requires_confirmation"] is True
+        assert res_8pm["cart"]["items"] == []
+        pm_8pm = res_8pm["proposed_meal"]
+        assert pm_8pm is not None
+        assert pm_8pm["constraints"]["meal_type"] == "dinner"
+        assert pm_8pm["constraints"]["meal_type_assumed"] is True
+        assert pm_8pm["total_amount"] <= 1200
+        assert all(it["is_veg"] for it in pm_8pm["items"])
+        assert len(pm_8pm["items"]) >= 2
+
+        # 3. Explicit "dinner" at 4 PM overrides the current time
+        res_override = run_autonomous_waiter(
+            db_session,
+            "mr-biriyaniwala",
+            "Build me a dinner for 2",
+            current_time=t_4pm,
+        )
+        pm_ov = res_override["proposed_meal"]
+        assert pm_ov is not None
+        assert pm_ov["constraints"]["meal_type"] == "dinner"
+        assert pm_ov["constraints"]["meal_type_assumed"] is False
+        assert res_override["cart"]["items"] == []
+    finally:
+        db_session.close()

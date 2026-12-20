@@ -952,7 +952,7 @@
       return `
         <div class="dc-meal-proposal" style="margin-top:0.65rem;background:#21150F;border:1px solid #59402B;border-radius:12px;padding:0.85rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;color:#E9A33B;">PROPOSED MEAL · ${escapeHtml(String(plan.people || 1))} GUEST(S)</span>
+            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;color:#E9A33B;">${escapeHtml(String((plan.constraints && plan.constraints.meal_type ? plan.constraints.meal_type.replace(/_/g, " ").toUpperCase() + " SUGGESTIONS" : "PROPOSED MEAL")))} · ${escapeHtml(String(plan.people || 1))} GUEST(S)</span>
             ${remainingHtml}
           </div>
           ${rowsHtml}
