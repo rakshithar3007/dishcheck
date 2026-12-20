@@ -8,6 +8,7 @@
 
   const STATES = {
     ENTERING: "ENTERING",
+    NAMASKAR: "NAMASKAR",
     GREETING: "GREETING",
     WALKING: "WALKING",
     SERVING: "SERVING",
@@ -102,7 +103,8 @@
       spineY: 0, spineX: 0,
       rArmX: 0, rArmY: 0, rArmZ: 0,
       rForeX: 0, rForeZ: 0,
-      lArmX: 0, lArmZ: 0,
+      lArmX: 0, lArmY: 0, lArmZ: 0,
+      lForeX: 0, lForeZ: 0,
     };
 
     const prefersReducedMotion =
@@ -134,7 +136,7 @@
         currentState = nextState;
         stateTime = 0;
 
-        if (nextState === STATES.GREETING) currentExpression = "happy";
+        if (nextState === STATES.GREETING || nextState === STATES.NAMASKAR) currentExpression = "happy";
         else if (nextState === STATES.THINKING) currentExpression = "thinking";
         else if (nextState === STATES.SPEAKING || nextState === STATES.EXPLAINING) currentExpression = "talking";
         else if (nextState === STATES.POINTING || nextState === STATES.SERVING) currentExpression = "excited";
@@ -210,6 +212,7 @@
 
       // Auto-advance timed entrance/greeting/goodbye transitions
       if (currentState === STATES.ENTERING && stateTime >= 1.25) setState(STATES.GREETING);
+      else if (currentState === STATES.NAMASKAR && stateTime >= 2.8) setState(STATES.IDLE);
       else if (currentState === STATES.GREETING && stateTime >= 2.3) setState(STATES.IDLE);
       else if (currentState === STATES.GOODBYE && stateTime >= 1.6) setState(STATES.IDLE);
 
@@ -220,7 +223,8 @@
         spineY: 0, spineX: 0,
         rArmX: 0, rArmY: 0, rArmZ: 0,
         rForeX: 0, rForeZ: 0,
-        lArmX: 0, lArmZ: 0,
+        lArmX: 0, lArmY: 0, lArmZ: 0,
+        lForeX: 0, lForeZ: 0,
       };
 
       if (currentState === STATES.WALKING && actions.WALK) {
@@ -238,6 +242,22 @@
         const p = Math.min(1, stateTime / 1.1);
         t.spineX = 0.14 * Math.sin(p * Math.PI);
         t.headX = 0.10 * Math.sin(p * Math.PI);
+      } else if (currentState === STATES.NAMASKAR) {
+        const rise = Math.min(1, stateTime / 0.55);
+        const fall = Math.min(1, Math.max(0, (2.8 - stateTime) / 0.55));
+        const env = prefersReducedMotion ? 1 : (0.5 - 0.5 * Math.cos(Math.PI * Math.min(rise, fall)));
+        t.spineX = 0.08 * env;
+        t.headX = 0.14 * env;
+        t.rArmX = -0.52 * env;
+        t.rArmY = 0.38 * env;
+        t.rArmZ = -0.14 * env;
+        t.rForeX = -1.25 * env;
+        t.rForeZ = 0.35 * env;
+        t.lArmX = -0.52 * env;
+        t.lArmY = -0.38 * env;
+        t.lArmZ = 0.14 * env;
+        t.lForeX = -1.25 * env;
+        t.lForeZ = -0.35 * env;
       } else if (currentState === STATES.GREETING) {
         const wave = prefersReducedMotion ? 0 : Math.sin(stateTime * 7.2) * 0.25;
         t.headZ = 0.08;
@@ -300,7 +320,12 @@
       }
       if (rig.leftArm) {
         rig.leftArm.rotation.x += poseOffset.lArmX;
+        rig.leftArm.rotation.y += poseOffset.lArmY;
         rig.leftArm.rotation.z += poseOffset.lArmZ;
+      }
+      if (rig.leftForeArm) {
+        rig.leftForeArm.rotation.x += poseOffset.lForeX;
+        rig.leftForeArm.rotation.z += poseOffset.lForeZ;
       }
       if (rig.rightArm) {
         rig.rightArm.rotation.x += poseOffset.rArmX;

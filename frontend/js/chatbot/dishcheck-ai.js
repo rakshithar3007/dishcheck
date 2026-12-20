@@ -82,7 +82,7 @@
       el.innerHTML = `
         <button type="button" class="dc-invite__trigger" aria-label="Open DishCheck AI assistant">
           <span class="dc-invite__title">Have a question about a dish?</span>
-          <span class="dc-invite__sub">Ask DishCheck AI</span>
+          <span class="dc-invite__sub">Ask BUNTY · Your AI Dining Buddy</span>
         </button>
         <button type="button" class="dc-invite__close" aria-label="Dismiss DishCheck AI invitation">✕</button>
       `;
@@ -154,8 +154,8 @@
         <div class="dc-panel__identity">
           <span class="dc-mini-orb" aria-hidden="true"></span>
           <div>
-            <h2 class="dc-panel__title" id="dcPanelTitle">DishCheck AI Waiter</h2>
-            <p class="dc-panel__subtitle"><span class="dc-status-dot" aria-hidden="true"></span><span id="dcStatusReadyText">Online · Ready</span></p>
+            <h2 class="dc-panel__title" id="dcPanelTitle">BUNTY</h2>
+            <p class="dc-panel__subtitle"><span class="dc-status-dot" aria-hidden="true"></span><span id="dcStatusReadyText">Your AI Dining Buddy · Online</span></p>
           </div>
         </div>
         <div class="dc-panel__controls">
@@ -189,7 +189,7 @@
       const lblStyle = "display:block;font-size:0.65rem;letter-spacing:0.1em;color:#E9A33B;margin-bottom:0.35rem;";
       box.innerHTML = `
         <div class="dc-msg dc-msg--assistant" style="margin-bottom:0.75rem;">
-          <p id="dcWelcomeText" style="margin:0;color:#F5EBDD;">Hello! Welcome to Saffron &amp; Spice. I'm your AI waiter. How can I help you today?</p>
+          <p id="dcWelcomeText" style="margin:0;color:#F5EBDD;">Hey foodie! I'm Bunty! 😎 Your AI dining buddy. I'll help you discover delicious dishes, explore ingredients, check nutrition and find the perfect meal. What are we craving today?</p>
         </div>
 
         <div class="dc-quick-actions" id="dcQuickActions" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
@@ -754,11 +754,11 @@
         const t = (k, fb) => global.DishCheckI18n?.t?.(k, fb) || fb;
         if (refs.input) refs.input.setAttribute("placeholder", t("ai.inputPlaceholder", "Ask about ingredients, spice level, reviews..."));
         const titleEl = header.querySelector("#dcPanelTitle");
-        if (titleEl) titleEl.textContent = t("ai.title", "DishCheck AI");
+        if (titleEl) titleEl.textContent = t("ai.title", "BUNTY");
         const subEl = header.querySelector(".dc-panel__subtitle");
-        if (subEl) subEl.textContent = t("ai.subtitle", "Your food information assistant");
+        if (subEl) subEl.textContent = t("ai.subtitle", "Your AI Dining Buddy");
         const readyEl = header.querySelector("#dcStatusReadyText");
-        if (readyEl) readyEl.textContent = t("ai.statusReady", "Online · Ready");
+        if (readyEl) readyEl.textContent = t("ai.statusReady", "Your AI Dining Buddy · Online");
         const welcomeP = welcome.querySelector("#dcWelcomeText") || welcome.querySelector(".dc-msg--assistant p");
         if (welcomeP) welcomeP.textContent = t("ai.welcome", welcomeP.textContent);
         const submitBtn = welcome.querySelector("#dcSubmitChecklistBtn");

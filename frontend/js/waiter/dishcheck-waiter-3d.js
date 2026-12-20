@@ -33,8 +33,8 @@
     stage.type = "button";
     stage.className = "dc-waiter-stage";
     stage.id = "dcWaiterStage";
-    stage.setAttribute("aria-label", "Open DishCheck AI Waiter assistant");
-    stage.title = "Ask Waiter";
+    stage.setAttribute("aria-label", "Open BUNTY — Your AI Dining Buddy");
+    stage.title = "Ask BUNTY";
 
     const canvas = document.createElement("canvas");
     canvas.className = "dc-waiter-canvas";
@@ -43,7 +43,7 @@
 
     const badge = document.createElement("span");
     badge.className = "dc-waiter-label";
-    badge.textContent = "Ask Waiter";
+    badge.textContent = "Ask BUNTY";
     stage.appendChild(badge);
 
     const greetingCtrl = global.WaiterGreeting.createGreetingBubble(() => {
@@ -229,17 +229,94 @@
       syncCriticalFormYield();
     }
 
+    const NAMASKAR_SESSION_KEY = "dishcheck_namaskar_done";
+    const TIME_GREETING_FALLBACKS = {
+      morning: "Good morning! Namaskar! Welcome to Saffron & Spice!",
+      afternoon: "Good afternoon! Welcome to Saffron & Spice!",
+      evening: "Good evening! Welcome, foodie!",
+      night: "Good evening! Ready for something delicious?",
+    };
+
+    function getKolkataHour() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          hour12: false,
+        }).formatToParts(new Date());
+        const hourPart = parts.find((p) => p.type === "hour");
+        const parsed = Number(hourPart ? hourPart.value : NaN);
+        if (!Number.isNaN(parsed)) return parsed % 24;
+      } catch (_) {}
+      return new Date().getHours();
+    }
+
+    function getTimeGreetingKey() {
+      const h = getKolkataHour();
+      if (h >= 5 && h < 12) return "morning";
+      if (h >= 12 && h < 17) return "afternoon";
+      if (h >= 17 && h < 21) return "evening";
+      return "night";
+    }
+
+    function getTimeGreetingText() {
+      const key = getTimeGreetingKey();
+      const fallback = TIME_GREETING_FALLBACKS[key] || TIME_GREETING_FALLBACKS.evening;
+      if (global.DishCheckI18n && typeof global.DishCheckI18n.t === "function") {
+        const translated = global.DishCheckI18n.t(`proactive.${key}`);
+        if (translated && translated !== `proactive.${key}`) return translated;
+      }
+      return fallback;
+    }
+
+    function canPlayEntranceGreeting() {
+      if (root.classList.contains("is-panel-open") || root.classList.contains("is-yielded")) {
+        return false;
+      }
+      try {
+        if (global.sessionStorage?.getItem(NAMASKAR_SESSION_KEY) === "1") return false;
+      } catch (_) {}
+      return true;
+    }
+
+    function triggerNamaskarGreeting() {
+      if (!sceneCtrl || !canPlayEntranceGreeting()) return;
+      try {
+        global.sessionStorage?.setItem(NAMASKAR_SESSION_KEY, "1");
+      } catch (_) {}
+
+      const greetingText = getTimeGreetingText();
+      sceneCtrl.setBaseYaw(0);
+      sceneCtrl.setState("NAMASKAR");
+      greetingCtrl.show(greetingText);
+
+      poseResetTimer = setTimeout(() => {
+        if (!sceneCtrl || root.classList.contains("is-panel-open") || root.classList.contains("is-yielded")) return;
+        if (global.DishCheckVoiceAssistant && typeof global.DishCheckVoiceAssistant.speak === "function") {
+          if (!global.DishCheckVoiceAssistant.isMuted?.()) {
+            global.DishCheckVoiceAssistant.speak(greetingText);
+          }
+        } else if (voiceCtrl && typeof voiceCtrl.isVoiceEnabled === "function" && voiceCtrl.isVoiceEnabled()) {
+          voiceCtrl.speak(greetingText);
+        }
+      }, 450);
+
+      walkArriveTimer = setTimeout(() => {
+        if (sceneCtrl && !root.classList.contains("is-panel-open")) {
+          sceneCtrl.setState("IDLE");
+        }
+      }, 2800);
+    }
+
     function playInitialEntrance() {
       if (!sceneCtrl) return;
-      if (prefersReducedMotion || global.innerWidth < 720) {
+      if (!canPlayEntranceGreeting()) {
         sceneCtrl.setBaseYaw(0);
-        sceneCtrl.setState("GREETING");
-        greetingCtrl.show();
-        poseResetTimer = setTimeout(() => {
-          if (sceneCtrl && !root.classList.contains("is-panel-open")) {
-            sceneCtrl.setState("IDLE");
-          }
-        }, 2000);
+        sceneCtrl.setState("IDLE");
+        return;
+      }
+      if (prefersReducedMotion || global.innerWidth < 720) {
+        triggerNamaskarGreeting();
         return;
       }
 
@@ -254,14 +331,7 @@
 
       walkArriveTimer = setTimeout(() => {
         if (!sceneCtrl || root.classList.contains("is-panel-open")) return;
-        sceneCtrl.setBaseYaw(0);
-        sceneCtrl.setState("GREETING");
-        greetingCtrl.show();
-        poseResetTimer = setTimeout(() => {
-          if (sceneCtrl && !root.classList.contains("is-panel-open")) {
-            sceneCtrl.setState("IDLE");
-          }
-        }, 2000);
+        triggerNamaskarGreeting();
       }, 1250);
     }
 

@@ -27,8 +27,8 @@
 
     bubble.innerHTML = `
       <div class="dc-waiter-greeting__body">
-        <p class="dc-waiter-greeting__eyebrow">DISHCHECK AI WAITER</p>
-        <p class="dc-waiter-greeting__text">${t("proactive.welcome", "Welcome to Saffron & Spice! I'm your AI waiter. I can help you explore our menu, find dishes that match your preferences, or answer questions. Would you like to talk or chat?")}</p>
+        <p class="dc-waiter-greeting__eyebrow">BUNTY · YOUR AI DINING BUDDY</p>
+        <p class="dc-waiter-greeting__text">${t("proactive.welcome", "Hey! I'm Bunty, your DishCheck dining buddy. What would you like to explore today?")}</p>
         <div style="display:flex;gap:0.4rem;margin-top:0.45rem;flex-wrap:wrap;">
           <button type="button" data-greet-talk="1" class="mono" style="background:linear-gradient(135deg,#E9A33B,#C9823E);color:#17100C;border:none;border-radius:999px;padding:0.22rem 0.65rem;font-size:0.66rem;font-weight:700;cursor:pointer;">🎤 ${t("proactive.talkBtn", "Talk")}</button>
           <button type="button" data-greet-chat="1" class="mono" style="background:rgba(244,233,216,0.1);color:#F5EBDD;border:1px solid rgba(233,163,59,0.45);border-radius:999px;padding:0.22rem 0.65rem;font-size:0.66rem;cursor:pointer;">💬 ${t("proactive.chatBtn", "Chat")}</button>

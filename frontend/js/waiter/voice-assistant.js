@@ -123,12 +123,41 @@
     let isMuted = false;
     let activeUtterance = null;
     let speakTimer = 0;
+    let pendingAutoSpeakText = "";
+    let gestureRetryArmed = false;
     try {
       isMuted = global.localStorage?.getItem(MUTED_KEY) === "1";
     } catch (_) {}
 
+    function clearGestureRetry() {
+      if (!gestureRetryArmed) return;
+      gestureRetryArmed = false;
+      document.removeEventListener("pointerdown", flushPendingAutoSpeak, true);
+      document.removeEventListener("keydown", flushPendingAutoSpeak, true);
+      document.removeEventListener("touchstart", flushPendingAutoSpeak, true);
+    }
+
+    function flushPendingAutoSpeak() {
+      clearGestureRetry();
+      const txt = pendingAutoSpeakText;
+      pendingAutoSpeakText = "";
+      if (txt && !isMuted) {
+        speak(txt);
+      }
+    }
+
+    function armGestureSpeakRetry() {
+      if (gestureRetryArmed || !pendingAutoSpeakText) return;
+      gestureRetryArmed = true;
+      document.addEventListener("pointerdown", flushPendingAutoSpeak, { capture: true, once: true });
+      document.addEventListener("keydown", flushPendingAutoSpeak, { capture: true, once: true });
+      document.addEventListener("touchstart", flushPendingAutoSpeak, { capture: true, once: true });
+    }
+
     function stopSpeaking() {
       clearTimeout(speakTimer);
+      pendingAutoSpeakText = "";
+      clearGestureRetry();
       activeUtterance = null;
       if (hasTTS) {
         try { global.speechSynthesis.cancel(); } catch (_) {}
@@ -164,14 +193,22 @@
         }
 
         utter.onstart = () => {
+          pendingAutoSpeakText = "";
+          clearGestureRetry();
           callbacks.onSpeakChange?.(true);
           global.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "speaking", answer: cleanText, fromTTS: true } }));
         };
-        utter.onend = utter.onerror = () => {
+        const finishUtterance = (ev) => {
           if (activeUtterance === utter) activeUtterance = null;
           callbacks.onSpeakChange?.(false);
           global.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "idle", fromTTS: true } }));
+          if (ev && ev.type === "error" && ev.error === "not-allowed" && !isMuted) {
+            pendingAutoSpeakText = cleanText;
+            armGestureSpeakRetry();
+          }
         };
+        utter.onend = finishUtterance;
+        utter.onerror = finishUtterance;
 
         try {
           if (global.speechSynthesis.paused) {

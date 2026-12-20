@@ -62,10 +62,10 @@
     "close": "CLOSE ✕"
   },
   "ai": {
-    "title": "DishCheck AI Waiter",
-    "subtitle": "Your personal Saffron & Spice assistant",
-    "statusReady": "Online · Ready",
-    "welcome": "Hello! Welcome to Saffron & Spice. I'm your AI waiter. How can I help you today?",
+    "title": "BUNTY",
+    "subtitle": "Your AI Dining Buddy",
+    "statusReady": "Your AI Dining Buddy · Online",
+    "welcome": "Hey foodie! I'm Bunty! 😎 Your AI dining buddy. I'll help you discover delicious dishes, explore ingredients, check nutrition and find the perfect meal. What are we craving today?",
     "inputPlaceholder": "Ask about ingredients, spice level, reviews...",
     "findMeals": "Find My Perfect Dishes →",
     "confirmAdd": "Confirm and Add to Cart",
@@ -104,7 +104,7 @@
     "emptyCart": "Your cart is currently empty. Add a dish first before checkout."
   },
   "proactive": {
-    "welcome": "Welcome to Saffron & Spice! I'm your AI waiter. I can help you explore our menu, find dishes that match your preferences, or answer questions. Would you like to talk or chat?",
+    "welcome": "Hey! I'm Bunty, your DishCheck dining buddy. What would you like to explore today?",
     "talkBtn": "Talk",
     "chatBtn": "Chat",
     "tipMenu": "Would you like help finding something?",
@@ -118,7 +118,11 @@
     "enable": "Enable Assistant",
     "textChat": "Text Chat",
     "cancel": "Cancel",
-    "stopMic": "Stop Mic"
+    "stopMic": "Stop Mic",
+    "morning": "Good morning! Namaskar! Welcome to Saffron & Spice!",
+    "afternoon": "Good afternoon! Welcome to Saffron & Spice!",
+    "evening": "Good evening! Welcome, foodie!",
+    "night": "Good evening! Ready for something delicious?"
   },
   "reserve": {
     "eyebrow": "TABLE RESERVATION",
