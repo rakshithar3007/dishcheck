@@ -105,6 +105,9 @@ class PublicOrderCreate(BaseModel):
     customer_email: str | None = Field(default=None, max_length=160)
     consent_contact: bool = False
     table_number: str = Field(default="Table", max_length=32)
+    table_qr_token: str | None = Field(default=None, max_length=120)
+    dining_session_token: str | None = Field(default=None, max_length=120)
+    order_source: str | None = Field(default=None, max_length=32)
     payment_method: str = Field(default="upi", pattern="^(upi|card|netbanking|cod|pay_at_table)$")
     idempotency_key: str | None = Field(default=None, max_length=100)
     items: list[OrderItemInput] = Field(..., min_length=1)

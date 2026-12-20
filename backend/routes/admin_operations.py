@@ -68,6 +68,10 @@ def _serialize_order(o: Order) -> dict:
         "customer_id": o.customer_id,
         "customer_name": o.customer_name,
         "table_number": o.table_number,
+        "table_id": getattr(o, "table_id", None),
+        "dining_session_id": getattr(o, "dining_session_id", None),
+        "reservation_id": getattr(o, "reservation_id", None),
+        "order_source": getattr(o, "order_source", "customer_website"),
         "items": [
             {
                 "id": it.id,

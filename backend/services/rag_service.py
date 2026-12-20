@@ -869,17 +869,14 @@ def _answer_question_core(
             supporting_hits.append(h)
 
     if intent == "nutrition":
+        from backend.services.nutrition_service import answer_nutrition_question
+        nut_out = answer_nutrition_question(db, resolved_id, question, explicit_dish=explicit_dish)
         timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
         return {
-            "answer": INSUFFICIENT_MSG,
-            "sources": [],
+            "answer": nut_out["answer"],
+            "sources": nut_out.get("sources") or ["postgresql:dish_nutrition"],
             "matches": [],
-            "structured": {
-                "layout": "insufficient",
-                "heading": "Nutritional Information Unavailable",
-                "summary": INSUFFICIENT_MSG,
-                "dishes": [],
-            },
+            "structured": nut_out["structured"],
             "restaurant_id": resolved_id,
             "mode": "local_rag",
             "timings_ms": timings,

@@ -5,7 +5,9 @@
     "about": "About Us",
     "contact": "Contact",
     "order": "Order",
-    "askWaiter": "Ask Waiter"
+    "askWaiter": "Ask Waiter",
+    "reserve": "Reserve a Table",
+    "dineIn": "Dine-In"
   },
   "hero": {
     "eyebrow": "SAFFRON & SPICE · EVERY FLAVOUR HAS A STORY",
@@ -117,5 +119,33 @@
     "textChat": "Text Chat",
     "cancel": "Cancel",
     "stopMic": "Stop Mic"
+  },
+  "reserve": {
+    "eyebrow": "TABLE RESERVATION",
+    "title": "Reserve a Table",
+    "date": "Reservation Date",
+    "guests": "Number of Guests",
+    "selectSlot": "AVAILABLE TIME SLOTS (IST)",
+    "name": "Full Name *",
+    "phone": "Phone Number *",
+    "email": "Email (Optional)",
+    "requests": "Special Requests",
+    "preorderChoice": "OPTIONAL FOOD PRE-ORDER",
+    "tableOnly": "Reserve Table Only",
+    "tableAndFood": "Reserve & Pre-Order Food",
+    "confirmBtn": "Confirm Reservation",
+    "confirmedEyebrow": "RESERVATION CONFIRMED",
+    "dineIn": "DINE-IN ORDERING",
+    "dineInAt": "Dine-In · Table",
+    "sessionOrders": "session order(s)",
+    "trackTableOrders": "Track Table Orders",
+    "dineInSession": "ACTIVE DINING SESSION",
+    "noTableOrders": "No orders placed in this dining session yet.",
+    "enterTable": "Enter Your Table Number",
+    "tableHint": "Enter your table number (e.g. T1, T4). If occupied, enter the 4-digit PIN from staff.",
+    "tableNumber": "Table Number",
+    "tablePinOptional": "Table PIN (only if table is occupied)",
+    "yourName": "Your Name",
+    "connectTable": "Connect to Table"
   }
 }

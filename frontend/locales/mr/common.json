@@ -5,7 +5,9 @@
     "about": "आमच्याबद्दल",
     "contact": "संपर्क",
     "order": "ऑर्डर",
-    "askWaiter": "वेटरला विचारा"
+    "askWaiter": "वेटरला विचारा",
+    "reserve": "टेबल आरक्षित करा",
+    "dineIn": "डाईन-इन"
   },
   "hero": {
     "eyebrow": "SAFFRON & SPICE · प्रत्येक चवीची एक गोष्ट आहे",
@@ -117,5 +119,33 @@
     "textChat": "टेक्स्ट चॅट",
     "cancel": "रद्द करा",
     "stopMic": "माइक थांबवा"
+  },
+  "reserve": {
+    "eyebrow": "टेबल बुकिंग",
+    "title": "टेबल आरक्षित करा",
+    "date": "तारीख",
+    "guests": "पाहुण्यांची संख्या",
+    "selectSlot": "उपलब्ध वेळा (IST)",
+    "name": "पूर्ण नाव *",
+    "phone": "फोन नंबर *",
+    "email": "ईमेल (ऐच्छिक)",
+    "requests": "विशेष विनंती",
+    "preorderChoice": "ऐच्छिक फूड प्री-ऑर्डर",
+    "tableOnly": "फक्त टेबल आरक्षित करा",
+    "tableAndFood": "आरक्षित करा आणि जेवण प्री-ऑर्डर करा",
+    "confirmBtn": "आरक्षण निश्चित करा",
+    "confirmedEyebrow": "आरक्षण निश्चित झाले",
+    "dineIn": "डाईन-इन ऑर्डर",
+    "dineInAt": "डाईन-इन · टेबल",
+    "sessionOrders": "सेशन ऑर्डर्स",
+    "trackTableOrders": "टेबल ऑर्डर्स पहा",
+    "dineInSession": "सक्रिय डायनिंग सेशन",
+    "noTableOrders": "या सेशनमध्ये अजून कोणतीही ऑर्डर नाही.",
+    "enterTable": "तुमचा टेबल नंबर टाका",
+    "tableHint": "तुमचा टेबल नंबर टाका (उदा. T1).",
+    "tableNumber": "टेबल नंबर",
+    "tablePinOptional": "टेबल PIN (आवश्यक असल्यास)",
+    "yourName": "तुमचे नाव",
+    "connectTable": "टेबलशी जोडा"
   }
 }

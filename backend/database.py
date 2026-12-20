@@ -88,6 +88,18 @@ def ensure_schema_extensions(target_engine=None) -> None:
             with eng.begin() as conn:
                 conn.execute(text("ALTER TABLE payments ADD COLUMN payment_mode VARCHAR(24) NOT NULL DEFAULT 'razorpay'"))
 
+    if "orders" in table_names:
+        order_cols = {c["name"] for c in inspector.get_columns("orders")}
+        with eng.begin() as conn:
+            if "table_id" not in order_cols:
+                conn.execute(text("ALTER TABLE orders ADD COLUMN table_id VARCHAR(64)"))
+            if "dining_session_id" not in order_cols:
+                conn.execute(text("ALTER TABLE orders ADD COLUMN dining_session_id VARCHAR(64)"))
+            if "reservation_id" not in order_cols:
+                conn.execute(text("ALTER TABLE orders ADD COLUMN reservation_id VARCHAR(64)"))
+            if "order_source" not in order_cols:
+                conn.execute(text("ALTER TABLE orders ADD COLUMN order_source VARCHAR(32) NOT NULL DEFAULT 'customer_website'"))
+
     if "dish_reviews" in table_names:
         rev_cols = {c["name"]: c for c in inspector.get_columns("dish_reviews")}
         with eng.begin() as conn:

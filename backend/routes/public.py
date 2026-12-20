@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from backend.config import settings
 from backend.database import get_db
-from backend.models import Category, Customer, Dish, DishReview, Order, OrderItem, Payment, Restaurant
+from backend.models import Category, Customer, DiningSession, Dish, DishReview, Order, OrderItem, Payment, Restaurant, RestaurantTable
 from backend.schemas import AssistantQueryRequest, DemoPaymentProcessRequest, PublicOrderCreate, VerifyPaymentRequest
 from backend.services.payment_service import DemoPaymentService, RazorpayPaymentService, get_payment_service
 from backend.services.rag_service import answer_question
@@ -301,12 +301,45 @@ def create_public_order(payload: PublicOrderCreate, db: Session = Depends(get_db
     is_offline = payload.payment_method in {"cod", "pay_at_table"}
     payment_service = get_payment_service()
 
+    # Validate QR / dining session tokens against this restaurant (never trust raw table IDs)
+    resolved_table_id = None
+    resolved_session_id = None
+    resolved_table_number = (payload.table_number or "Table").strip() or "Table"
+    resolved_source = "customer_website"
+
+    if payload.dining_session_token:
+        ds = db.query(DiningSession).filter(DiningSession.session_token == payload.dining_session_token.strip()).first()
+        if not ds or ds.restaurant_id != restaurant.id or ds.status != "active":
+            raise HTTPException(status_code=403, detail="Invalid or closed dining session token.")
+        tbl = db.query(RestaurantTable).filter(RestaurantTable.id == ds.table_id, RestaurantTable.restaurant_id == restaurant.id).first()
+        if not tbl or not tbl.is_active or tbl.operational_status in ("blocked", "inactive"):
+            raise HTTPException(status_code=409, detail="Table is no longer active.")
+        resolved_table_id = tbl.id
+        resolved_session_id = ds.id
+        resolved_table_number = tbl.table_number
+        resolved_source = "customer_qr" if (payload.table_qr_token or ds.session_source == "qr") else "customer_website"
+    elif payload.table_qr_token:
+        tbl = db.query(RestaurantTable).filter(RestaurantTable.qr_token == payload.table_qr_token.strip()).first()
+        if not tbl or tbl.restaurant_id != restaurant.id or not tbl.is_active or tbl.operational_status in ("blocked", "inactive"):
+            raise HTTPException(status_code=403, detail="Invalid or inactive table QR token for this restaurant.")
+        from backend.services.reservation_service import start_dining_session
+        ds = db.query(DiningSession).filter(DiningSession.table_id == tbl.id, DiningSession.status == "active").first()
+        if not ds:
+            ds = start_dining_session(db, restaurant_id=restaurant.id, table=tbl, customer_name=customer.name, guest_count=tbl.capacity, session_source="qr")
+        resolved_table_id = tbl.id
+        resolved_session_id = ds.id
+        resolved_table_number = tbl.table_number
+        resolved_source = "customer_qr"
+
     order = Order(
         id=order_id,
         restaurant_id=restaurant.id,
         customer_id=customer.id,
         customer_name=customer.name,
-        table_number=(payload.table_number or "Table").strip() or "Table",
+        table_number=resolved_table_number,
+        table_id=resolved_table_id,
+        dining_session_id=resolved_session_id,
+        order_source=resolved_source,
         subtotal=subtotal,
         tax_amount=tax_amount,
         packaging_fee=packaging_fee,
@@ -351,6 +384,9 @@ def _serialize_order_response(order: Order) -> dict:
         "restaurant_id": order.restaurant_id,
         "customer_name": order.customer_name,
         "table_number": order.table_number,
+        "table_id": getattr(order, "table_id", None),
+        "dining_session_id": getattr(order, "dining_session_id", None),
+        "order_source": getattr(order, "order_source", "customer_website"),
         "status": order.status,
         "payment_status": order.payment_status,
         "payment_method": order.payment_method,

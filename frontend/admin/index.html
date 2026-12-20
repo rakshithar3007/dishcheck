@@ -33,10 +33,14 @@
       <nav class="sidebar-nav" id="sidebarNav">
         <button type="button" class="nav-item is-active" data-section="dashboard"><span class="nav-item__label">1. Overview</span></button>
         <button type="button" class="nav-item" data-section="menu" data-perm="menu.read"><span class="nav-item__label">2. Menu Management</span></button>
+        <button type="button" class="nav-item" data-section="nutrition" data-perm="menu.read"><span class="nav-item__label">2b. Ingredient Nutrition</span></button>
         <button type="button" class="nav-item" data-section="categories" data-perm="menu.read"><span class="nav-item__label">3. Categories</span></button>
         <button type="button" class="nav-item" data-section="orders" data-perm="orders.read">
           <span class="nav-item__label">4. Orders</span>
           <span class="nav-badge mono" id="badgeOrders" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="tables" data-perm="tables.read">
+          <span class="nav-item__label">4b. Tables &amp; Reservations</span>
         </button>
         <button type="button" class="nav-item" data-section="payments" data-perm="payments.read">
           <span class="nav-item__label">5. Payments</span>
@@ -105,6 +109,8 @@
     </article>
   </div>
 
+  <script src="/admin/js/tables-reservations.js"></script>
+  <script src="/admin/js/nutrition-admin.js"></script>
   <script src="/admin/js/admin.js"></script>
 </body>
 </html>

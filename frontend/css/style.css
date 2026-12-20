@@ -6147,20 +6147,81 @@ canvas {
 
   .nav__brand {
     min-width: 0;
+    overflow: hidden;
   }
 
   .nav__wordmark {
-    font-size: 0.92rem;
+    font-size: 0.84rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav__actions {
-    gap: 0.4rem;
+    gap: 0.35rem;
     flex-shrink: 0;
   }
 
-  .nav__actions .status-pill {
-    display: none;
+  .nav__actions .status-pill,
+  .nav__actions [data-dc-lang-select] {
+    display: none !important;
+  }
+
+  .menu-controls {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .menu-controls__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .menu-search {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .menu-search__input {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  .menu-cats-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .diet-filters,
+  .menu-cats,
+  .cat-tabs,
+  .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .menu-table-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
   }
 
   .menu-cat-strip {
@@ -6300,5 +6361,245 @@ canvas {
   .dish-card__actions {
     width: auto;
     display: flex;
+  }
+}
+
+/* ==========================================================================
+   Table Reservations, Optional Pre-Order & QR Dine-In Banner
+   ========================================================================== */
+.dc-table-banner {
+  position: sticky;
+  top: 64px;
+  z-index: 900;
+  background: linear-gradient(90deg, #21150F 0%, #2C1B12 100%);
+  border-bottom: 1px solid rgba(233, 163, 59, 0.35);
+  padding: 0.45rem 1rem;
+}
+.dc-table-banner__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.dc-table-banner__badge {
+  color: #E9A33B;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.dc-table-banner__meta {
+  color: #D6C7B5;
+  font-size: 0.8rem;
+}
+.dc-table-banner__actions {
+  display: flex;
+  gap: 0.45rem;
+}
+.dc-tb-btn {
+  appearance: none;
+  background: rgba(233, 163, 59, 0.16);
+  border: 1px solid #E9A33B;
+  color: #E9A33B;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.dc-tb-btn--ghost {
+  border-color: rgba(199, 123, 67, 0.35);
+  color: #B8A897;
+  background: transparent;
+}
+.dc-res-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(10, 7, 5, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.dc-res-modal[hidden] {
+  display: none;
+}
+.dc-res-dialog {
+  width: min(720px, 100%);
+  max-height: 90dvh;
+  background: linear-gradient(180deg, #1A1510 0%, #100D0A 100%);
+  border: 1px solid rgba(199, 123, 67, 0.35);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+.dc-res-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(199, 123, 67, 0.22);
+}
+.dc-res-eyebrow {
+  font-size: 0.66rem;
+  color: #E9A33B;
+  letter-spacing: 0.1em;
+}
+.dc-res-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  color: #F5EBDD;
+}
+.dc-res-body {
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.dc-res-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.dc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: #D6C7B5;
+}
+.dc-field input,
+.dc-field select {
+  background: #21150F;
+  border: 1px solid #59402B;
+  color: #F5EBDD;
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.88rem;
+  color-scheme: dark;
+}
+.dc-res-label {
+  display: block;
+  font-size: 0.68rem;
+  color: #E9A33B;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+.dc-slots-wrap,
+.dc-preorder-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.dc-slot-pill {
+  appearance: none;
+  background: #21150F;
+  border: 1px solid rgba(199, 123, 67, 0.38);
+  color: #F5EBDD;
+  border-radius: 999px;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.dc-slot-pill.is-selected {
+  background: linear-gradient(135deg, #E9A33B, #C9823E);
+  color: #17100C;
+  border-color: #E9A33B;
+  font-weight: 700;
+}
+.dc-slot-pill.is-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.dc-preorder-box {
+  margin-top: 0.65rem;
+  background: #17100C;
+  border: 1px solid #59402B;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+.dc-po-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.dc-po-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem;
+  background: #21150F;
+  border-radius: 8px;
+}
+.dc-po-item img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.dc-po-qty {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.dc-po-qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #59402B;
+  background: #17100C;
+  color: #F5EBDD;
+  cursor: pointer;
+}
+.dc-res-card {
+  background: #21150F;
+  border: 1px solid #59402B;
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+.dc-conf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.dc-conf-grid span {
+  display: block;
+  font-size: 0.64rem;
+  color: #B8A897;
+}
+.dc-conf-grid strong {
+  color: #F5EBDD;
+  font-size: 0.88rem;
+}
+.dc-status-pill {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(233, 163, 59, 0.16);
+  color: #E9A33B;
+}
+.dc-res-err {
+  color: #f59e9b;
+  font-size: 0.82rem;
+}
+@media (max-width: 600px) {
+  .dc-res-grid2,
+  .dc-conf-grid {
+    grid-template-columns: 1fr;
+  }
+  .dc-res-modal {
+    padding: 0;
+  }
+  .dc-res-dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
   }
 }

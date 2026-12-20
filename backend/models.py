@@ -168,6 +168,10 @@ class Order(Base):
     status_history: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True, nullable=True)
     estimated_prep_time: Mapped[str] = mapped_column(String(64), default="20–25 mins", nullable=False)
+    table_id: Mapped[str | None] = mapped_column(ForeignKey("restaurant_tables.id", ondelete="SET NULL"), nullable=True, index=True)
+    dining_session_id: Mapped[str | None] = mapped_column(ForeignKey("dining_sessions.id", ondelete="SET NULL"), nullable=True, index=True)
+    reservation_id: Mapped[str | None] = mapped_column(ForeignKey("reservations.id", ondelete="SET NULL"), nullable=True, index=True)
+    order_source: Mapped[str] = mapped_column(String(32), default="customer_website", nullable=False)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -363,3 +367,223 @@ class DishTranslation(Base):
     translation_status: Mapped[str] = mapped_column(String(32), default="untranslated", nullable=False)
     verification_status: Mapped[str] = mapped_column(String(40), default="unverified", nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class RestaurantTable(Base):
+    __tablename__ = "restaurant_tables"
+    __table_args__ = (
+        UniqueConstraint("restaurant_id", "table_number", name="uq_restaurant_tables_rest_num"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    table_number: Mapped[str] = mapped_column(String(24), nullable=False)
+    capacity: Mapped[int] = mapped_column(Integer, default=4, nullable=False)
+    operational_status: Mapped[str] = mapped_column(String(24), default="available", nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False, index=True)
+    qr_token: Mapped[str] = mapped_column(String(96), unique=True, nullable=False, index=True)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class ReservationSettings(Base):
+    __tablename__ = "reservation_settings"
+
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), primary_key=True)
+    timezone: Mapped[str] = mapped_column(String(64), default="Asia/Kolkata", nullable=False)
+    slot_interval_minutes: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
+    default_duration_minutes: Mapped[int] = mapped_column(Integer, default=90, nullable=False)
+    min_notice_minutes: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
+    max_advance_days: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
+    buffer_minutes: Mapped[int] = mapped_column(Integer, default=15, nullable=False)
+    open_hour: Mapped[int] = mapped_column(Integer, default=12, nullable=False)
+    close_hour: Mapped[int] = mapped_column(Integer, default=23, nullable=False)
+    holidays_json: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class Reservation(Base):
+    __tablename__ = "reservations"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    table_id: Mapped[str | None] = mapped_column(ForeignKey("restaurant_tables.id", ondelete="SET NULL"), nullable=True, index=True)
+    reference_code: Mapped[str] = mapped_column(String(24), unique=True, nullable=False, index=True)
+    public_token: Mapped[str] = mapped_column(String(96), unique=True, nullable=False, index=True)
+
+    customer_name: Mapped[str] = mapped_column(String(140), nullable=False)
+    customer_phone: Mapped[str] = mapped_column(String(40), nullable=False)
+    customer_email: Mapped[str | None] = mapped_column(String(180), nullable=True)
+    guest_count: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    reservation_date: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
+    reservation_time: Mapped[str] = mapped_column(String(8), nullable=False)
+    duration_minutes: Mapped[int] = mapped_column(Integer, default=90, nullable=False)
+    start_at_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    end_at_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+
+    status: Mapped[str] = mapped_column(String(24), default="confirmed", nullable=False, index=True)
+    source: Mapped[str] = mapped_column(String(24), default="website", nullable=False)
+    special_requests: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    has_preorder: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    preorder_status: Mapped[str] = mapped_column(String(24), default="none", nullable=False)
+    idempotency_key: Mapped[str | None] = mapped_column(String(100), unique=True, nullable=True)
+    created_by_admin_id: Mapped[str | None] = mapped_column(ForeignKey("admin_users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    items: Mapped[list[ReservationItem]] = relationship(back_populates="reservation", cascade="all, delete-orphan")
+    events: Mapped[list[ReservationEvent]] = relationship(back_populates="reservation", cascade="all, delete-orphan")
+
+
+class ReservationItem(Base):
+    __tablename__ = "reservation_items"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    reservation_id: Mapped[str] = mapped_column(ForeignKey("reservations.id", ondelete="CASCADE"), nullable=False, index=True)
+    dish_id: Mapped[str | None] = mapped_column(ForeignKey("dishes.id", ondelete="SET NULL"), nullable=True, index=True)
+    dish_name_snapshot: Mapped[str] = mapped_column(String(180), nullable=False)
+    unit_price_snapshot: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    line_total: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    reservation: Mapped[Reservation] = relationship(back_populates="items")
+
+
+class ReservationEvent(Base):
+    __tablename__ = "reservation_events"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    reservation_id: Mapped[str] = mapped_column(ForeignKey("reservations.id", ondelete="CASCADE"), nullable=False, index=True)
+    event_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    from_status: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    to_status: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    actor_type: Mapped[str] = mapped_column(String(24), default="system", nullable=False)
+    actor_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    reservation: Mapped[Reservation] = relationship(back_populates="events")
+
+
+class DiningSession(Base):
+    __tablename__ = "dining_sessions"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    table_id: Mapped[str] = mapped_column(ForeignKey("restaurant_tables.id", ondelete="CASCADE"), nullable=False, index=True)
+    reservation_id: Mapped[str | None] = mapped_column(ForeignKey("reservations.id", ondelete="SET NULL"), nullable=True, index=True)
+    customer_name: Mapped[str] = mapped_column(String(140), default="Table Guest", nullable=False)
+    guest_count: Mapped[int] = mapped_column(Integer, default=2, nullable=False)
+    session_source: Mapped[str] = mapped_column(String(24), default="walk_in", nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="active", nullable=False, index=True)
+    session_token: Mapped[str] = mapped_column(String(96), unique=True, nullable=False, index=True)
+    table_pin: Mapped[str] = mapped_column(String(12), nullable=False)
+    checked_in_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_by_admin_id: Mapped[str | None] = mapped_column(ForeignKey("admin_users.id", ondelete="SET NULL"), nullable=True)
+
+
+class IngredientNutrition(Base):
+    """Normalized ingredient nutrition reference & restaurant-specific custom ingredients (per 100 g)."""
+
+    __tablename__ = "ingredient_nutrition"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str | None] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=True, index=True)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
+    category: Mapped[str] = mapped_column(String(64), default="general", nullable=False)
+    standard_quantity: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("100.00"), nullable=False)
+    standard_unit: Mapped[str] = mapped_column(String(16), default="g", nullable=False)
+
+    density_g_per_ml: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    piece_weight_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    tsp_g: Mapped[Decimal | None] = mapped_column(Numeric(8, 2), nullable=True)
+    tbsp_g: Mapped[Decimal | None] = mapped_column(Numeric(8, 2), nullable=True)
+    cup_g: Mapped[Decimal | None] = mapped_column(Numeric(8, 2), nullable=True)
+
+    calories_kcal: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    protein_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    carbs_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    total_fat_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    saturated_fat_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    total_sugar_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    added_sugar_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    fibre_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    sodium_mg: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    salt_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+
+    nutrition_source: Mapped[str] = mapped_column(String(120), default="Admin Custom", nullable=False)
+    source_reference: Mapped[str] = mapped_column(String(240), default="", nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(32), default="pending_verification", nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class DishIngredient(Base):
+    """Structured recipe ingredient quantity and unit mapping for a dish."""
+
+    __tablename__ = "dish_ingredients"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id", ondelete="CASCADE"), nullable=False, index=True)
+    ingredient_nutrition_id: Mapped[str | None] = mapped_column(ForeignKey("ingredient_nutrition.id", ondelete="SET NULL"), nullable=True, index=True)
+    ingredient_name: Mapped[str] = mapped_column(String(160), nullable=False)
+    quantity: Mapped[Decimal] = mapped_column(Numeric(10, 3), nullable=False)
+    unit: Mapped[str] = mapped_column(String(24), default="g", nullable=False)
+    custom_piece_weight_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    resolved_grams: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class DishNutrition(Base):
+    """Authoritative calculated per-serving and recipe-level nutritional summary stored in PostgreSQL."""
+
+    __tablename__ = "dish_nutrition"
+
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id", ondelete="CASCADE"), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    servings: Mapped[Decimal] = mapped_column(Numeric(6, 2), default=Decimal("1.00"), nullable=False)
+    serving_size_label: Mapped[str] = mapped_column(String(80), default="1 serving", nullable=False)
+    cooked_yield_grams: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    uses_raw_values: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+    calories_kcal: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True, index=True)
+    protein_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True, index=True)
+    carbs_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    total_fat_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    saturated_fat_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    total_sugar_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True, index=True)
+    added_sugar_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    fibre_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    sodium_mg: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True, index=True)
+    salt_g: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+
+    total_recipe_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    completeness_status: Mapped[str] = mapped_column(String(24), default="unavailable", nullable=False)
+    missing_ingredients: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+    verification_status: Mapped[str] = mapped_column(String(32), default="estimated", nullable=False)
+    source_version: Mapped[str] = mapped_column(String(64), default="IFCT2017+USDA-v1", nullable=False)
+    calculated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    verified_by_admin_id: Mapped[str | None] = mapped_column(ForeignKey("admin_users.id", ondelete="SET NULL"), nullable=True)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NutritionCalculationHistory(Base):
+    """Audit trail of dish nutrition calculations and admin verifications."""
+
+    __tablename__ = "nutrition_calculation_history"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=gen_uuid)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id", ondelete="CASCADE"), nullable=False, index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id", ondelete="CASCADE"), nullable=False, index=True)
+    actor_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    action: Mapped[str] = mapped_column(String(48), nullable=False)
+    source_version: Mapped[str] = mapped_column(String(64), default="IFCT2017+USDA-v1", nullable=False)
+    snapshot_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

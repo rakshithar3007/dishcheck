@@ -11,7 +11,17 @@ from sqlalchemy.orm import Session
 from backend.auth import ROLE_PERMISSIONS, hash_password
 from backend.config import settings
 from backend.database import Base, SessionLocal, engine, ensure_schema_extensions
-from backend.models import AdminUser, Category, Dish, DishReview, InventoryItem, Restaurant
+from backend.models import (
+    AdminUser,
+    Category,
+    Dish,
+    DishReview,
+    InventoryItem,
+    ReservationSettings,
+    Restaurant,
+    RestaurantTable,
+)
+import secrets
 from backend.expanded_menu_data import EXPANDED_CATEGORIES, EXPANDED_DISHES
 
 
@@ -555,7 +565,52 @@ def seed_database(db: Session) -> None:
             )
         )
 
+    if not db.query(ReservationSettings).filter(ReservationSettings.restaurant_id == "mr-biriyaniwala").first():
+        db.add(
+            ReservationSettings(
+                restaurant_id="mr-biriyaniwala",
+                timezone="Asia/Kolkata",
+                slot_interval_minutes=30,
+                default_duration_minutes=90,
+                min_notice_minutes=30,
+                max_advance_days=30,
+                buffer_minutes=15,
+                open_hour=12,
+                close_hour=23,
+                holidays_json=[],
+            )
+        )
+
+    if db.query(RestaurantTable).filter(RestaurantTable.restaurant_id == "mr-biriyaniwala").count() == 0:
+        default_tables = [
+            ("T1", 2, "Window table for 2"),
+            ("T2", 2, "Cozy corner for 2"),
+            ("T3", 4, "Main dining table for 4"),
+            ("T4", 4, "Main dining table for 4"),
+            ("T5", 4, "Booth table for 4"),
+            ("T6", 6, "Family table for 6"),
+            ("T7", 6, "Patio table for 6"),
+            ("T8", 8, "Private group table for 8"),
+        ]
+        for t_num, cap, notes in default_tables:
+            db.add(
+                RestaurantTable(
+                    restaurant_id="mr-biriyaniwala",
+                    table_number=t_num,
+                    capacity=cap,
+                    operational_status="available",
+                    is_active=True,
+                    qr_token=secrets.token_urlsafe(24),
+                    notes=notes,
+                )
+            )
+
     db.commit()
+    try:
+        from backend.services.nutrition_service import seed_starter_dish_recipes
+        seed_starter_dish_recipes(db)
+    except Exception:
+        pass
     try:
         from backend.services.knowledge_builder import enrich_and_sync_knowledge
         enrich_and_sync_knowledge(db)

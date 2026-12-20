@@ -227,6 +227,8 @@
         <a href="#reviews" class="nav__link" data-roll data-i18n="nav.reviews">Reviews</a>
         <a href="#about" class="nav__link" data-roll data-i18n="nav.about">About Us</a>
         <a href="#contact" class="nav__link" data-roll data-i18n="nav.contact">Contact</a>
+        <button type="button" class="nav__link" id="navReserveBtn" style="background:none;border:none;cursor:pointer;" data-i18n="nav.reserve">Reserve a Table</button>
+        <button type="button" class="nav__link" id="navDineInBtn" style="background:none;border:none;cursor:pointer;" data-i18n="nav.dineIn">Dine-In</button>
       </nav>
 
       <div class="nav__actions">
@@ -275,6 +277,8 @@
         <li><a href="#reviews" class="overlay-menu__link" data-overlay-link><span>02</span> Guest Reviews</a></li>
         <li><a href="#about" class="overlay-menu__link" data-overlay-link><span>03</span> About Us</a></li>
         <li><a href="#contact" class="overlay-menu__link" data-overlay-link><span>04</span> Contact &amp; Hours</a></li>
+        <li><button type="button" class="overlay-menu__link" id="mobileReserveBtn" data-overlay-link style="background:none;border:none;width:100%;text-align:left;cursor:pointer;"><span>05</span> <span data-i18n="nav.reserve">Reserve a Table</span></button></li>
+        <li><button type="button" class="overlay-menu__link" id="mobileDineInBtn" data-overlay-link style="background:none;border:none;width:100%;text-align:left;cursor:pointer;"><span>06</span> <span data-i18n="nav.dineIn">Dine-In</span></button></li>
       </ul>
       <div class="overlay-menu__footer mono">
         <span id="overlayHours">Tue–Sun · 12:00–23:00</span>
@@ -458,6 +462,11 @@
             </h2>
           </div>
           <p class="menu__sub" data-i18n="menu.sub">Search by dish or ingredient, filter vegetarian or non-vegetarian options, and select any dish to view ingredients, allergens, spice level, and guest reviews.</p>
+        </div>
+
+        <div class="menu-table-actions" style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;">
+          <button type="button" class="btn btn--primary" id="menuReserveBtn" data-i18n="nav.reserve">Reserve a Table</button>
+          <button type="button" class="btn btn--ghost" id="menuDineInBtn" data-i18n="nav.dineIn">Dine-In · Enter Table</button>
         </div>
 
         <!-- Sticky-friendly Menu Controls: Search + Diet Filters + Category Tabs -->
@@ -1259,6 +1268,8 @@
   <script src="/js/core/restaurants.js?v=20261218"></script>
   <script src="/js/services/i18n.js?v=20261218"></script>
   <script src="/js/services/dishcheck-order-service.js?v=20261218"></script>
+  <script src="/js/features/reservations.js?v=20261219"></script>
+  <script src="/js/features/nutrition.js?v=20261220"></script>
   <script src="/js/services/dishcheck-ai-service.js?v=20261218"></script>
   <script src="/js/chatbot/dishcheck-ai.js?v=20261218"></script>
   <script src="https://unpkg.com/three@0.147.0/build/three.min.js" crossorigin="anonymous"></script>

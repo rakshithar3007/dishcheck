@@ -461,6 +461,14 @@
       messagesList.addEventListener("click", async (e) => {
         const confirmBtn = e.target.closest("[data-meal-confirm]");
         if (confirmBtn) {
+          if (state.restaurant?.orderingEnabled === false) {
+            state.messages.push({
+              role: "assistant",
+              content: "Ordering is currently paused by the restaurant.",
+            });
+            renderMessages({ scrollToNewAssistant: true });
+            return;
+          }
           confirmBtn.disabled = true;
           confirmBtn.textContent = "Adding to Cart…";
           const res = await global.DishCheckAIService?.confirmProposedMeal?.({ restaurant: state.restaurant });
@@ -468,14 +476,20 @@
             global.__dishcheckCart?.syncFromAgentCart?.(res.cart?.items || []);
             state.messages.push({
               role: "assistant",
-              content: res.message || "Confirmed meal added to your cart!",
+              content: res.message || "Confirmed meal added to your cart! Click 'View Cart & Place Order' below to complete your order.",
               proposed_meal: null,
+              show_checkout_cta: true,
             });
             renderMessages({ scrollToNewAssistant: true });
           } else {
             confirmBtn.disabled = false;
-            confirmBtn.textContent = "Confirm & Add to Cart";
+            confirmBtn.textContent = "Confirm and Add to Cart";
           }
+          return;
+        }
+        if (e.target.closest("[data-open-checkout]")) {
+          closePanel();
+          global.__dishcheckCart?.openCart?.();
           return;
         }
         if (e.target.closest("[data-meal-modify]")) {
@@ -900,9 +914,12 @@
         .map((para) => `<p class="dc-ai-summary" style="margin:0 0 0.45rem;">${escapeHtml(para)}</p>`)
         .join("");
       const totalMatches = Number(structured.total_matches || dishes.length || 0);
+      const viewMoreLabel = totalMatches > dishes.length
+        ? `View More Dishes (All ${totalMatches} Matches) →`
+        : "View More Dishes →";
       const viewMoreBtnHtml =
-        (structured.has_more || totalMatches > dishes.length) && dishes.length > 0
-          ? `<button type="button" class="dc-dish-card__cta mono" data-view-more="1" style="margin-top:0.65rem;background:rgba(233,163,59,0.16);border:1px solid #E9A33B;color:#E9A33B;padding:0.45rem 0.9rem;border-radius:999px;">View More Dishes (All ${totalMatches} Matches) →</button>`
+        dishes.length > 0
+          ? `<button type="button" class="dc-dish-card__cta mono" data-view-more="1" style="margin-top:0.65rem;background:rgba(233,163,59,0.16);border:1px solid #E9A33B;color:#E9A33B;padding:0.45rem 0.9rem;border-radius:999px;cursor:pointer;">${escapeHtml(viewMoreLabel)}</button>`
           : "";
 
       return `
@@ -1013,7 +1030,10 @@
             ? renderProposedMealCard(m.proposed_meal)
             : "";
           const speakActionHtml = m.role === "assistant" && m.content
-            ? `<div class="dc-msg__actions"><button type="button" class="dc-msg__speak-btn mono" data-speak-idx="${idx}" aria-label="Listen to waiter">🔊 Listen</button></div>`
+            ? `<div class="dc-msg__actions">
+                <button type="button" class="dc-msg__speak-btn mono" data-speak-idx="${idx}" aria-label="Listen to waiter">🔊 Listen</button>
+                ${m.show_checkout_cta ? `<button type="button" class="dc-dish-card__cta mono" data-open-checkout="1" style="background:linear-gradient(135deg,#E9A33B,#C9823E);color:#17100C;font-weight:700;border:none;border-radius:999px;padding:0.28rem 0.75rem;font-size:0.7rem;cursor:pointer;">🛒 View Cart &amp; Place Order →</button>` : ""}
+              </div>`
             : "";
           return `
             <div class="dc-msg dc-msg--${escapeHtml(m.role)}">
@@ -1360,19 +1380,23 @@
 
       // View More Dishes Overlay (created/mounted only when View More Dishes is clicked)
       let viewMoreOverlay = null;
+      let lastViewMoreDishes = [];
 
       const openViewMoreOverlay = async () => {
         if (!viewMoreOverlay) {
           viewMoreOverlay = document.createElement("div");
           viewMoreOverlay.id = "dcViewMoreOverlay";
-          viewMoreOverlay.style.cssText = "position:absolute;inset:0;z-index:20;background:#17100C;display:flex;flex-direction:column;padding:1rem;overflow:hidden;";
+          viewMoreOverlay.style.cssText = "position:absolute;inset:0;z-index:50;background:#17100C;display:flex;flex-direction:column;padding:1rem;overflow:hidden;";
           viewMoreOverlay.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;border-bottom:1px solid #59402B;padding-bottom:0.65rem;margin-bottom:0.75rem;">
               <div>
                 <span class="mono" style="font-size:0.65rem;color:#E9A33B;">COMPLETE MATCHING MENU</span>
                 <h3 style="margin:0.15rem 0 0;font-size:1.05rem;color:#F5EBDD;">Matching Dishes</h3>
               </div>
-              <button type="button" id="dcViewMoreCloseBtn" class="dc-icon-btn" aria-label="Close matching menu">✕</button>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button type="button" id="dcViewMoreCartBtn" class="dc-dish-card__cta mono" style="background:linear-gradient(135deg,#E9A33B,#C9823E);color:#17100C;font-weight:700;border:none;border-radius:999px;padding:0.35rem 0.8rem;font-size:0.72rem;cursor:pointer;">🛒 View Cart &amp; Order</button>
+                <button type="button" id="dcViewMoreCloseBtn" class="dc-icon-btn" aria-label="Close matching menu">✕</button>
+              </div>
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
               <input type="search" id="dcVmSearch" placeholder="Search matching dishes..." style="flex:1 1 180px;background:#21150F;border:1px solid #59402B;color:#F5EBDD;padding:0.45rem 0.65rem;border-radius:8px;font-size:0.82rem;" />
@@ -1388,6 +1412,12 @@
           viewMoreOverlay.querySelector("#dcViewMoreCloseBtn")?.addEventListener("click", () => {
             viewMoreOverlay?.remove();
             viewMoreOverlay = null;
+          });
+          viewMoreOverlay.querySelector("#dcViewMoreCartBtn")?.addEventListener("click", () => {
+            viewMoreOverlay?.remove();
+            viewMoreOverlay = null;
+            closePanel();
+            global.__dishcheckCart?.openCart?.();
           });
           viewMoreOverlay.querySelector("#dcVmSearch")?.addEventListener("input", loadViewMore);
           viewMoreOverlay.querySelector("#dcVmCat")?.addEventListener("change", loadViewMore);
@@ -1415,6 +1445,7 @@
           vmCat.innerHTML = `<option value="all">All Categories</option>` + data.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
         }
         const items = data.dishes || [];
+        lastViewMoreDishes = items;
         if (!vmGrid) return;
         vmGrid.innerHTML = items.length
           ? items.map((d) => {
@@ -1523,9 +1554,42 @@
       panel.addEventListener("click", (e) => {
         const addBtn = e.target.closest("[data-add-dish]");
         if (addBtn) {
+          if (state.restaurant?.orderingEnabled === false) {
+            state.messages.push({
+              role: "assistant",
+              content: "Ordering is currently paused by the restaurant admin.",
+            });
+            renderMessages({ scrollToNewAssistant: true });
+            return;
+          }
           const did = addBtn.getAttribute("data-add-dish");
-          if (did && typeof global.DishCheckAddToOrder === "function" && global.DishCheckAddToOrder(did, 1)) {
-            addBtn.textContent = "Added ✓";
+          let added = Boolean(did && typeof global.DishCheckAddToOrder === "function" && global.DishCheckAddToOrder(did, 1));
+          if (!added && did && global.__dishcheckCart?.syncFromAgentCart) {
+            const vmDish = lastViewMoreDishes.find((x) => x.id === did);
+            const msgDish = state.messages
+              .flatMap((m) => (m.structured && Array.isArray(m.structured.dishes) ? m.structured.dishes : []))
+              .find((x) => x.id === did);
+            const found = vmDish || msgDish;
+            if (found && found.available !== false) {
+              const curItems = global.__dishcheckCart.getItems?.() || [];
+              const existing = curItems.find((it) => it.dish_id === did);
+              const priceNum = Number(String(found.price_text || "0").replace(/[^0-9.]/g, "")) || 0;
+              const nextItems = existing
+                ? curItems.map((it) => (it.dish_id === did ? { ...it, quantity: (it.quantity || 1) + 1 } : it))
+                : [...curItems, { dish_id: did, dish_name: found.name, unit_price: priceNum, quantity: 1, image_url: found.image_url }];
+              global.__dishcheckCart.syncFromAgentCart(nextItems);
+              added = true;
+            }
+          }
+          if (added) {
+            addBtn.textContent = "Added ✓ · Place Order →";
+            addBtn.style.background = "linear-gradient(135deg,#E9A33B,#C9823E)";
+            addBtn.style.color = "#17100C";
+            addBtn.removeAttribute("data-add-dish");
+            addBtn.setAttribute("data-open-checkout", "1");
+          } else {
+            addBtn.textContent = "Unavailable";
+            addBtn.disabled = true;
           }
           return;
         }

@@ -143,22 +143,30 @@
    * Create an order on the backend (backend validates cart & computes authoritative totals).
    */
   async function createOrder({ restaurant, items, paymentMethod, idempotencyKey }) {
+    const tCtx = global.DishCheckTableContext || null;
     const payload = {
       restaurant_id: restaurant?.id || null,
       restaurant_slug: restaurant?.slug || null,
       payment_method: paymentMethod,
       idempotency_key: idempotencyKey,
+      table_number: tCtx?.tableNumber || "Table",
+      table_qr_token: tCtx?.qrToken || null,
+      dining_session_token: tCtx?.diningSessionToken || null,
       items: (items || []).map((item) => ({
         dish_id: item.id,
         quantity: item.quantity,
       })),
     };
 
-    return requestJson(DISHCHECK_API_CONFIG.ordersEndpoint, {
+    const res = await requestJson(DISHCHECK_API_CONFIG.ordersEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (res?.ok && tCtx?.diningSessionToken) {
+      global.DishCheckReservations?.refreshTableSessionOrders?.();
+    }
+    return res;
   }
 
   /**

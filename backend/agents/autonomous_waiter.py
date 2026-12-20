@@ -692,6 +692,35 @@ def _run_waiter_turn_core(
             "actions": ["confirm_meal", "modify_meal", "find_alternatives", "cancel"],
         }
 
+    # 5b. Nutrition / calorie / macro / what-if / cart nutrition queries from PostgreSQL
+    from backend.services.rag_service import _detect_intent
+    if _detect_intent(message) == "nutrition" or any(k in (message or "").lower() for k in ("without ", "remove ", "reduce oil", "calorie", "calories", "kcal", "protein", "sodium", "sugar")):
+        from backend.services.nutrition_service import answer_nutrition_question
+        msg_low = (message or "").lower()
+        matched_d = next((d for d in snap["dishes"] if d.name.lower() in msg_low), None)
+        nut_out = answer_nutrition_question(
+            db,
+            rest.id,
+            message,
+            explicit_dish=matched_d,
+            cart_items=list(session.cart_items or []),
+        )
+        return {
+            "session_id": session.id,
+            "restaurant_id": rest.id,
+            "restaurant_name": rest.name,
+            "intent": "nutrition",
+            "answer": nut_out["answer"],
+            "structured": nut_out["structured"],
+            "proposed_meal": session.proposed_meal,
+            "cart": get_cart_tool(db, snap, session),
+            "requires_confirmation": bool(session.pending_confirmation),
+            "tools_used": ["dish_nutrition"],
+            "evidence": [],
+            "sources": nut_out.get("sources") or ["postgresql:dish_nutrition"],
+            "actions": [],
+        }
+
     # 6. Fallback to existing Smart Dining / RAG pipeline
     from backend.agents.smart_dining_orchestrator import process_smart_dining_turn
     sd_res = process_smart_dining_turn(

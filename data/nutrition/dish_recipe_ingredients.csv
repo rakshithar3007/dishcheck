@@ -1,0 +1,232 @@
+dish_id,dish_name,ingredient_id,ingredient_name,quantity,unit,grams_equivalent,quantity_source,verification_status
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,150.0,g,150.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,6584c19f-931e-44b4-84a6-c5e3ab347fd7,Capsicum / Bell Pepper,40.0,g,40.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,30.0,g,30.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,50.0,g,50.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,9c57c671-6b20-42a1-9a4a-ed079a002bc6,Cooking Oil (Refined Vegetable),10.0,ml,9.10,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,51a01b74-9566-45b1-990b-092e345aef03,Ginger-Garlic Paste,10.0,g,10.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,f204bde2-ee02-4527-84dc-608e7bd7d373,Indian Spices Blend (Garam Masala / Chilli / Turmeric),5.0,g,5.00,database_recipe,estimated
+ajwain-paneer-tikka,Ajwain-Charred Paneer Tikka,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+alphonso-mango-lassi,Alphonso Mango Lassi,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,160.0,g,160.00,database_recipe,estimated
+alphonso-mango-lassi,Alphonso Mango Lassi,98f6d4fc-d887-4d85-9ee2-b305d3c37b1d,Alphonso Mango Pulp,80.0,g,80.00,database_recipe,estimated
+alphonso-mango-lassi,Alphonso Mango Lassi,64d74d5a-1763-4941-a905-f0cf6d76d776,Whole Milk,40.0,ml,41.20,database_recipe,estimated
+alphonso-mango-lassi,Alphonso Mango Lassi,de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),18.0,g,18.00,database_recipe,estimated
+amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,91bd36f8-b7df-4b46-8b1b-baafda51b868,Refined flour,100.0,g,100.00,database_recipe,estimated
+amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,5c840117-ffda-459b-a0d2-3be93a386335,Spiced potato,60.0,g,60.00,database_recipe,estimated
+amritsari-aloo-kulcha,Amritsari Stuffed Kulcha,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,80.0,g,80.00,database_recipe,estimated
+amritsari-fish-tikka,Ajwain Amritsari Fish Fry,66ca03dc-ed29-47a6-9aaa-12cf9d3b6cc3,River sole fillet,140.0,g,140.00,database_recipe,estimated
+amritsari-fish-tikka,Ajwain Amritsari Fish Fry,91bd36f8-b7df-4b46-8b1b-baafda51b868,Gram flour,100.0,g,100.00,database_recipe,estimated
+amritsari-fish-tikka,Ajwain Amritsari Fish Fry,51a01b74-9566-45b1-990b-092e345aef03,Ginger-garlic,12.0,g,12.00,database_recipe,estimated
+belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,63ae396f-f93c-462c-86ee-a0f235a5da99,Dark Chocolate,45.0,g,45.00,database_recipe,estimated
+belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,25.0,g,25.00,database_recipe,estimated
+belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,4539164b-2afd-4765-bd3e-712e0b0d60e8,Whole Egg,1.0,piece,50.00,database_recipe,estimated
+belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),25.0,g,25.00,database_recipe,estimated
+belgian-chocolate-brownie,Warm Belgian Dark Chocolate Brownie,91bd36f8-b7df-4b46-8b1b-baafda51b868,Refined Wheat Flour (Maida),22.0,g,22.00,database_recipe,estimated
+biscoff-baked-cheesecake,Classic New York Baked Cheesecake,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Cream cheese,80.0,g,80.00,database_recipe,estimated
+biscoff-baked-cheesecake,Classic New York Baked Cheesecake,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Heavy cream,80.0,g,80.00,database_recipe,estimated
+blistered-garlic-naan,Blistered Garlic Butter Naan,91bd36f8-b7df-4b46-8b1b-baafda51b868,Refined wheat flour,100.0,g,100.00,database_recipe,estimated
+blistered-garlic-naan,Blistered Garlic Butter Naan,5e3666e2-0660-402f-81e9-d3cafb658078,Yoghurt & milk starter,80.0,g,80.00,database_recipe,estimated
+blistered-garlic-naan,Blistered Garlic Butter Naan,51a01b74-9566-45b1-990b-092e345aef03,Minced roasted garlic,12.0,g,12.00,database_recipe,estimated
+blistered-garlic-naan,Blistered Garlic Butter Naan,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Long-grain rice,100.0,g,100.00,database_recipe,estimated
+burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,51a01b74-9566-45b1-990b-092e345aef03,Crispy garlic,12.0,g,12.00,database_recipe,estimated
+burnt-garlic-veg-fried-rice,Burnt Garlic Veg Fried Rice,e2b16d3a-627a-49fe-b652-777280ff8eaf,Spring onion,60.0,g,60.00,database_recipe,estimated
+butter-tandoori-roti,Tandoori Butter Roti,3a82fcca-6e54-4387-b1d3-1a43a2178a72,Whole wheat flour,100.0,g,100.00,database_recipe,estimated
+butter-tandoori-roti,Tandoori Butter Roti,c1f4e341-1ea8-436d-83c5-f42b876f4926,Salt,5.0,g,5.00,database_recipe,estimated
+butter-tandoori-roti,Tandoori Butter Roti,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,80.0,g,80.00,database_recipe,estimated
+chana-masala-pindi,Pindi Chana Masala,147f075c-1e50-473f-9246-67a306a1a4c7,Chickpeas,70.0,g,70.00,database_recipe,estimated
+chana-masala-pindi,Pindi Chana Masala,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+chana-masala-pindi,Pindi Chana Masala,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,60.0,g,60.00,database_recipe,estimated
+chana-masala-pindi,Pindi Chana Masala,51a01b74-9566-45b1-990b-092e345aef03,Ginger,12.0,g,12.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,30637329-f730-461a-bfdb-75f5c181537d,Chicken (Boneless / Leg),200.0,g,200.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,45.0,g,45.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,10.0,g,10.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,51a01b74-9566-45b1-990b-092e345aef03,Ginger-Garlic Paste,12.0,g,12.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,f204bde2-ee02-4527-84dc-608e7bd7d373,Indian Spices Blend (Garam Masala / Chilli / Turmeric),6.0,g,6.00,database_recipe,estimated
+charcoal-tandoori-chicken,Charcoal Tandoori Chicken,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+cheese-chilli-naan,Cheese & Green Chilli Naan,91bd36f8-b7df-4b46-8b1b-baafda51b868,Fermented wheat dough,100.0,g,100.00,database_recipe,estimated
+cheese-chilli-naan,Cheese & Green Chilli Naan,2535c537-7cbe-4820-8b56-ad4b29fceb46,Cheddar,80.0,g,80.00,database_recipe,estimated
+cheese-chilli-naan,Cheese & Green Chilli Naan,2535c537-7cbe-4820-8b56-ad4b29fceb46,Mozzarella,80.0,g,80.00,database_recipe,estimated
+cheese-chilli-naan,Cheese & Green Chilli Naan,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green chillies,60.0,g,60.00,database_recipe,estimated
+cheese-chilli-naan,Cheese & Green Chilli Naan,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,80.0,g,80.00,database_recipe,estimated
+chicken-65-hyderabadi,Hyderabadi Chicken 65,30637329-f730-461a-bfdb-75f5c181537d,Boneless chicken,150.0,g,150.00,database_recipe,estimated
+chicken-65-hyderabadi,Hyderabadi Chicken 65,51a01b74-9566-45b1-990b-092e345aef03,Garlic,12.0,g,12.00,database_recipe,estimated
+chicken-65-hyderabadi,Hyderabadi Chicken 65,5e3666e2-0660-402f-81e9-d3cafb658078,Yoghurt,80.0,g,80.00,database_recipe,estimated
+chicken-65-hyderabadi,Hyderabadi Chicken 65,f204bde2-ee02-4527-84dc-608e7bd7d373,Red chilli,5.0,g,5.00,database_recipe,estimated
+chicken-fried-rice,Wok Chicken Fried Rice,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Jasmine/basmati rice,100.0,g,100.00,database_recipe,estimated
+chicken-fried-rice,Wok Chicken Fried Rice,30637329-f730-461a-bfdb-75f5c181537d,Chicken,150.0,g,150.00,database_recipe,estimated
+chicken-fried-rice,Wok Chicken Fried Rice,4539164b-2afd-4765-bd3e-712e0b0d60e8,Egg,2.0,piece,100.00,database_recipe,estimated
+chicken-fried-rice,Wok Chicken Fried Rice,036c7b5c-c49d-4d7b-bd65-8bafc22e9666,Soy sauce,12.0,g,12.00,database_recipe,estimated
+chicken-fried-rice,Wok Chicken Fried Rice,e2b16d3a-627a-49fe-b652-777280ff8eaf,Spring onion,60.0,g,60.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,30637329-f730-461a-bfdb-75f5c181537d,Chicken tikka,150.0,g,150.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,60.0,g,60.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,51a01b74-9566-45b1-990b-092e345aef03,Ginger-garlic,12.0,g,12.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Cream,80.0,g,80.00,database_recipe,estimated
+chicken-tikka-masala,Charred Chicken Tikka Masala,f204bde2-ee02-4527-84dc-608e7bd7d373,Garam masala,5.0,g,5.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,80.0,g,80.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,6584c19f-931e-44b4-84a6-c5e3ab347fd7,Bell peppers,60.0,g,60.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,51a01b74-9566-45b1-990b-092e345aef03,Garlic,12.0,g,12.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,63ae396f-f93c-462c-86ee-a0f235a5da99,Dark soy,40.0,g,40.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green chillies,60.0,g,60.00,database_recipe,estimated
+chilli-paneer-dry,Wok-Tossed Chilli Paneer,e2b16d3a-627a-49fe-b652-777280ff8eaf,Spring onion,60.0,g,60.00,database_recipe,estimated
+classic-tiramisu-cup,Espresso Mascarpone Tiramisu,2535c537-7cbe-4820-8b56-ad4b29fceb46,Mascarpone cheese,80.0,g,80.00,database_recipe,estimated
+classic-tiramisu-cup,Espresso Mascarpone Tiramisu,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Cream,80.0,g,80.00,database_recipe,estimated
+crispy-corn-pepper,Crispy Corn & Pepper,8b47b4ef-7ac0-450d-aa01-013cab34518f,Sweet Corn,200.0,g,200.00,database_recipe,estimated
+crispy-corn-pepper,Crispy Corn & Pepper,9a2c3f6f-4f59-4110-ab78-1014529a8e85,Custom Saffron Broth,100.0,g,100.00,database_recipe,estimated
+crispy-hara-bhara-kebab,Hara Bhara Kebab,463da81b-30cd-45da-b3e2-acd83d8f64cd,Spinach,60.0,g,60.00,database_recipe,estimated
+crispy-hara-bhara-kebab,Hara Bhara Kebab,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green peas,60.0,g,60.00,database_recipe,estimated
+crispy-hara-bhara-kebab,Hara Bhara Kebab,5c840117-ffda-459b-a0d2-3be93a386335,Potato,60.0,g,60.00,database_recipe,estimated
+crispy-hara-bhara-kebab,Hara Bhara Kebab,51a01b74-9566-45b1-990b-092e345aef03,Ginger,12.0,g,12.00,database_recipe,estimated
+crispy-hara-bhara-kebab,Hara Bhara Kebab,e391b76b-f66f-4e0e-92b6-fab907fa130a,Cashew,15.0,g,15.00,database_recipe,estimated
+dhaba-egg-curry,Dhaba Masala Egg Curry,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+dhaba-egg-curry,Dhaba Masala Egg Curry,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,60.0,g,60.00,database_recipe,estimated
+dhaba-egg-curry,Dhaba Masala Egg Curry,f204bde2-ee02-4527-84dc-608e7bd7d373,Turmeric,5.0,g,5.00,database_recipe,estimated
+flaky-malabar-parotta,Flaky Laccha Paratha,3a82fcca-6e54-4387-b1d3-1a43a2178a72,Whole-wheat flour,100.0,g,100.00,database_recipe,estimated
+flaky-malabar-parotta,Flaky Laccha Paratha,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+flaky-malabar-parotta,Flaky Laccha Paratha,c1f4e341-1ea8-436d-83c5-f42b876f4926,Sea salt,5.0,g,5.00,database_recipe,estimated
+french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Vanilla pastry cream,80.0,g,80.00,database_recipe,estimated
+french-butter-croissant-pastry,Almond Chocolate Mille-Feuille Pastry,63ae396f-f93c-462c-86ee-a0f235a5da99,Dark chocolate,40.0,g,40.00,database_recipe,estimated
+gajar-ka-halwa,Warm Gajar Ka Halwa,64d74d5a-1763-4941-a905-f0cf6d76d776,Whole milk,80.0,g,80.00,database_recipe,estimated
+gajar-ka-halwa,Warm Gajar Ka Halwa,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+gajar-ka-halwa,Warm Gajar Ka Halwa,7bbe06be-4c2a-44e2-93cb-41f175afb954,Khoya,80.0,g,80.00,database_recipe,estimated
+ghee-podi-idli,Ghee Podi Mini Idli,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Steamed rice cakes,100.0,g,100.00,database_recipe,estimated
+ghee-podi-idli,Ghee Podi Mini Idli,f0170033-30f6-47e5-942b-81a5dba5c509,Roasted lentil podi,70.0,g,70.00,database_recipe,estimated
+ghee-podi-idli,Ghee Podi Mini Idli,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+goan-fish-curry,Coastal Coconut Fish Curry,00b4ae16-4435-45e2-8579-004cca647e6b,Coconut milk,80.0,ml,80.80,database_recipe,estimated
+goan-fish-curry,Coastal Coconut Fish Curry,f204bde2-ee02-4527-84dc-608e7bd7d373,Kashmiri chilli,5.0,g,5.00,database_recipe,estimated
+hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,e8c2a639-f3cc-4252-9bd7-4d304e8177c2,Minced lamb shoulder,150.0,g,150.00,database_recipe,estimated
+hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Fresh ginger & green chillies,60.0,g,60.00,database_recipe,estimated
+hand-minced-lamb-seekh,Hand-Minced Lamb Seekh Kebab,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),7bbe06be-4c2a-44e2-93cb-41f175afb954,Khoya / Mawa,55.0,g,55.00,database_recipe,estimated
+hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),91bd36f8-b7df-4b46-8b1b-baafda51b868,Refined Wheat Flour (Maida),15.0,g,15.00,database_recipe,estimated
+hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),32.0,g,32.00,database_recipe,estimated
+hot-gulab-jamun,Warm Gulab Jamun (2 Pcs),1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,10.0,g,10.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,30637329-f730-461a-bfdb-75f5c181537d,Chicken (Boneless / Leg),180.0,g,180.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati Rice (Raw),130.0,g,130.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,40.0,g,40.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,18.0,g,18.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,f204bde2-ee02-4527-84dc-608e7bd7d373,Indian Spices Blend (Garam Masala / Chilli / Turmeric),6.0,g,6.00,database_recipe,estimated
+hyderabadi-chicken-dum-biryani,Hyderabadi Chicken Dum Biryani,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.5,g,2.50,database_recipe,estimated
+hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Aged basmati rice,100.0,g,100.00,database_recipe,estimated
+hyderabadi-egg-biryani,Hyderabadi Egg Dum Biryani,64d74d5a-1763-4941-a905-f0cf6d76d776,Saffron milk,80.0,g,80.00,database_recipe,estimated
+hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,e8c2a639-f3cc-4252-9bd7-4d304e8177c2,Lamb shoulder,150.0,g,150.00,database_recipe,estimated
+hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,f204bde2-ee02-4527-84dc-608e7bd7d373,Kashmiri chilli,5.0,g,5.00,database_recipe,estimated
+hyderabadi-mutton-rogan-josh,Mutton Rogan Josh,5e3666e2-0660-402f-81e9-d3cafb658078,Hung curd,80.0,g,80.00,database_recipe,estimated
+jeera-peas-pulao,Subz Jeera Pulao,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Aged basmati rice,100.0,g,100.00,database_recipe,estimated
+jeera-peas-pulao,Subz Jeera Pulao,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green peas,60.0,g,60.00,database_recipe,estimated
+jeera-peas-pulao,Subz Jeera Pulao,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee,80.0,g,80.00,database_recipe,estimated
+kadai-chicken-classic,Desi Kadai Chicken,30637329-f730-461a-bfdb-75f5c181537d,Chicken cuts,150.0,g,150.00,database_recipe,estimated
+kadai-chicken-classic,Desi Kadai Chicken,6584c19f-931e-44b4-84a6-c5e3ab347fd7,Bell peppers,60.0,g,60.00,database_recipe,estimated
+kadai-chicken-classic,Desi Kadai Chicken,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,60.0,g,60.00,database_recipe,estimated
+kadai-paneer-capsicum,Roasted Kadai Paneer,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Fresh paneer,80.0,g,80.00,database_recipe,estimated
+kadai-paneer-capsicum,Roasted Kadai Paneer,6584c19f-931e-44b4-84a6-c5e3ab347fd7,Green & red bell peppers,60.0,g,60.00,database_recipe,estimated
+kadai-paneer-capsicum,Roasted Kadai Paneer,64d74d5a-1763-4941-a905-f0cf6d76d776,Whole dried red chillies,80.0,g,80.00,database_recipe,estimated
+kadai-paneer-capsicum,Roasted Kadai Paneer,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati rice,100.0,g,100.00,database_recipe,estimated
+kashmiri-veg-dum-pulao,Kashmiri Zafrani Veg Pulao,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,80.0,g,80.00,database_recipe,estimated
+kesar-pista-kulfi,Matka Kesar Pista Kulfi,64d74d5a-1763-4941-a905-f0cf6d76d776,Reduced milk,80.0,g,80.00,database_recipe,estimated
+kesar-rasmalai,Chilled Kesar Rasmalai,2535c537-7cbe-4820-8b56-ad4b29fceb46,Chhena (cottage cheese),80.0,g,80.00,database_recipe,estimated
+kesar-rasmalai,Chilled Kesar Rasmalai,64d74d5a-1763-4941-a905-f0cf6d76d776,Reduced milk,80.0,g,80.00,database_recipe,estimated
+madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,64d74d5a-1763-4941-a905-f0cf6d76d776,Whole milk,80.0,g,80.00,database_recipe,estimated
+madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Fresh cream,80.0,g,80.00,database_recipe,estimated
+madagascar-vanilla-ice-cream,Madagascar Vanilla Bean Ice Cream,de835508-5eed-4621-8018-a4d9cc016b10,Sugar,22.0,g,22.00,database_recipe,estimated
+malabar-prawn-moilee,Malabar Prawn Roast,61f505a5-2c71-468d-a7fd-d7a40280e1fc,King prawns,140.0,g,140.00,database_recipe,estimated
+malabar-prawn-moilee,Malabar Prawn Roast,9c57c671-6b20-42a1-9a4a-ed079a002bc6,Coconut oil,12.0,ml,10.92,database_recipe,estimated
+malabar-prawn-moilee,Malabar Prawn Roast,f0170033-30f6-47e5-942b-81a5dba5c509,Black pepper,70.0,g,70.00,database_recipe,estimated
+malai-kofta-royal,Shahi Malai Kofta,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,80.0,g,80.00,database_recipe,estimated
+malai-kofta-royal,Shahi Malai Kofta,5c840117-ffda-459b-a0d2-3be93a386335,Potato,60.0,g,60.00,database_recipe,estimated
+malai-kofta-royal,Shahi Malai Kofta,e391b76b-f66f-4e0e-92b6-fab907fa130a,Cashew,15.0,g,15.00,database_recipe,estimated
+malai-kofta-royal,Shahi Malai Kofta,0eb49cd8-35c9-4812-904d-fa306bea1809,Almond,15.0,g,15.00,database_recipe,estimated
+malai-kofta-royal,Shahi Malai Kofta,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Fresh cream,80.0,g,80.00,database_recipe,estimated
+mango-pannacotta,Alphonso Mango Panna Cotta,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Fresh cream,80.0,g,80.00,database_recipe,estimated
+mango-pannacotta,Alphonso Mango Panna Cotta,98f6d4fc-d887-4d85-9ee2-b305d3c37b1d,Alphonso mango puree,80.0,g,80.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati Rice (Raw),75.0,g,75.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,f0170033-30f6-47e5-942b-81a5dba5c509,Urad Dal (Black Lentil),25.0,g,25.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,5c840117-ffda-459b-a0d2-3be93a386335,Potato,110.0,g,110.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,30.0,g,30.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,10.0,g,10.00,database_recipe,estimated
+masala-dosa-classic,Classic Mysore Masala Dosa,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,1.5,g,1.50,database_recipe,estimated
+medu-vada-sambar,Crisp Medu Vada & Sambar,f0170033-30f6-47e5-942b-81a5dba5c509,Urad dal,70.0,g,70.00,database_recipe,estimated
+medu-vada-sambar,Crisp Medu Vada & Sambar,f0170033-30f6-47e5-942b-81a5dba5c509,Black peppercorns,70.0,g,70.00,database_recipe,estimated
+medu-vada-sambar,Crisp Medu Vada & Sambar,51a01b74-9566-45b1-990b-092e345aef03,Ginger,12.0,g,12.00,database_recipe,estimated
+murgh-malai-tikka,Murgh Malai Kebab,30637329-f730-461a-bfdb-75f5c181537d,Chicken breast,150.0,g,150.00,database_recipe,estimated
+murgh-malai-tikka,Murgh Malai Kebab,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Fresh cream,80.0,g,80.00,database_recipe,estimated
+murgh-malai-tikka,Murgh Malai Kebab,2535c537-7cbe-4820-8b56-ad4b29fceb46,Processed cheese,80.0,g,80.00,database_recipe,estimated
+murgh-malai-tikka,Murgh Malai Kebab,6584c19f-931e-44b4-84a6-c5e3ab347fd7,White pepper,60.0,g,60.00,database_recipe,estimated
+murgh-malai-tikka,Murgh Malai Kebab,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green cardamom,60.0,g,60.00,database_recipe,estimated
+mutton-keema-matar,Dhaba Mutton Keema Matar,e8c2a639-f3cc-4252-9bd7-4d304e8177c2,Minced mutton,150.0,g,150.00,database_recipe,estimated
+mutton-keema-matar,Dhaba Mutton Keema Matar,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green peas,60.0,g,60.00,database_recipe,estimated
+mutton-keema-matar,Dhaba Mutton Keema Matar,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+mutton-keema-matar,Dhaba Mutton Keema Matar,51a01b74-9566-45b1-990b-092e345aef03,Ginger,12.0,g,12.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,e8c2a639-f3cc-4252-9bd7-4d304e8177c2,Mutton / Goat / Lamb,180.0,g,180.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati Rice (Raw),130.0,g,130.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,40.0,g,40.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,60.0,g,60.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,20.0,g,20.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,f204bde2-ee02-4527-84dc-608e7bd7d373,Indian Spices Blend (Garam Masala / Chilli / Turmeric),6.0,g,6.00,database_recipe,estimated
+nizami-goat-dum-biryani,Nizami Goat Dum Biryani,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.5,g,2.50,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,30637329-f730-461a-bfdb-75f5c181537d,Chicken (Boneless / Leg),170.0,g,170.00,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,120.0,g,120.00,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,22.0,g,22.00,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Heavy Cream,30.0,ml,29.70,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,e391b76b-f66f-4e0e-92b6-fab907fa130a,Cashew Nut,15.0,g,15.00,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),4.0,g,4.00,database_recipe,estimated
+old-delhi-butter-chicken,Old Delhi Butter Chicken,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,63ae396f-f93c-462c-86ee-a0f235a5da99,Dark chocolate ganache,40.0,g,40.00,database_recipe,estimated
+opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Fresh cream,80.0,g,80.00,database_recipe,estimated
+opera-chocolate-truffle-cake,Dark Chocolate Truffle Cake,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,80.0,g,80.00,database_recipe,estimated
+overnight-dal-makhani,24-Hour Dal Makhani,f0170033-30f6-47e5-942b-81a5dba5c509,Whole black urad lentils,70.0,g,70.00,database_recipe,estimated
+overnight-dal-makhani,24-Hour Dal Makhani,fb1a9caf-7f75-4aba-bbb7-fd234514685c,White butter & cream,80.0,g,80.00,database_recipe,estimated
+overnight-dal-makhani,24-Hour Dal Makhani,51a01b74-9566-45b1-990b-092e345aef03,Ginger & Kashmiri chilli,12.0,g,12.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,140.0,g,140.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,463da81b-30cd-45da-b3e2-acd83d8f64cd,Spinach (Palak),180.0,g,180.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,40.0,g,40.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,12.0,g,12.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,51a01b74-9566-45b1-990b-092e345aef03,Ginger-Garlic Paste,10.0,g,10.00,database_recipe,estimated
+palak-paneer-lahsuni,Lahsuni Palak Paneer,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,150.0,g,150.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,110.0,g,110.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,20.0,g,20.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Heavy Cream,25.0,ml,24.75,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,e391b76b-f66f-4e0e-92b6-fab907fa130a,Cashew Nut,15.0,g,15.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),4.0,g,4.00,database_recipe,estimated
+paneer-butter-masala,Paneer Butter Masala,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+pepper-chicken-roast,Guntur Pepper Chicken,30637329-f730-461a-bfdb-75f5c181537d,Chicken thigh,150.0,g,150.00,database_recipe,estimated
+pepper-chicken-roast,Guntur Pepper Chicken,f0170033-30f6-47e5-942b-81a5dba5c509,Tellicherry black pepper,70.0,g,70.00,database_recipe,estimated
+pepper-chicken-roast,Guntur Pepper Chicken,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee,80.0,g,80.00,database_recipe,estimated
+royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,64d74d5a-1763-4941-a905-f0cf6d76d776,Milk,80.0,g,80.00,database_recipe,estimated
+royal-paan-ice-cream,Calcutta Meetha Paan Ice Cream,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Cream,80.0,g,80.00,database_recipe,estimated
+saffron-pistachio-phirni,Chilled Saffron Phirni,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Ground basmati rice,100.0,g,100.00,database_recipe,estimated
+saffron-pistachio-phirni,Chilled Saffron Phirni,64d74d5a-1763-4941-a905-f0cf6d76d776,Whole milk,80.0,g,80.00,database_recipe,estimated
+saffron-pistachio-phirni,Chilled Saffron Phirni,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Saffron & green cardamom,60.0,g,60.00,database_recipe,estimated
+saffron-pistachio-phirni,Chilled Saffron Phirni,de835508-5eed-4621-8018-a4d9cc016b10,Cane sugar,22.0,g,22.00,database_recipe,estimated
+shahi-tukda-hyderabadi,Hyderabadi Double Ka Meetha,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee,80.0,g,80.00,database_recipe,estimated
+sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,63ae396f-f93c-462c-86ee-a0f235a5da99,Chocolate brownie,40.0,g,40.00,database_recipe,estimated
+sizzling-brownie-sundae,Sizzling Walnut Brownie Sundae,7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Vanilla ice cream,80.0,g,80.00,database_recipe,estimated
+smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,61f505a5-2c71-468d-a7fd-d7a40280e1fc,King prawns,140.0,g,140.00,database_recipe,estimated
+smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,51a01b74-9566-45b1-990b-092e345aef03,Roasted garlic,12.0,g,12.00,database_recipe,estimated
+smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,f0170033-30f6-47e5-942b-81a5dba5c509,Tellicherry black pepper,70.0,g,70.00,database_recipe,estimated
+smoked-chilli-ghee-prawns,Smoked Chilli & Garlic Prawns,1fa5eb57-0149-45bb-8212-fefbaed77a94,Clarified butter,80.0,g,80.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati Rice (Raw),130.0,g,130.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,60.0,g,60.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green Peas,40.0,g,40.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,5c840117-ffda-459b-a0d2-3be93a386335,Potato,60.0,g,60.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,50.0,g,50.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,40.0,g,40.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,15.0,g,15.00,database_recipe,estimated
+subz-handi-dum-biryani,Subz Handi Dum Biryani,c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,2.0,g,2.00,database_recipe,estimated
+tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,cefd91dd-09e8-4707-a672-7fa737901a94,Button mushrooms,60.0,g,60.00,database_recipe,estimated
+tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,80.0,g,80.00,database_recipe,estimated
+tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,5e3666e2-0660-402f-81e9-d3cafb658078,Hung yoghurt,80.0,g,80.00,database_recipe,estimated
+tandoori-stuffed-mushroom,Tandoori Stuffed Mushroom,f204bde2-ee02-4527-84dc-608e7bd7d373,Yellow chilli,5.0,g,5.00,database_recipe,estimated
+tawa-mutton-pepper,Tawa Mutton Roast,30637329-f730-461a-bfdb-75f5c181537d,Boneless mutton,150.0,g,150.00,database_recipe,estimated
+tawa-mutton-pepper,Tawa Mutton Roast,f0170033-30f6-47e5-942b-81a5dba5c509,Black pepper,70.0,g,70.00,database_recipe,estimated
+tawa-mutton-pepper,Tawa Mutton Roast,1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee,80.0,g,80.00,database_recipe,estimated
+veg-hakka-noodles,Street-Style Veg Hakka Noodles,91bd36f8-b7df-4b46-8b1b-baafda51b868,Wheat noodles,100.0,g,100.00,database_recipe,estimated
+veg-hakka-noodles,Street-Style Veg Hakka Noodles,6584c19f-931e-44b4-84a6-c5e3ab347fd7,Capsicum,60.0,g,60.00,database_recipe,estimated
+veg-hakka-noodles,Street-Style Veg Hakka Noodles,036c7b5c-c49d-4d7b-bd65-8bafc22e9666,Soy sauce,12.0,g,12.00,database_recipe,estimated
+veg-hakka-noodles,Street-Style Veg Hakka Noodles,6584c19f-931e-44b4-84a6-c5e3ab347fd7,White pepper,60.0,g,60.00,database_recipe,estimated
+veg-manchurian-gravy,Veg Manchurian,51a01b74-9566-45b1-990b-092e345aef03,Garlic,12.0,g,12.00,database_recipe,estimated
+veg-manchurian-gravy,Veg Manchurian,036c7b5c-c49d-4d7b-bd65-8bafc22e9666,Soy sauce,12.0,g,12.00,database_recipe,estimated

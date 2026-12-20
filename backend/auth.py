@@ -37,6 +37,10 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "staff.manage",
         "settings.write",
         "audit.read",
+        "tables.read",
+        "tables.write",
+        "reservations.read",
+        "reservations.write",
     },
     "restaurant_manager": {
         "menu.read",
@@ -57,6 +61,10 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "analytics.export",
         "content.write",
         "audit.read",
+        "tables.read",
+        "tables.write",
+        "reservations.read",
+        "reservations.write",
     },
     "staff": {
         "menu.read",
@@ -64,6 +72,9 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "orders.read",
         "orders.update",
         "inventory.read",
+        "tables.read",
+        "reservations.read",
+        "reservations.write",
     },
 }
 

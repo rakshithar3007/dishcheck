@@ -24,8 +24,10 @@
   const SECTION_TITLES = {
     dashboard: ["RESTAURANT CONTROL PANEL", "Dashboard Overview"],
     menu: ["MENU & AVAILABILITY", "Menu Management"],
+    nutrition: ["IFCT / USDA CALCULATOR", "Ingredient & Dish Nutrition"],
     categories: ["MENU STRUCTURE", "Category Management"],
     orders: ["KITCHEN DISPATCH", "Order Management"],
+    tables: ["FLOOR & BOOKINGS", "Table & Reservation Management"],
     payments: ["GATEWAY VERIFIED LEDGER", "Payment Management"],
     reviews: ["DISHCHECK MODERATION", "Dish Reviews"],
     "google-reviews": ["EXTERNAL REPUTATION", "Google Restaurant Reviews"],
@@ -182,11 +184,17 @@
         case "menu":
           await renderMenu(root);
           break;
+        case "nutrition":
+          await window.AdminNutrition?.render?.(root, { apiFetch, showToast, escapeHtml, hasPerm });
+          break;
         case "categories":
           await renderCategories(root);
           break;
         case "orders":
           await renderOrders(root);
+          break;
+        case "tables":
+          await window.AdminTablesReservations?.render?.(root, { apiFetch, showToast, escapeHtml, hasPerm });
           break;
         case "payments":
           await renderPayments(root);

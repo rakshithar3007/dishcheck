@@ -3459,6 +3459,8 @@
       }
       return false;
     };
+    window.RESTAURANT = RESTAURANT;
+    window.DishCheckRestaurant = RESTAURANT;
     if (window.DishCheckAI) {
       window.DishCheckAI.mount(RESTAURANT);
     }

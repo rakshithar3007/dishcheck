@@ -1,0 +1,38 @@
+ingredient_id,ingredient_name,category,calories_per_100g,protein_per_100g,carbohydrates_per_100g,total_fat_per_100g,saturated_fat_per_100g,total_sugar_per_100g,added_sugar_per_100g,fibre_per_100g,sodium_mg_per_100g,source,verification_status
+0eb49cd8-35c9-4812-904d-fa306bea1809,Almond / Pistachio,nut,579.00,21.20,21.60,49.90,3.80,4.40,0.00,12.50,1.00,USDA FoodData Central,verified
+98f6d4fc-d887-4d85-9ee2-b305d3c37b1d,Alphonso Mango Pulp,fruit,65.00,0.80,16.00,0.40,0.10,13.70,0.00,1.60,2.00,IFCT 2017,verified
+7b8f469b-29c3-49dd-8cb1-2d11e9b91a1e,Basmati Rice (Raw),grain,356.00,7.90,78.20,0.50,0.10,0.10,0.00,1.40,5.00,IFCT 2017,verified
+fb1a9caf-7f75-4aba-bbb7-fd234514685c,Butter,dairy,717.00,0.90,0.10,81.10,51.40,0.10,0.00,0.00,643.00,USDA FoodData Central,verified
+cefd91dd-09e8-4707-a672-7fa737901a94,Button Mushroom,vegetable,22.00,3.10,3.30,0.30,0.00,2.00,0.00,1.00,5.00,USDA FoodData Central,verified
+6584c19f-931e-44b4-84a6-c5e3ab347fd7,Capsicum / Bell Pepper,vegetable,20.00,0.90,4.60,0.20,0.00,2.40,0.00,1.70,3.00,USDA FoodData Central,verified
+e391b76b-f66f-4e0e-92b6-fab907fa130a,Cashew Nut,nut,582.00,18.80,25.50,45.20,8.00,5.90,0.00,3.30,12.00,IFCT 2017,verified
+2535c537-7cbe-4820-8b56-ad4b29fceb46,Cheddar / Mozzarella Cheese,dairy,300.00,22.20,2.20,22.40,13.20,1.00,0.00,0.00,627.00,USDA FoodData Central,verified
+30637329-f730-461a-bfdb-75f5c181537d,Chicken (Boneless / Leg),meat,172.00,20.90,0.00,9.30,2.50,0.00,0.00,0.00,82.00,IFCT 2017,verified
+147f075c-1e50-473f-9246-67a306a1a4c7,Chickpeas (Kabuli Chana),legume,364.00,19.30,60.70,6.00,0.60,10.70,0.00,17.40,24.00,USDA FoodData Central,verified
+00b4ae16-4435-45e2-8579-004cca647e6b,Coconut Milk,dairy_alt,197.00,2.00,2.80,21.30,18.90,2.80,0.00,0.00,13.00,USDA FoodData Central,verified
+9c57c671-6b20-42a1-9a4a-ed079a002bc6,Cooking Oil (Refined Vegetable),oil,884.00,0.00,0.00,100.00,14.50,0.00,0.00,0.00,0.00,USDA FoodData Central,verified
+63ae396f-f93c-462c-86ee-a0f235a5da99,Dark Chocolate,sweet,546.00,4.90,61.20,31.30,18.50,47.90,45.00,7.00,24.00,USDA FoodData Central,verified
+66ca03dc-ed29-47a6-9aaa-12cf9d3b6cc3,Fish Fillet,seafood,116.00,19.60,0.00,3.80,1.00,0.00,0.00,0.00,65.00,IFCT 2017,verified
+1fa5eb57-0149-45bb-8212-fefbaed77a94,Ghee / Clarified Butter,dairy,900.00,0.00,0.00,99.80,61.90,0.00,0.00,0.00,0.00,IFCT 2017,verified
+51a01b74-9566-45b1-990b-092e345aef03,Ginger-Garlic Paste,condiment,115.00,4.30,24.00,0.60,0.10,1.30,0.00,2.10,15.00,IFCT 2017,verified
+be3ed257-ad8e-4da3-b2c6-0cb0f8f2640a,Green Peas,vegetable,81.00,5.40,14.50,0.40,0.10,5.70,0.00,5.70,5.00,USDA FoodData Central,verified
+7668a63c-d7bb-41c5-86f5-4d0d7eae5492,Heavy Cream,dairy,340.00,2.80,2.70,36.10,23.00,2.90,0.00,0.00,27.00,USDA FoodData Central,verified
+5e3666e2-0660-402f-81e9-d3cafb658078,Hung Yoghurt / Curd,dairy,60.00,3.10,3.00,4.00,2.50,3.00,0.00,0.00,32.00,IFCT 2017,verified
+f204bde2-ee02-4527-84dc-608e7bd7d373,Indian Spices Blend (Garam Masala / Chilli / Turmeric),spice,295.00,11.20,52.00,9.80,1.60,3.20,0.00,24.00,45.00,IFCT 2017,verified
+7bbe06be-4c2a-44e2-93cb-41f175afb954,Khoya / Mawa,dairy,421.00,14.60,20.50,31.20,19.50,19.00,0.00,0.00,130.00,IFCT 2017,verified
+e8c2a639-f3cc-4252-9bd7-4d304e8177c2,Mutton / Goat / Lamb,meat,194.00,18.50,0.00,13.30,5.60,0.00,0.00,0.00,72.00,IFCT 2017,verified
+e2b16d3a-627a-49fe-b652-777280ff8eaf,Onion,vegetable,48.00,1.50,9.60,0.20,0.00,4.20,0.00,2.40,4.00,IFCT 2017,verified
+4857a244-0e13-4cd6-80ed-75b2d4e07fbc,Paneer,dairy,265.00,18.30,1.20,20.80,13.10,1.20,0.00,0.00,22.00,IFCT 2017,verified
+5c840117-ffda-459b-a0d2-3be93a386335,Potato,vegetable,77.00,2.00,17.50,0.10,0.00,0.80,0.00,2.20,6.00,IFCT 2017,verified
+61f505a5-2c71-468d-a7fd-d7a40280e1fc,Prawns / Shrimp,seafood,85.00,20.10,0.00,0.50,0.10,0.00,0.00,0.00,119.00,IFCT 2017,verified
+91bd36f8-b7df-4b46-8b1b-baafda51b868,Refined Wheat Flour (Maida),grain,352.00,10.40,74.30,0.80,0.10,0.30,0.00,2.70,2.00,IFCT 2017,verified
+036c7b5c-c49d-4d7b-bd65-8bafc22e9666,Soy Sauce,condiment,53.00,8.10,4.90,0.60,0.10,0.40,0.00,0.80,5493.00,USDA FoodData Central,verified
+463da81b-30cd-45da-b3e2-acd83d8f64cd,Spinach (Palak),vegetable,24.00,2.10,2.10,0.60,0.10,0.40,0.00,2.40,42.00,IFCT 2017,verified
+de835508-5eed-4621-8018-a4d9cc016b10,Sugar (White Granulated),sweetener,387.00,0.00,100.00,0.00,0.00,99.80,99.80,0.00,1.00,USDA FoodData Central,verified
+8b47b4ef-7ac0-450d-aa01-013cab34518f,Sweet Corn,vegetable,86.00,3.30,18.70,1.40,0.20,6.30,0.00,2.00,15.00,USDA FoodData Central,verified
+c1f4e341-1ea8-436d-83c5-f42b876f4926,Table Salt,spice,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,38758.00,USDA FoodData Central,verified
+63d6745c-f29c-4710-aa89-a9ee0c914caf,Tomato,vegetable,21.00,0.90,3.60,0.20,0.00,2.60,0.00,1.60,5.00,IFCT 2017,verified
+f0170033-30f6-47e5-942b-81a5dba5c509,Urad Dal (Black Lentil),legume,324.00,23.10,51.00,1.60,0.30,1.10,0.00,11.90,27.00,IFCT 2017,verified
+4539164b-2afd-4765-bd3e-712e0b0d60e8,Whole Egg,egg,143.00,12.60,0.70,9.50,3.10,0.40,0.00,0.00,142.00,IFCT 2017,verified
+64d74d5a-1763-4941-a905-f0cf6d76d776,Whole Milk,dairy,61.00,3.20,4.80,3.30,1.90,5.10,0.00,0.00,43.00,USDA FoodData Central,verified
+3a82fcca-6e54-4387-b1d3-1a43a2178a72,Whole Wheat Flour (Atta),grain,320.00,10.60,64.20,1.50,0.30,0.40,0.00,11.40,2.00,IFCT 2017,verified

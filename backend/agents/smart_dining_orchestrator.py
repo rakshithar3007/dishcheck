@@ -263,20 +263,18 @@ def _run_orchestrator_turn(db: Session, snap: dict[str, Any], state_in: SmartDin
             }
 
         if intent == "nutrition" or any(k in q.lower() for k in ("healthy", "health", "nutritious", "low calorie")):
-            msg = (
-                "I don't have enough verified nutritional information to determine whether this dish is healthy. "
-                "I can share its available ingredients and other menu details instead."
-            )
+            from backend.services.nutrition_service import answer_nutrition_question
+            nut_out = answer_nutrition_question(db, state["restaurant_id"], q, explicit_dish=matched_dish)
             return {
                 **state,
                 "preferences": prefs,
                 "route": "nutrition",
                 "stage": "follow_up",
-                "answer": msg,
-                "structured": {"layout": "insufficient", "heading": "Nutritional Information", "summary": msg, "dishes": []},
-                "sources": [],
+                "answer": nut_out["answer"],
+                "structured": nut_out["structured"],
+                "sources": nut_out.get("sources") or ["postgresql:dish_nutrition"],
                 "evidence": [],
-                "tools_used": [],
+                "tools_used": ["dish_nutrition"],
                 "actions": ["show_menu"],
             }
 

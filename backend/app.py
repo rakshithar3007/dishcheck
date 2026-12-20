@@ -10,7 +10,16 @@ from backend.auth import decode_user_from_token, extract_token_from_request
 from backend.config import settings
 from backend.database import Base, SessionLocal, engine, ensure_schema_extensions
 from backend.api import agent_routes, smart_dining_routes
-from backend.routes import admin_auth, admin_dashboard, admin_menu, admin_operations, public
+from backend.routes import (
+    admin_auth,
+    admin_dashboard,
+    admin_menu,
+    admin_operations,
+    nutrition_routes,
+    public,
+    tables_reservations_admin,
+    tables_reservations_public,
+)
 from backend.seed import seed_database
 
 
@@ -63,6 +72,10 @@ app.include_router(admin_menu.router)
 app.include_router(admin_operations.router)
 app.include_router(agent_routes.router)
 app.include_router(smart_dining_routes.router)
+app.include_router(tables_reservations_public.router)
+app.include_router(tables_reservations_admin.router)
+app.include_router(nutrition_routes.public_nutrition_router)
+app.include_router(nutrition_routes.admin_nutrition_router)
 
 legacy_review_alias_router = APIRouter(prefix="/api", tags=["Review API Aliases"])
 legacy_review_alias_router.add_api_route("/reviews", public.create_public_review, methods=["POST"])
@@ -143,10 +156,12 @@ def customer_restaurant_route(slug: str):
 
 
 @app.get("/menu")
+@app.get("/reserve")
+@app.get("/reservation/confirmation/{public_token}")
 @app.get("/order-confirmation/{order_id}")
 @app.get("/order-tracking/{order_id}")
 @app.get("/order-review/{order_id}")
-def customer_spa_routes(order_id: str | None = None):
+def customer_spa_routes(order_id: str | None = None, public_token: str | None = None):
     return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 

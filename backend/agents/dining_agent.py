@@ -222,8 +222,13 @@ def run_agentic_chat(
     def node_guard_input(state: AgentState) -> dict[str, Any]:
         q = state["user_query"]
         intent = _detect_intent(q)
-        if intent == "nutrition":
-            return {"blocked_reason": "Not enough information available in this restaurant's menu or approved reviews for nutritional values."}
+        if intent == "nutrition" or any(k in q.lower() for k in ("without ", "remove ", "reduce ", "calorie", "calories", "kcal", "protein", "sodium", "sugar")):
+            from backend.services.nutrition_service import answer_nutrition_question
+            from backend.models import Dish
+            did = explicit_match.id if explicit_match else resolved_dish_id
+            dish_obj = db.query(Dish).filter(Dish.id == did).first() if did else None
+            nut_out = answer_nutrition_question(db, rest.id, q, explicit_dish=dish_obj)
+            return {"blocked_reason": "__NUTRITION__", "preferences": {"__nut_out": nut_out}}
 
         refusal = check_query_safety(q, has_dish_match=bool(explicit_match or resolved_dish_id))
         if refusal:
@@ -244,6 +249,15 @@ def run_agentic_chat(
 
     def node_finalize_blocked(state: AgentState) -> dict[str, Any]:
         reason = state.get("blocked_reason") or INSUFFICIENT_MSG
+        if reason == "__NUTRITION__":
+            nut_out = (state.get("preferences") or {}).get("__nut_out") or {}
+            return {
+                "final_answer": nut_out.get("answer") or INSUFFICIENT_MSG,
+                "structured": nut_out.get("structured") or {"layout": "insufficient", "heading": "Nutrition", "summary": INSUFFICIENT_MSG, "dishes": []},
+                "sources": nut_out.get("sources") or ["postgresql:dish_nutrition"],
+                "executed_tools": ["dish_nutrition"],
+                "evidence": [],
+            }
         return {
             "final_answer": reason,
             "structured": {"layout": "insufficient", "heading": "DishCheck AI Concierge", "summary": reason, "dishes": []},
