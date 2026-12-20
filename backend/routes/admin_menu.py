@@ -13,7 +13,7 @@ from backend.auth import require_permissions
 from backend.config import settings
 from backend.database import get_db
 from backend.models import AdminUser, Category, Dish, DishEvidence, DishReview, OrderItem
-from backend.services.knowledge_builder import build_completeness_report, enrich_and_sync_knowledge
+from backend.services.knowledge_builder import build_completeness_report, enrich_and_sync_knowledge, normalize_nutrition_info
 from backend.services.rag_service import invalidate_rag_cache, sync_live_restaurant_chunks
 from backend.schemas import (
     AvailabilityPatch,
@@ -57,6 +57,7 @@ def _serialize_dish(dish: Dish, cat_name: str, reviews: list[DishReview], order_
         "ingredients": dish.ingredients or [],
         "allergens": dish.allergens or [],
         "dietary_suitability": dish.dietary_suitability or [],
+        "nutrition_info": (dish.knowledge_meta or {}).get("nutrition_info"),
         "average_rating": round(sum(approved) / len(approved), 1) if approved else 0.0,
         "review_count": len(reviews),
         "historical_order_count": order_count,
@@ -183,8 +184,27 @@ def create_admin_dish(
         ingredients=payload.ingredients,
         allergens=payload.allergens,
         dietary_suitability=payload.dietary_suitability or (["Vegetarian"] if payload.is_veg else ["Non-Vegetarian"]),
+        knowledge_meta=(
+            {
+                "nutrition_info": normalize_nutrition_info(
+                    {
+                        "calories_kcal": payload.nutrition_info.calories_kcal,
+                        "protein_g": payload.nutrition_info.protein_g,
+                        "sugar_g": payload.nutrition_info.sugar_g,
+                        "salt_g": payload.nutrition_info.salt_g,
+                        "serving_size": payload.nutrition_info.serving_size,
+                        "source": "admin_entered",
+                        "verification_status": "restaurant_reported_unverified",
+                    }
+                )
+            }
+            if payload.nutrition_info is not None
+            else {}
+        ),
     )
     db.add(dish)
+    db.flush()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     record_audit(
         db,
         restaurant_id=user.restaurant_id,
@@ -195,6 +215,7 @@ def create_admin_dish(
         details={"name": dish.name, "price": float(dish.price), "category": cat.name},
     )
     db.commit()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     invalidate_rag_cache(user.restaurant_id)
     db.refresh(dish)
     return _serialize_dish(dish, cat.name, [], 0)
@@ -220,8 +241,29 @@ def update_admin_dish(
         if not cat:
             raise HTTPException(status_code=400, detail="Target category does not exist.")
 
+    nutrition_provided = "nutrition_info" in payload.model_fields_set
+    raw_nutrition = updates.pop("nutrition_info", None)
+
     for field, value in updates.items():
         setattr(dish, field, value)
+
+    if nutrition_provided:
+        km = dict(dish.knowledge_meta or {})
+        if raw_nutrition is None:
+            km["nutrition_info"] = None
+        else:
+            km["nutrition_info"] = normalize_nutrition_info(
+                {
+                    "calories_kcal": raw_nutrition.get("calories_kcal"),
+                    "protein_g": raw_nutrition.get("protein_g"),
+                    "sugar_g": raw_nutrition.get("sugar_g"),
+                    "salt_g": raw_nutrition.get("salt_g"),
+                    "serving_size": raw_nutrition.get("serving_size"),
+                    "source": "admin_entered",
+                    "verification_status": "restaurant_reported_unverified",
+                }
+            )
+        dish.knowledge_meta = km
 
     if "price" in updates and old_price != dish.price:
         record_audit(
@@ -253,6 +295,7 @@ def update_admin_dish(
         details={"fields": sorted(updates.keys())},
     )
     db.commit()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     invalidate_rag_cache(user.restaurant_id)
     db.refresh(dish)
     cat = db.query(Category).filter(Category.id == dish.category_id).first()
@@ -289,6 +332,7 @@ def toggle_dish_availability(
         },
     )
     db.commit()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     invalidate_rag_cache(user.restaurant_id)
     return {"id": dish.id, "is_available": dish.is_available, "unavailable_until": dish.unavailable_until.isoformat() if dish.unavailable_until else None}
 
@@ -333,6 +377,7 @@ def delete_admin_dish(
         details={"name": name},
     )
     db.commit()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     invalidate_rag_cache(user.restaurant_id)
     return {"id": dish_id, "mode": "deleted"}
 
@@ -566,5 +611,6 @@ def update_knowledge_evidence(
     ):
         ev.verification_status = payload["verification_status"]
     db.commit()
+    enrich_and_sync_knowledge(db, user.restaurant_id)
     invalidate_rag_cache(user.restaurant_id)
     return {"id": ev.id, "verification_status": ev.verification_status, "content": ev.content}

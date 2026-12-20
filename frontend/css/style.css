@@ -6302,3 +6302,75 @@ canvas {
     display: flex;
   }
 }
+
+/* Dish Nutrition Checker (Drawer) */
+.drawer-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+@media (max-width: 520px) {
+  .drawer-nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.drawer-nutrition-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.drawer-nutrition-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.drawer-nutrition-card__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--cream-45, rgba(255, 255, 255, 0.6));
+}
+.drawer-nutrition-card__val {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cream, #f5efe6);
+}
+.nut-badge {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.nut-badge--green {
+  background: rgba(72, 187, 120, 0.15);
+  color: #68d391;
+  border-color: rgba(72, 187, 120, 0.35);
+}
+.nut-badge--amber {
+  background: rgba(233, 163, 59, 0.15);
+  color: #f6ad55;
+  border-color: rgba(233, 163, 59, 0.35);
+}
+.nut-badge--red {
+  background: rgba(229, 62, 62, 0.15);
+  color: #fc8181;
+  border-color: rgba(229, 62, 62, 0.35);
+}
+.nut-badge--neutral {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.drawer-nutrition-meta {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  color: var(--cream-45, rgba(255, 255, 255, 0.6));
+  line-height: 1.45;
+}

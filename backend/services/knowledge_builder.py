@@ -118,6 +118,139 @@ def extract_review_aspects(review: DishReview) -> dict[str, Any]:
     }
 
 
+def classify_nutrition_levels(
+    calories_kcal: float | None = None,
+    protein_g: float | None = None,
+    sugar_g: float | None = None,
+    salt_g: float | None = None,
+) -> dict[str, str | None]:
+    """Classify per-serving nutrition values into Low/Medium/High using application-level guidance.
+
+    These simplified comparisons are for general guidance only, not medical or dietary recommendations.
+    Missing (None) values remain None and are never coerced to zero or classified.
+    """
+    def _cal_level(v: float | None) -> str | None:
+        if v is None:
+            return None
+        if v <= 250.0:
+            return "Low"
+        if v <= 550.0:
+            return "Medium"
+        return "High"
+
+    def _protein_level(v: float | None) -> str | None:
+        if v is None:
+            return None
+        if v < 10.0:
+            return "Low"
+        if v <= 20.0:
+            return "Medium"
+        return "High"
+
+    def _sugar_level(v: float | None) -> str | None:
+        if v is None:
+            return None
+        if v <= 5.0:
+            return "Low"
+        if v <= 15.0:
+            return "Medium"
+        return "High"
+
+    def _salt_level(v: float | None) -> str | None:
+        if v is None:
+            return None
+        if v <= 0.6:
+            return "Low"
+        if v <= 1.5:
+            return "Medium"
+        return "High"
+
+    return {
+        "calories": _cal_level(calories_kcal),
+        "protein": _protein_level(protein_g),
+        "sugar": _sugar_level(sugar_g),
+        "salt": _salt_level(salt_g),
+    }
+
+
+def normalize_nutrition_info(raw_nutrition: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Normalize a nutrition_info dict, returning None if all nutrient values are missing.
+
+    Preserves existing source/verification_status and defaults admin-entered records
+    to 'restaurant_reported_unverified' (never auto-labeling as lab_verified).
+    """
+    if not raw_nutrition or not isinstance(raw_nutrition, dict):
+        return None
+
+    def _to_float_or_none(val: Any) -> float | None:
+        if val is None or val == "":
+            return None
+        try:
+            f = float(val)
+            return round(f, 2) if f >= 0 else None
+        except (TypeError, ValueError):
+            return None
+
+    cal = _to_float_or_none(raw_nutrition.get("calories_kcal"))
+    prot = _to_float_or_none(raw_nutrition.get("protein_g"))
+    sug = _to_float_or_none(raw_nutrition.get("sugar_g"))
+    salt = _to_float_or_none(raw_nutrition.get("salt_g"))
+
+    if cal is None and prot is None and sug is None and salt is None:
+        return None
+
+    serving_size = str(raw_nutrition.get("serving_size") or "").strip() or None
+    source = str(raw_nutrition.get("source") or "").strip() or "admin_entered"
+    data_status = str(raw_nutrition.get("data_status") or "").strip() or (
+        "simulated_demo" if source == "simulated_demo" else "admin_entered"
+    )
+    raw_verif = str(raw_nutrition.get("verification_status") or "").strip()
+    if data_status == "simulated_demo":
+        verification_status = "simulated_demo"
+    elif not raw_verif or (source == "admin_entered" and raw_verif == "lab_verified"):
+        verification_status = "restaurant_reported_unverified"
+    else:
+        verification_status = raw_verif
+
+    return {
+        "calories_kcal": cal,
+        "protein_g": prot,
+        "sugar_g": sug,
+        "salt_g": salt,
+        "serving_size": serving_size,
+        "levels": classify_nutrition_levels(cal, prot, sug, salt),
+        "source": source,
+        "data_status": data_status,
+        "verification_status": verification_status,
+    }
+
+
+def format_nutrition_evidence(dish_name: str, nutrition_info: dict[str, Any] | None) -> tuple[str, str]:
+    """Format DishEvidence text and verification_status for nutrition_info."""
+    if not nutrition_info:
+        return (
+            f"Nutritional values (calories, protein, sugar, salt) are not available for {dish_name}.",
+            "unknown",
+        )
+    levels = nutrition_info.get("levels") or {}
+    parts = [
+        f"Calories: {nutrition_info['calories_kcal']} kcal ({levels['calories']})"
+        if nutrition_info.get("calories_kcal") is not None else "Calories: N/A",
+        f"Protein: {nutrition_info['protein_g']} g ({levels['protein']})"
+        if nutrition_info.get("protein_g") is not None else "Protein: N/A",
+        f"Sugar: {nutrition_info['sugar_g']} g ({levels['sugar']})"
+        if nutrition_info.get("sugar_g") is not None else "Sugar: N/A",
+        f"Salt: {nutrition_info['salt_g']} g ({levels['salt']})"
+        if nutrition_info.get("salt_g") is not None else "Salt: N/A",
+    ]
+    serving = f" Serving size: {nutrition_info['serving_size']}." if nutrition_info.get("serving_size") else ""
+    verif = nutrition_info.get("verification_status") or "restaurant_reported_unverified"
+    return (
+        f"Per-serving nutritional information for {dish_name} ({verif}): {', '.join(parts)}.{serving}",
+        verif,
+    )
+
+
 def enrich_and_sync_knowledge(db: Session, restaurant_id: str = "mr-biriyaniwala") -> dict[str, int]:
     """Populate structured Dish.knowledge_meta, Review aspects, and 11-category DishEvidence rows idempotently."""
     rest = db.query(Restaurant).filter(Restaurant.id == restaurant_id).first()
@@ -171,7 +304,7 @@ def enrich_and_sync_knowledge(db: Session, restaurant_id: str = "mr-biriyaniwala
             "cross_contamination_info": existing_km.get("cross_contamination_info") or (
                 "Prepared in a shared restaurant kitchen handling dairy, wheat/gluten, nuts, soy, and seafood."
             ),
-            "nutrition_info": existing_km.get("nutrition_info"),  # None unless lab-verified
+            "nutrition_info": normalize_nutrition_info(existing_km.get("nutrition_info")),
             "evidence_source": existing_km.get("evidence_source") or "synthetic_demonstration_catalog",
             "verification_status": existing_km.get("verification_status") or "synthetic_demonstration",
         }
@@ -195,12 +328,7 @@ def enrich_and_sync_knowledge(db: Session, restaurant_id: str = "mr-biriyaniwala
             rev_verif = "unknown"
 
         nut_info = km.get("nutrition_info")
-        nut_content = (
-            f"Verified nutritional data for {d.name}: {nut_info}."
-            if nut_info
-            else f"Nutritional values (calories, protein, carbs, fat) are not lab-verified or available for {d.name}."
-        )
-        nut_verif = "verified_restaurant" if nut_info else "unknown"
+        nut_content, nut_verif = format_nutrition_evidence(d.name, nut_info)
 
         diet_str = ", ".join(d.dietary_suitability or []) or d.dietary_classification
         known_all = ", ".join(d.allergens or []) or "No major allergens listed"

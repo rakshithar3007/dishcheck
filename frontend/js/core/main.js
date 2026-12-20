@@ -2914,6 +2914,70 @@
       if (dietEl) {
         dietEl.innerHTML = (dish.dietarySuitability || []).map((item) => `<li>${item}</li>`).join("");
       }
+      const nutStatusEl = document.getElementById("drawerNutritionStatus");
+      const nutContentEl = document.getElementById("drawerNutritionContent");
+      if (nutContentEl) {
+        const nut = dish.nutrition || null;
+        if (!nut) {
+          if (nutStatusEl) nutStatusEl.textContent = "Unavailable";
+          nutContentEl.innerHTML = `<p class="drawer-caution">Nutrition information not available.</p>`;
+        } else {
+          const isSim = nut.data_status === "simulated_demo" || nut.verification_status === "simulated_demo";
+          const isUnverified = nut.verification_status !== "lab_verified";
+          if (nutStatusEl) {
+            nutStatusEl.textContent = isSim
+              ? "Simulated demo data"
+              : (isUnverified ? "Restaurant-reported · Unverified" : "Verified");
+          }
+          const levels = nut.levels || {};
+          const badgeClass = (key, lvl) => {
+            if (!lvl) return "";
+            const l = String(lvl).toLowerCase();
+            if (key === "protein") {
+              if (l === "high") return "nut-badge--green";
+              if (l === "low") return "nut-badge--amber";
+              return "nut-badge--neutral";
+            }
+            if (l === "low") return "nut-badge--green";
+            if (l === "medium") return "nut-badge--amber";
+            return "nut-badge--red";
+          };
+          const items = [
+            { key: "calories", label: "CALORIES", val: nut.calories_kcal, unit: "kcal" },
+            { key: "protein", label: "PROTEIN", val: nut.protein_g, unit: "g" },
+            { key: "sugar", label: "SUGAR", val: nut.sugar_g, unit: "g" },
+            { key: "salt", label: isSim ? "SALT (EQUIVALENT)" : "SALT", val: nut.salt_g, unit: "g" },
+          ];
+          const cardsHtml = items
+            .map((it) => {
+              const hasVal = it.val !== null && it.val !== undefined;
+              const lvl = hasVal ? levels[it.key] : null;
+              const valText = hasVal ? `${it.val} ${it.unit}` : "N/A";
+              const badgeHtml = lvl
+                ? `<span class="nut-badge mono ${badgeClass(it.key, lvl)}">${lvl}</span>`
+                : "";
+              return `
+                <div class="drawer-nutrition-card">
+                  <div class="drawer-nutrition-card__top">
+                    <span class="drawer-nutrition-card__label mono">${it.label}</span>
+                    ${badgeHtml}
+                  </div>
+                  <span class="drawer-nutrition-card__val">${valText}</span>
+                </div>`;
+            })
+            .join("");
+          const metaHtml = isSim
+            ? `
+              <p class="drawer-nutrition-meta"><strong>Estimated values</strong> · Simulated demo data from generic standard recipes${nut.serving_size ? ` · Per portion (${nut.serving_size})` : ""}.</p>
+              <p class="drawer-nutrition-meta">These values are simulated for an academic demonstration. They are not provided or measured by the restaurant and have not been verified against laboratory or food-composition records. Actual nutritional content may vary substantially depending on ingredients, preparation and serving size. Do not use them for allergy, medical or dietary decisions.</p>
+            `
+            : `<p class="drawer-nutrition-meta">${nut.serving_size ? `Serving size: ${nut.serving_size} · ` : ""}Per serving · General guidance, not medical or dietary advice.</p>`;
+          nutContentEl.innerHTML = `
+            <div class="drawer-nutrition-grid">${cardsHtml}</div>
+            ${metaHtml}
+          `;
+        }
+      }
       if (prepEl) {
         prepEl.textContent = `Preparation: ${dish.prepMethod} (${dish.prepTime}).`;
       }

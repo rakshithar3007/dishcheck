@@ -83,6 +83,7 @@ def _serialize_public_dish(dish: Dish, category_name: str, approved_reviews: lis
         "ingredients": dish.ingredients or [],
         "allergens": dish.allergens or [],
         "dietarySuitability": dish.dietary_suitability or [],
+        "nutrition": (dish.knowledge_meta or {}).get("nutrition_info"),
         "reviews": [_serialize_public_review(r, dish.name) for r in approved_reviews],
     }
 
@@ -698,6 +699,7 @@ def query_dishcheck_assistant(payload: AssistantQueryRequest, db: Session = Depe
             selected_dish=payload.selected_dish,
             question=q_text,
             language=payload.language,
+            conversation_history=payload.conversation_history,
         )
     except HTTPException:
         raise

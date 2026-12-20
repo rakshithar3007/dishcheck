@@ -472,8 +472,73 @@ def _is_foreign_dish_query(
     return False
 
 
+def _normalize_dish_query_text(text: str) -> str:
+    s = (text or "").lower().replace("&", " and ")
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    s = re.sub(r"\bkabab\b", "kebab", s)
+    s = re.sub(r"\bbiriyani\b", "biryani", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _match_multiple_dishes_in_question(question: str, dishes: list[Dish]) -> list[Dish]:
+    """Return all distinct menu dishes explicitly named in question (ordered by appearance)."""
+    q_norm = _normalize_dish_query_text(question)
+    if not q_norm:
+        return []
+    found: list[tuple[int, int, Dish]] = []
+    for d in dishes:
+        d_norm = _normalize_dish_query_text(d.name)
+        if not d_norm:
+            continue
+        pos = q_norm.find(d_norm)
+        if pos != -1:
+            found.append((pos, -len(d_norm), d))
+    found.sort(key=lambda x: (x[0], x[1]))
+    seen: set[str] = set()
+    result: list[Dish] = []
+    for _, _, d in found:
+        if d.id not in seen:
+            seen.add(d.id)
+            result.append(d)
+    return result
+
+
+def _extract_comparison_terms(question: str) -> list[str]:
+    """Extract two dish terms from explicit comparison queries like 'compare ...: A and B' or 'A vs B'."""
+    q = (question or "").strip().rstrip(".?!")
+    m = re.search(r":\s*(.+?)\s+(?:and|vs\.?|versus)\s+(.+)$", q, flags=re.IGNORECASE)
+    if not m:
+        m = re.search(r"\bcompare\b.*?\b(?:between|of)\b\s+(.+?)\s+(?:and|vs\.?|versus)\s+(.+)$", q, flags=re.IGNORECASE)
+    if not m:
+        m = re.search(r"\bcompare\b\s+(.+?)\s+(?:and|vs\.?|versus)\s+(.+)$", q, flags=re.IGNORECASE)
+    if not m:
+        return []
+    return [m.group(1).strip(), m.group(2).strip()]
+
+
+def _resolve_comparison_term(term: str, dishes: list[Dish]) -> list[Dish]:
+    """Resolve a single comparison term to 0, 1, or multiple matching dishes."""
+    t_norm = _normalize_dish_query_text(term)
+    if not t_norm:
+        return []
+    exact = [d for d in dishes if _normalize_dish_query_text(d.name) == t_norm]
+    if exact:
+        return exact
+    t_tokens = [tok.rstrip("s") if len(tok) > 3 else tok for tok in t_norm.split()]
+    matches: list[Dish] = []
+    for d in dishes:
+        d_norm = _normalize_dish_query_text(d.name)
+        d_tokens = [tok.rstrip("s") if len(tok) > 3 else tok for tok in d_norm.split()]
+        if all(any(tt == dt for dt in d_tokens) for tt in t_tokens):
+            matches.append(d)
+    return matches
+
+
 def _is_off_topic(question: str, local_dishes: list[Dish]) -> bool:
     if _match_dish_in_question(question, local_dishes) is not None:
+        return False
+    if _detect_intent(question) == "nutrition":
         return False
     words = set(re.findall(r"[a-z0-9-]+", question.lower()))
     if words & _FOOD_DOMAIN_HINTS:
@@ -483,7 +548,7 @@ def _is_off_topic(question: str, local_dishes: list[Dish]) -> bool:
 
 def _detect_intent(question: str) -> str:
     q = question.lower()
-    if any(k in q for k in ("nutrition", "nutritional", "calorie", "calories", "protein", "carbs", "macro", "fat content")):
+    if any(k in q for k in ("nutrition", "nutritional", "calorie", "calories", "protein", "carbs", "macro", "fat content", "sugar", "salt", "sodium", "low salt", "low sugar", "high protein")):
         return "nutrition"
     if any(k in q for k in ("portion", "serving size", "how big", "for two")):
         return "portion"
@@ -604,6 +669,7 @@ def _dish_to_structured_card(
         "description": dish.short_desc or dish.detailed_desc or "",
         "ingredients": list(dish.ingredients or []),
         "allergens": list(dish.allergens or []),
+        "nutrition": (dish.knowledge_meta or {}).get("nutrition_info"),
         "feedback": _build_dish_feedback(reviews) if include_feedback else None,
     }
 
@@ -718,6 +784,7 @@ def answer_question(
     question: str,
     top_k: int = 6,
     language: str | None = None,
+    conversation_history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Multilingual wrapper around _answer_question_core: detects language, translates query to English for ChromaDB/DB, and localizes answer."""
     from backend.services.i18n_service import detect_language, localize_response, translate_query_to_english
@@ -732,6 +799,7 @@ def answer_question(
         selected_dish=selected_dish,
         question=en_question or question,
         top_k=top_k,
+        conversation_history=conversation_history,
     )
     if target_lang != "en":
         if res.get("answer"):
@@ -750,6 +818,7 @@ def _answer_question_core(
     selected_dish: dict[str, Any] | None,
     question: str,
     top_k: int = 6,
+    conversation_history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run metadata-filtered ChromaDB retrieval with TTL snapshot caching and stage timing logs."""
     t_start = time.perf_counter()
@@ -855,9 +924,28 @@ def _answer_question_core(
 
     t_ctx = time.perf_counter()
     intent = _detect_intent(question)
+    last_assistant_msg = ""
+    if conversation_history:
+        for msg in reversed(conversation_history):
+            if isinstance(msg, dict) and msg.get("role") == "assistant":
+                last_assistant_msg = str(msg.get("content") or "")
+                break
+    is_pending_cmp_clarification = (
+        "matches multiple dishes" in last_assistant_msg
+        or "did not match any dish" in last_assistant_msg
+    )
+    if is_pending_cmp_clarification:
+        intent = "nutrition"
     explicit_dish = _match_dish_in_question(question, dishes)
     if explicit_dish is None and selected_dish and selected_dish.get("id") in dish_map:
         explicit_dish = dish_map[selected_dish["id"]]
+    if explicit_dish is None and conversation_history and re.search(r"\b(it|its|this dish|that dish)\b", question.lower()):
+        for msg in reversed(conversation_history):
+            if isinstance(msg, dict) and msg.get("content"):
+                hist_match = _match_dish_in_question(str(msg["content"]), dishes)
+                if hist_match is not None:
+                    explicit_dish = hist_match
+                    break
 
     verified_dishes: list[Dish] = []
     supporting_hits: list[dict[str, Any]] = []
@@ -869,16 +957,248 @@ def _answer_question_core(
             supporting_hits.append(h)
 
     if intent == "nutrition":
+        q_low = question.lower()
+        sim_caveat = " (Simulated demo data from generic standard recipes; not restaurant-verified or for medical/dietary decisions.)"
+        matched_multi = _match_multiple_dishes_in_question(question, dishes)
+        comp_terms = _extract_comparison_terms(question) if len(matched_multi) < 2 else []
+        if len(matched_multi) < 2 and not comp_terms and is_pending_cmp_clarification:
+            parts = [p.strip() for p in re.split(r"\s+(?:and|vs\.?|versus)\s+|,", question.strip().rstrip(".?!"), flags=re.IGNORECASE) if p.strip()]
+            if len(parts) == 2:
+                comp_terms = parts
+            elif len(parts) == 1:
+                m_prev = re.search(r'"[^"]+"\s+matched\s+([^.]+)\.', last_assistant_msg)
+                if m_prev:
+                    comp_terms = [m_prev.group(1).strip(), parts[0]]
+        if len(matched_multi) < 2 and len(comp_terms) == 2:
+            pending_candidates: list[Dish] = []
+            if is_pending_cmp_clarification:
+                cand_names: list[str] = []
+                cand_names.extend(re.findall(r'"[^"]+"\s+matched\s+([^.]+)\.', last_assistant_msg))
+                for opts_str in re.findall(r"matches multiple dishes \(([^)]+)\)", last_assistant_msg):
+                    cand_names.extend(o.strip() for o in opts_str.split(",") if o.strip())
+                norm_cands = {_normalize_dish_query_text(n) for n in cand_names}
+                pending_candidates = [d for d in dishes if _normalize_dish_query_text(d.name) in norm_cands]
+
+            def _resolve_with_pending(t: str) -> list[Dish]:
+                if pending_candidates:
+                    sub = _resolve_comparison_term(t, pending_candidates)
+                    if sub:
+                        return sub
+                return _resolve_comparison_term(t, dishes)
+
+            res_a = _resolve_with_pending(comp_terms[0])
+            res_b = _resolve_with_pending(comp_terms[1])
+            if len(res_a) == 1 and len(res_b) == 1 and res_a[0].id != res_b[0].id:
+                matched_multi = [res_a[0], res_b[0]]
+            else:
+                notes: list[str] = []
+                cand_dishes: list[Dish] = []
+                for term, res_list in ((comp_terms[0], res_a), (comp_terms[1], res_b)):
+                    if len(res_list) == 1:
+                        notes.append(f'"{term}" matched {res_list[0].name}.')
+                        cand_dishes.append(res_list[0])
+                    elif len(res_list) > 1:
+                        opts = ", ".join(d.name for d in res_list[:5])
+                        notes.append(f'"{term}" matches multiple dishes ({opts}) — please specify which one you mean.')
+                        cand_dishes.extend(res_list[:5])
+                    else:
+                        notes.append(f'"{term}" did not match any dish on this menu — please provide a valid menu dish.')
+                ans = " ".join(notes)
+                timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+                return {
+                    "answer": ans,
+                    "sources": [],
+                    "matches": [{"dish_id": d.id, "dish_name": d.name} for d in cand_dishes],
+                    "structured": {
+                        "layout": "insufficient" if not cand_dishes else "multi_dish",
+                        "heading": "Please Clarify Dishes to Compare",
+                        "summary": ans,
+                        "dishes": [
+                            _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                            for d in cand_dishes
+                        ],
+                    },
+                    "restaurant_id": resolved_id,
+                    "mode": "local_rag",
+                    "timings_ms": timings,
+                }
+
+        if len(matched_multi) >= 2:
+            comp_dishes = matched_multi[:4]
+            fresh_meta = {
+                did: km
+                for did, km in db.query(Dish.id, Dish.knowledge_meta)
+                .filter(Dish.id.in_([d.id for d in comp_dishes]))
+                .all()
+            }
+            lines: list[str] = []
+            has_sim = False
+            cal_pairs: list[tuple[str, float]] = []
+            prot_pairs: list[tuple[str, float]] = []
+            for d in comp_dishes:
+                km = fresh_meta.get(d.id, d.knowledge_meta) or {}
+                nut = km.get("nutrition_info")
+                if not nut:
+                    lines.append(f"{d.name}: nutritional information is not available.")
+                    continue
+                if nut.get("data_status") == "simulated_demo":
+                    has_sim = True
+                lv = nut.get("levels") or {}
+                cal = nut.get("calories_kcal")
+                prot = nut.get("protein_g")
+                if cal is not None:
+                    cal_pairs.append((d.name, float(cal)))
+                if prot is not None:
+                    prot_pairs.append((d.name, float(prot)))
+                cal_txt = f"{cal} kcal ({lv.get('calories')})" if cal is not None else "N/A"
+                prot_txt = f"{prot} g ({lv.get('protein')})" if prot is not None else "N/A"
+                srv_txt = f" [{nut['serving_size']}]" if nut.get("serving_size") else ""
+                lines.append(f"{d.name}{srv_txt}: Calories {cal_txt}, Protein {prot_txt}")
+
+            cmp_notes: list[str] = []
+            if len(cal_pairs) >= 2:
+                top_cal = max(cal_pairs, key=lambda x: x[1])
+                cmp_notes.append(f"Higher calories: {top_cal[0]} ({top_cal[1]} kcal)")
+            if len(prot_pairs) >= 2:
+                top_prot = max(prot_pairs, key=lambda x: x[1])
+                cmp_notes.append(f"Higher protein: {top_prot[0]} ({top_prot[1]} g)")
+
+            ans = " | ".join(lines)
+            if cmp_notes:
+                ans += ". " + "; ".join(cmp_notes) + "."
+            if has_sim:
+                ans += sim_caveat
+
+            timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+            return {
+                "answer": ans,
+                "sources": [],
+                "matches": [{"dish_id": d.id, "dish_name": d.name} for d in comp_dishes],
+                "structured": {
+                    "layout": "multi_dish",
+                    "heading": f"Nutrition Comparison · {rest.name}",
+                    "summary": ans,
+                    "dishes": [
+                        _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                        for d in comp_dishes
+                    ],
+                },
+                "restaurant_id": resolved_id,
+                "mode": "local_rag",
+                "timings_ms": timings,
+            }
+
+        is_menu_wide_rank = bool(
+            re.search(
+                r"\b(which dish|highest|lowest|most|least|in the menu|on the menu|across the menu|show dishes|show me dishes)\b",
+                q_low,
+            )
+        )
+        if explicit_dish is not None and not is_menu_wide_rank:
+            nut = (explicit_dish.knowledge_meta or {}).get("nutrition_info")
+            if not nut:
+                timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+                return {
+                    "answer": INSUFFICIENT_MSG,
+                    "sources": [],
+                    "matches": [],
+                    "structured": {
+                        "layout": "insufficient",
+                        "heading": "Nutritional Information Unavailable",
+                        "summary": INSUFFICIENT_MSG,
+                        "dishes": [],
+                    },
+                    "restaurant_id": resolved_id,
+                    "mode": "local_rag",
+                    "timings_ms": timings,
+                }
+            levels = nut.get("levels") or {}
+            parts = []
+            if nut.get("calories_kcal") is not None:
+                parts.append(f"Calories: {nut['calories_kcal']} kcal ({levels.get('calories')})")
+            if nut.get("protein_g") is not None:
+                parts.append(f"Protein: {nut['protein_g']} g ({levels.get('protein')})")
+            if nut.get("sugar_g") is not None:
+                parts.append(f"Sugar: {nut['sugar_g']} g ({levels.get('sugar')})")
+            if nut.get("salt_g") is not None:
+                parts.append(f"Salt (equivalent): {nut['salt_g']} g ({levels.get('salt')})")
+            serving_txt = f" per serving ({nut['serving_size']})" if nut.get("serving_size") else " per serving"
+            caveat = sim_caveat if nut.get("data_status") == "simulated_demo" else ""
+            ans = f"Nutritional details for {explicit_dish.name}{serving_txt}: {', '.join(parts)}.{caveat}"
+            card = _dish_to_structured_card(
+                explicit_dish, cat_map.get(explicit_dish.category_id, "Menu"),
+                rest.currency_symbol, reviews_by_dish.get(explicit_dish.id, []), include_feedback=False,
+            )
+            timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+            return {
+                "answer": ans,
+                "sources": [],
+                "matches": [{"dish_id": explicit_dish.id, "dish_name": explicit_dish.name}],
+                "structured": {
+                    "layout": "single_dish",
+                    "heading": explicit_dish.name,
+                    "summary": ans,
+                    "dishes": [card],
+                },
+                "restaurant_id": resolved_id,
+                "mode": "local_rag",
+                "timings_ms": timings,
+            }
+
+        # Menu-wide nutrition comparison / filter
+        if "protein" in q_low:
+            metric_key, metric_label, unit, reverse = "protein_g", "protein", "g", True
+        elif "sugar" in q_low:
+            metric_key, metric_label, unit, reverse = "sugar_g", "sugar", "g", False
+        elif "salt" in q_low or "sodium" in q_low:
+            metric_key, metric_label, unit, reverse = "salt_g", "salt (equivalent)", "g", False
+        else:
+            metric_key, metric_label, unit, reverse = "calories_kcal", "calories", "kcal", False
+
+        candidates = [
+            d for d in dishes
+            if ((d.knowledge_meta or {}).get("nutrition_info") or {}).get(metric_key) is not None
+        ]
+        if not candidates:
+            timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
+            return {
+                "answer": INSUFFICIENT_MSG,
+                "sources": [],
+                "matches": [],
+                "structured": {
+                    "layout": "insufficient",
+                    "heading": "Nutritional Information Unavailable",
+                    "summary": INSUFFICIENT_MSG,
+                    "dishes": [],
+                },
+                "restaurant_id": resolved_id,
+                "mode": "local_rag",
+                "timings_ms": timings,
+            }
+        candidates.sort(
+            key=lambda d: float(((d.knowledge_meta or {}).get("nutrition_info") or {}).get(metric_key, 0.0)),
+            reverse=reverse,
+        )
+        top_dishes = candidates[:4]
+        has_sim = any(((d.knowledge_meta or {}).get("nutrition_info") or {}).get("data_status") == "simulated_demo" for d in top_dishes)
+        summary_items = [
+            f"{d.name} ({((d.knowledge_meta or {}).get('nutrition_info') or {}).get(metric_key)} {unit})"
+            for d in top_dishes
+        ]
+        ans = f"Dishes by {metric_label}: {', '.join(summary_items)}." + (sim_caveat if has_sim else "")
         timings["total_ms"] = round((time.perf_counter() - t_start) * 1000.0, 2)
         return {
-            "answer": INSUFFICIENT_MSG,
+            "answer": ans,
             "sources": [],
-            "matches": [],
+            "matches": [{"dish_id": d.id, "dish_name": d.name} for d in top_dishes],
             "structured": {
-                "layout": "insufficient",
-                "heading": "Nutritional Information Unavailable",
-                "summary": INSUFFICIENT_MSG,
-                "dishes": [],
+                "layout": "multi_dish",
+                "heading": f"Nutrition Comparison · {rest.name}",
+                "summary": ans,
+                "dishes": [
+                    _dish_to_structured_card(d, cat_map.get(d.category_id, "Menu"), rest.currency_symbol, reviews_by_dish.get(d.id, []), include_feedback=False)
+                    for d in top_dishes
+                ],
             },
             "restaurant_id": resolved_id,
             "mode": "local_rag",

@@ -606,6 +606,31 @@
             <span class="mono">ALLERGENS (COMMA SEPARATED)</span>
             <input type="text" name="allergens" value="${escapeHtml((dish?.allergens || []).join(", "))}" />
           </label>
+          <div class="admin-field admin-field--full" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:0.85rem;margin-top:0.25rem;">
+            <span class="mono" style="display:block;margin-bottom:0.5rem;">NUTRITIONAL INFORMATION (PER SERVING, OPTIONAL)</span>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.65rem;">
+              <label class="admin-field">
+                <span class="mono">CALORIES (kcal)</span>
+                <input type="number" step="0.1" min="0" name="calories_kcal" placeholder="e.g. 480" value="${dish?.nutrition_info?.calories_kcal ?? ""}" />
+              </label>
+              <label class="admin-field">
+                <span class="mono">PROTEIN (g)</span>
+                <input type="number" step="0.1" min="0" name="protein_g" placeholder="e.g. 26" value="${dish?.nutrition_info?.protein_g ?? ""}" />
+              </label>
+              <label class="admin-field">
+                <span class="mono">SUGAR (g)</span>
+                <input type="number" step="0.1" min="0" name="sugar_g" placeholder="e.g. 4.2" value="${dish?.nutrition_info?.sugar_g ?? ""}" />
+              </label>
+              <label class="admin-field">
+                <span class="mono">SALT (g)</span>
+                <input type="number" step="0.1" min="0" name="salt_g" placeholder="e.g. 1.4" value="${dish?.nutrition_info?.salt_g ?? ""}" />
+              </label>
+              <label class="admin-field">
+                <span class="mono">SERVING SIZE</span>
+                <input type="text" name="serving_size" placeholder="e.g. 1 bowl (~350g)" value="${escapeHtml(dish?.nutrition_info?.serving_size || "")}" />
+              </label>
+            </div>
+          </div>
           <label class="admin-check">
             <input type="checkbox" name="is_veg" ${dish ? (dish.is_veg ? "checked" : "") : "checked"} />
             <span>Vegetarian dish</span>
@@ -672,6 +697,19 @@
           .map((x) => x.trim())
           .filter(Boolean);
 
+      const toNumOrNull = (v) => {
+        const s = String(v ?? "").trim();
+        if (!s) return null;
+        const n = parseFloat(s);
+        return Number.isFinite(n) && n >= 0 ? n : null;
+      };
+      const cal = toNumOrNull(fd.get("calories_kcal"));
+      const prot = toNumOrNull(fd.get("protein_g"));
+      const sug = toNumOrNull(fd.get("sugar_g"));
+      const salt = toNumOrNull(fd.get("salt_g"));
+      const servingSize = String(fd.get("serving_size") || "").trim() || null;
+      const hasAnyNutrition = cal !== null || prot !== null || sug !== null || salt !== null;
+
       const body = {
         name: fd.get("name"),
         category_id: fd.get("category_id"),
@@ -687,6 +725,15 @@
         is_veg: form.querySelector('[name="is_veg"]').checked,
         is_available: form.querySelector('[name="is_available"]').checked,
         is_featured: form.querySelector('[name="is_featured"]').checked,
+        nutrition_info: hasAnyNutrition
+          ? {
+              calories_kcal: cal,
+              protein_g: prot,
+              sugar_g: sug,
+              salt_g: salt,
+              serving_size: servingSize,
+            }
+          : null,
       };
 
       try {

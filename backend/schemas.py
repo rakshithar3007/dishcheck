@@ -43,6 +43,16 @@ class CategoryReorderRequest(BaseModel):
     ordered_ids: list[str]
 
 
+class NutritionInfoInput(BaseModel):
+    calories_kcal: float | None = Field(default=None, ge=0, le=10000)
+    protein_g: float | None = Field(default=None, ge=0, le=1000)
+    sugar_g: float | None = Field(default=None, ge=0, le=1000)
+    salt_g: float | None = Field(default=None, ge=0, le=200)
+    serving_size: str | None = Field(default=None, max_length=120)
+    source: str | None = Field(default=None, max_length=64)
+    verification_status: str | None = Field(default=None, max_length=64)
+
+
 class DishCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=180)
     category_id: str = Field(..., min_length=1, max_length=64)
@@ -62,6 +72,7 @@ class DishCreate(BaseModel):
     ingredients: list[str] = Field(default_factory=list)
     allergens: list[str] = Field(default_factory=list)
     dietary_suitability: list[str] = Field(default_factory=list)
+    nutrition_info: NutritionInfoInput | None = None
 
 
 class DishUpdate(BaseModel):
@@ -84,6 +95,7 @@ class DishUpdate(BaseModel):
     ingredients: list[str] | None = None
     allergens: list[str] | None = None
     dietary_suitability: list[str] | None = None
+    nutrition_info: NutritionInfoInput | None = None
 
 
 class AvailabilityPatch(BaseModel):

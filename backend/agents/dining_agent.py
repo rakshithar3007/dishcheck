@@ -221,10 +221,6 @@ def run_agentic_chat(
 
     def node_guard_input(state: AgentState) -> dict[str, Any]:
         q = state["user_query"]
-        intent = _detect_intent(q)
-        if intent == "nutrition":
-            return {"blocked_reason": "Not enough information available in this restaurant's menu or approved reviews for nutritional values."}
-
         refusal = check_query_safety(q, has_dish_match=bool(explicit_match or resolved_dish_id))
         if refusal:
             return {"blocked_reason": refusal}
