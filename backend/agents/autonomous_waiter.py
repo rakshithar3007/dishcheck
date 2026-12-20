@@ -5,10 +5,19 @@ import logging
 import os
 import re
 import uuid
+from datetime import datetime
 from typing import Any, TypedDict
 
 from langgraph.graph import END, StateGraph
 from sqlalchemy.orm import Session
+
+from backend.agents.time_slots import (
+    DEFAULT_TIMEZONE,
+    default_categories_for_slot,
+    is_kitchen_open,
+    resolve_meal_time_slot,
+    slot_display_label,
+)
 
 from backend.agents.agent_tools import (
     add_to_cart_tool,
@@ -105,6 +114,8 @@ def extract_meal_constraints(
     message: str,
     existing_constraints: dict[str, Any] | None = None,
     preserve_categories: bool = False,
+    current_time: datetime | None = None,
+    timezone_name: str = DEFAULT_TIMEZONE,
 ) -> dict[str, Any]:
     """Extract structured constraints from natural language while preserving prior session constraints."""
     q = (message or "").lower().strip()
@@ -114,11 +125,25 @@ def extract_meal_constraints(
     c.setdefault("allergy_restrictions", [])
     c.setdefault("required_categories", [])
 
-    # Meal type
-    for mt in ("breakfast", "lunch", "dinner", "snacks"):
-        if re.search(rf"\b{mt}\b", q):
-            c["meal_type"] = mt
+    # Meal type (explicit mention overrides current time)
+    explicit_mt: str | None = None
+    for pattern, mt_val in (
+        (r"\bbreakfast\b", "breakfast"),
+        (r"\blunch\b", "lunch"),
+        (r"\b(?:afternoon|tea|snacks?)\b", "afternoon"),
+        (r"\bdinner\b", "dinner"),
+        (r"\b(?:late_night|late night)\b", "late_night"),
+    ):
+        if re.search(pattern, q):
+            explicit_mt = mt_val
             break
+
+    if explicit_mt:
+        c["meal_type"] = explicit_mt
+        c["meal_type_assumed"] = False
+    elif not c.get("meal_type"):
+        c["meal_type"] = resolve_meal_time_slot(now=current_time, timezone_name=timezone_name)
+        c["meal_type_assumed"] = True
 
     # Number of people
     word_nums = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "couple": 2}
@@ -185,8 +210,16 @@ def extract_meal_constraints(
         cats.append("bread")
     if cats and not preserve_categories:
         c["required_categories"] = cats
-    elif not c.get("required_categories") and any(k in q for k in ("meal", "dinner", "lunch", "breakfast", "build", "plan")):
-        c["required_categories"] = ["starter", "main_course"]
+        c["explicit_categories"] = True
+    elif explicit_mt and not preserve_categories:
+        c["required_categories"] = default_categories_for_slot(explicit_mt)
+        c["explicit_categories"] = False
+    elif not c.get("required_categories") and (
+        any(k in q for k in ("meal", "dinner", "lunch", "breakfast", "afternoon", "snacks", "build", "plan", "suggest"))
+        or c.get("meal_type")
+    ):
+        c["required_categories"] = default_categories_for_slot(c.get("meal_type") or "dinner")
+        c["explicit_categories"] = False
 
     return c
 
@@ -212,7 +245,7 @@ def _detect_waiter_intent(message: str, session: SmartDiningSession) -> str:
     if has_proposal and any(k in q for k in ("replace", "swap", "change", "remove", "cheaper", "reduce", "add one", "add a ", "less spicy", "alternative", "another ")):
         return "modify_meal"
 
-    if any(k in q for k in ("build ", "plan ", "create a meal", "combo", "full meal", "dinner for", "lunch for", "breakfast for")) or (
+    if any(k in q for k in ("build ", "plan ", "create a meal", "combo", "full meal", "dinner for", "lunch for", "breakfast for", "suggest something", "suggest a meal", "suggest me")) or (
         any(k in q for k in ("under ₹", "under rs", "under ", "budget")) and any(k in q for k in ("starter", "main", "drink", "dessert"))
     ):
         return "plan_meal"
@@ -260,6 +293,11 @@ def _build_meal_combination(
                 candidates_by_slot[s].append(d)
 
     missing_slots = [s for s in slots if not candidates_by_slot[s]]
+    if missing_slots and not constraints.get("explicit_categories"):
+        available_slots = [s for s in slots if candidates_by_slot[s]]
+        if available_slots:
+            slots = available_slots
+            missing_slots = []
     if missing_slots:
         return {
             "success": False,
@@ -272,16 +310,31 @@ def _build_meal_combination(
         }
 
     # Determine per-slot quantity based on people & portion info
+    is_light_slot = (constraints.get("meal_type") or "").lower() in ("afternoon", "snacks", "late_night")
+
     def _slot_qty(d: Dish, slot: str) -> tuple[int, str]:
         if slot == "drinks":
+            if is_light_slot and people == 1:
+                return 1, "1 light serving"
             return people, f"{people} serving(s) (1 per guest)"
         serves = _dish_serves_people(d)
-        if people > 1 and serves == 1 and slot == "main_course":
+        if people > 1 and serves == 1 and slot == "main_course" and not is_light_slot:
             # Only double main course if budget permits; otherwise 1 sharable main + note
             return 1, "1 standard portion (assumed shared; ask if you'd like 2 portions)"
         return 1, f"1 portion (serves ~{serves})"
 
-    # Score candidates (reviews + featured + price fit)
+    # Score candidates (slot suitability + reviews + featured + price fit)
+    mt_key = (constraints.get("meal_type") or "").lower()
+    slot_keywords: dict[str, tuple[str, ...]] = {
+        "breakfast": ("dosa", "idli", "vada", "croissant", "lassi"),
+        "lunch": ("biryani", "pulao", "butter", "kadai", "paratha", "chana", "gulab"),
+        "afternoon": ("corn", "hara bhara", "mushroom", "vada", "idli", "chilli paneer", "brownie", "croissant", "tiramisu", "gulab"),
+        "snacks": ("corn", "hara bhara", "mushroom", "vada", "chilli paneer", "brownie", "croissant"),
+        "dinner": ("tandoori", "seekh", "paneer tikka", "dal makhani", "naan", "phirni", "rogan josh"),
+        "late_night": ("corn", "crispy", "brownie", "ice cream", "tiramisu", "lassi"),
+    }
+    kw_list = slot_keywords.get(mt_key, ())
+
     for s in slots:
         if prefer_cheaper_slot == s:
             candidates_by_slot[s].sort(key=lambda d: (float(d.price), d.sort_order))
@@ -289,7 +342,9 @@ def _build_meal_combination(
             def _rank_key(d: Dish):
                 revs = reviews_by_dish.get(d.id, [])
                 avg = sum(r.overall_rating for r in revs if r.overall_rating) / max(1, len([r for r in revs if r.overall_rating])) if revs else 4.0
-                return (0 if d.is_featured else 1, -avg, float(d.price))
+                name_low = (d.name or "").lower()
+                slot_fit = 0 if any(kw in name_low for kw in kw_list) else 1
+                return (slot_fit, 0 if d.is_featured else 1, -avg, float(d.price))
             candidates_by_slot[s].sort(key=_rank_key)
 
     # Pick initial best combo, then optimize down if over budget
@@ -409,8 +464,15 @@ def _build_meal_combination(
 
 def _format_meal_proposal_text(plan: dict[str, Any], rag_notes: list[str]) -> str:
     cur = plan.get("currency_symbol", "₹")
-    meal_title = (plan.get("constraints", {}).get("meal_type") or "meal").title()
-    lines = [f"Your {meal_title.lower()} plan is ready!"]
+    constraints = plan.get("constraints", {})
+    meal_type = constraints.get("meal_type") or "meal"
+    meal_label = slot_display_label(meal_type)
+    if constraints.get("meal_type_assumed"):
+        lines = [
+            f"Based on the current time, I've put together a {meal_label} plan for you (let me know if you'd prefer a different meal like lunch or dinner):"
+        ]
+    else:
+        lines = [f"Your {meal_label} plan is ready!"]
     for it in plan["items"]:
         qty_str = f" x{it['quantity']}" if it["quantity"] > 1 else ""
         lines.append(
@@ -453,6 +515,7 @@ def _run_waiter_turn_core(
     snap: dict[str, Any],
     session: SmartDiningSession,
     message: str,
+    current_time: datetime | None = None,
 ) -> dict[str, Any]:
     rest: Restaurant = snap["rest"]
     tools_used: list[str] = []
@@ -478,7 +541,13 @@ def _run_waiter_turn_core(
 
     intent = _detect_waiter_intent(message, session)
     prefs = dict(session.preferences or {})
-    constraints = extract_meal_constraints(message, prefs.get("meal_constraints"))
+    tz_name = (rest.schedule or {}).get("timezone") if isinstance(rest.schedule, dict) else None
+    constraints = extract_meal_constraints(
+        message,
+        prefs.get("meal_constraints"),
+        current_time=current_time,
+        timezone_name=tz_name or DEFAULT_TIMEZONE,
+    )
 
     # 1. Order status
     if intent == "order_status":
@@ -602,6 +671,26 @@ def _run_waiter_turn_core(
 
     # 5. Plan or Modify meal
     if intent in ("plan_meal", "modify_meal"):
+        kitchen_open, closed_msg = is_kitchen_open(
+            rest.schedule,
+            now=current_time,
+            timezone_name=tz_name or DEFAULT_TIMEZONE,
+        )
+        if not kitchen_open:
+            return {
+                "session_id": session.id,
+                "restaurant_id": rest.id,
+                "restaurant_name": rest.name,
+                "intent": intent,
+                "answer": closed_msg or "Sorry, the kitchen is currently closed.",
+                "proposed_meal": None,
+                "cart": get_cart_tool(db, snap, session),
+                "requires_confirmation": False,
+                "tools_used": tools_used,
+                "evidence": [],
+                "sources": [],
+                "actions": [],
+            }
         q_low = message.lower()
         exclude_ids: set[str] = set()
         cheaper_slot: str | None = None
@@ -742,6 +831,7 @@ def run_autonomous_waiter(
     message: str,
     session_id: str | None = None,
     language: str | None = None,
+    current_time: datetime | None = None,
 ) -> dict[str, Any]:
     """Run the LangGraph-orchestrated Autonomous Dining & Cart-Building Waiter with multilingual support."""
     from backend.agents.smart_dining_orchestrator import get_or_create_session
@@ -755,7 +845,7 @@ def run_autonomous_waiter(
     en_message = translate_query_to_english(message, target_lang) if target_lang != "en" else message
 
     def _exec_node(state: AutonomousWaiterState) -> AutonomousWaiterState:
-        out = _run_waiter_turn_core(db, snap, session, state["user_message"])
+        out = _run_waiter_turn_core(db, snap, session, state["user_message"], current_time=current_time)
         return {**state, **out}
 
     graph = StateGraph(AutonomousWaiterState)

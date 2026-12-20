@@ -55,6 +55,7 @@
         ];
       }
       return [
+        "Suggest a meal for right now",
         "Which dishes on this menu are vegetarian?",
         "What are the mildest dishes for spice-sensitive guests?",
         "Which dishes contain dairy or tree nuts?",
@@ -192,6 +193,7 @@
         </div>
 
         <div class="dc-quick-actions" id="dcQuickActions" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
+          <button type="button" class="dc-quick-btn mono" data-qa="time_meal" style="border-color:#E9A33B;color:#E9A33B;">✨ Time-Based Meal Suggestion</button>
           <button type="button" class="dc-quick-btn mono" data-qa="explore_menu">Explore Menu</button>
           <button type="button" class="dc-quick-btn mono" data-qa="veg">Find Vegetarian Food</button>
           <button type="button" class="dc-quick-btn mono" data-qa="mild">Find Mild Dishes</button>
@@ -363,7 +365,7 @@
         window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "thinking", question } }));
         renderMessages({ forceScroll: true });
 
-        const res = state.smartDiningActive && global.DishCheckAIService?.sendSmartDiningMessage
+        const res = (state.smartDiningActive || /meal for right now|suggest.*meal|plan.*meal|\b(breakfast|lunch|afternoon|dinner|late[- ]night|snacks?)\b/i.test(question)) && global.DishCheckAIService?.sendSmartDiningMessage
           ? await global.DishCheckAIService.sendSmartDiningMessage({
               restaurant: state.restaurant,
               dish: state.selectedDish,
@@ -396,7 +398,7 @@
           if (res.cart && Array.isArray(res.cart.items) && res.intent === "confirm_meal") {
             global.__dishcheckCart?.syncFromAgentCart?.(res.cart.items);
           }
-          window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "speaking", answer: res.answer } }));
+          window.dispatchEvent(new CustomEvent("dishcheck:ai-state", { detail: { status: "speaking", answer: res.answer, structured: res.structured || null, proposed_meal: res.proposed_meal || null } }));
         } else if (res.status === "empty") {
           state.uiStatus = "empty";
           state.errorMessage = res.notice || "";
@@ -530,6 +532,33 @@
 
       const composer = DishCheckMessageComposer();
 
+      function formatSpokenSummary(item) {
+        if (!item) return "";
+        const text = String(item.answer || item.content || "").trim();
+        const pm = item.proposed_meal;
+        if (pm && Array.isArray(pm.items) && pm.items.length) {
+          const names = Array.from(new Set(pm.items.map((it) => it.dish_name).filter(Boolean)));
+          const firstLine = text.split(/\r?\n/)[0]?.replace(/:$/, "").trim() || "Here are my meal suggestions";
+          return `${firstLine}: ${names.join(", ")}.`;
+        }
+        const st = item.structured;
+        if (st && Array.isArray(st.dishes) && st.dishes.length) {
+          const names = st.dishes.map((d) => d.name).filter(Boolean).slice(0, 5);
+          const heading = st.heading ? `${st.heading}: ` : "";
+          return `${heading}${names.join(", ")}.`;
+        }
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const bulletDishes = lines
+          .filter((l) => l.startsWith("- "))
+          .map((l) => l.replace(/^-\s*(?:[^:]+:\s*)?/, "").replace(/\s*\([^)]*\).*$/, "").trim())
+          .filter(Boolean);
+        if (bulletDishes.length) {
+          const head = lines[0]?.replace(/:$/, "").trim() || "Suggested dishes";
+          return `${head}: ${Array.from(new Set(bulletDishes)).join(", ")}.`;
+        }
+        return text;
+      }
+
       messagesList.addEventListener("click", (e) => {
         const speakBtn = e.target.closest("[data-speak-idx]");
         if (!speakBtn) return;
@@ -546,7 +575,7 @@
           b.classList.remove("is-speaking");
           b.textContent = "🔊 Listen";
         });
-        const started = refs.voiceCtrl?.speak?.(msg.content, { force: true });
+        const started = refs.voiceCtrl?.speak?.(formatSpokenSummary(msg), { force: true });
         if (started) {
           speakBtn.classList.add("is-speaking");
           speakBtn.textContent = "⏹ Stop";
@@ -666,7 +695,7 @@
           const shouldSpeak = state.voiceReplyPending || !Boolean(voiceCtrl?.isMuted?.());
           state.voiceReplyPending = false;
           if (shouldSpeak) {
-            voiceCtrl?.speak?.(e.detail.answer);
+            voiceCtrl?.speak?.(formatSpokenSummary(e.detail));
           }
         }
       });
@@ -683,6 +712,7 @@
 
       const quickActions = welcome.querySelector("#dcQuickActions");
       const quickPrompts = {
+        time_meal: "Suggest a meal for right now",
         veg: "Show me vegetarian dishes on this menu",
         mild: "What are the mildest dishes for spice-sensitive guests?",
         ingredients: "Tell me about the key ingredients and allergens in your signature dishes.",
@@ -969,7 +999,7 @@
       return `
         <div class="dc-meal-proposal" style="margin-top:0.65rem;background:#21150F;border:1px solid #59402B;border-radius:12px;padding:0.85rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;color:#E9A33B;">PROPOSED MEAL · ${escapeHtml(String(plan.people || 1))} GUEST(S)</span>
+            <span class="mono" style="font-size:0.68rem;letter-spacing:0.08em;color:#E9A33B;">${escapeHtml(String((plan.constraints && plan.constraints.meal_type ? plan.constraints.meal_type.replace(/_/g, " ").toUpperCase() + " SUGGESTIONS" : "PROPOSED MEAL")))} · ${escapeHtml(String(plan.people || 1))} GUEST(S)</span>
             ${remainingHtml}
           </div>
           ${rowsHtml}
