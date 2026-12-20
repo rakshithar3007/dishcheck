@@ -323,7 +323,18 @@ def _build_meal_combination(
             return 1, "1 standard portion (assumed shared; ask if you'd like 2 portions)"
         return 1, f"1 portion (serves ~{serves})"
 
-    # Score candidates (reviews + featured + price fit)
+    # Score candidates (slot suitability + reviews + featured + price fit)
+    mt_key = (constraints.get("meal_type") or "").lower()
+    slot_keywords: dict[str, tuple[str, ...]] = {
+        "breakfast": ("dosa", "idli", "vada", "croissant", "lassi"),
+        "lunch": ("biryani", "pulao", "butter", "kadai", "paratha", "chana", "gulab"),
+        "afternoon": ("corn", "hara bhara", "mushroom", "vada", "idli", "chilli paneer", "brownie", "croissant", "tiramisu", "gulab"),
+        "snacks": ("corn", "hara bhara", "mushroom", "vada", "chilli paneer", "brownie", "croissant"),
+        "dinner": ("tandoori", "seekh", "paneer tikka", "dal makhani", "naan", "phirni", "rogan josh"),
+        "late_night": ("corn", "crispy", "brownie", "ice cream", "tiramisu", "lassi"),
+    }
+    kw_list = slot_keywords.get(mt_key, ())
+
     for s in slots:
         if prefer_cheaper_slot == s:
             candidates_by_slot[s].sort(key=lambda d: (float(d.price), d.sort_order))
@@ -331,7 +342,9 @@ def _build_meal_combination(
             def _rank_key(d: Dish):
                 revs = reviews_by_dish.get(d.id, [])
                 avg = sum(r.overall_rating for r in revs if r.overall_rating) / max(1, len([r for r in revs if r.overall_rating])) if revs else 4.0
-                return (0 if d.is_featured else 1, -avg, float(d.price))
+                name_low = (d.name or "").lower()
+                slot_fit = 0 if any(kw in name_low for kw in kw_list) else 1
+                return (slot_fit, 0 if d.is_featured else 1, -avg, float(d.price))
             candidates_by_slot[s].sort(key=_rank_key)
 
     # Pick initial best combo, then optimize down if over budget
